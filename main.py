@@ -8,34 +8,48 @@ from mitre_ai_mapper.search import (
     search_techniques
 )
 
-data = load_attack_data("data/raw/enterprise-attack-1.0.json")
-techniques = parse_techniques(data)
+def main():
+    data = load_attack_data("data/raw/enterprise-attack-1.0.json")
+    techniques = parse_techniques(data)
 
-print("Parsed Techniques:", len(techniques))
+    query = input("Enter a technique ID or search term: ")
 
-for technique in techniques[:5]:
-    print(technique.name, technique.id)
+    if query.startswith("T"):
+        result = get_technique(techniques, query)
 
-print("-" * 30)
+        if result is not None:
+            print(f"ID: {result.id}")
+            print(f"Name: {result.name}")
+            print(f"Description: {result.description}")
+            print(f"URL: {result.url}")
+        else:
+            print("Technique not found")
+    else:
+        results = search_techniques(techniques, query)
 
-result = get_technique(techniques, "T1145")
+        if results:
+            print(f"Found {len(results)} matching techniques.")
 
-if result is not None:
-    print(f"Found technique: {result.name}")
-else:
-    print("Technique not found")
+            if len(results) > 10:
+                print("Showing the first 10 results.")
 
-result2 = search_techniques(techniques, "access")
+            for technique in results[:10]:
+                print("-" * 88)
+                print(f"ID: {technique.id}")
+                print(f"Name: {technique.name}")
 
-if result2:
-    for technique in result2:
-        print("-" * 88)
-        print(f"ID: {technique.id}")
-        print(f"Name: {technique.name}")
-        print(f"Description: {technique.description}")
-        print(f"URL: {technique.url}" )
-else:
-    print("Techniques Not Found")
+                description = technique.description
 
-print(data.keys())
-print(len(data["objects"]))
+                if len(description) > 200:
+                    description = description[:200] + "..."
+                
+                print(f"Description: {description}")
+
+                print(f"URL: {technique.url}")
+        else:
+            print("No matching techniques found.")
+
+
+if __name__ == "__main__":
+    main()
+
