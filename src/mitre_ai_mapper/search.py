@@ -15,12 +15,16 @@ def search_techniques(
 ) -> list[Technique]:
 
     query = query.lower()
-    matches = []
+    name_matches = []
+    description_matches = []
 
     for technique in techniques:
-        if query in technique.name.lower() or query in technique.description.lower():
-            matches.append(technique)
-    return matches
+        if query in technique.name.lower():
+            name_matches.append(technique)
+        elif query in technique.description.lower():
+            description_matches.append(technique)
+
+    return name_matches + description_matches
 
 
 

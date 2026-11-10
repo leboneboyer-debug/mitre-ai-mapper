@@ -70,6 +70,30 @@ def test_search_multiple_matches(techniques):
 
     assert len(results) == 2
 
+# Ordering Test
+def test_search_techniques_order(techniques):
+    results = search_techniques(
+        techniques,
+        "account"
+    )
+
+    first_description_match = next(
+        (   
+            index
+            for index, technique in enumerate(results)
+            if "account" in technique.description.lower()
+            and "account" not in technique.name.lower()
+        ),
+        len(results)
+    )
+    
+    for index, technique, in enumerate(results):
+        if "account" in technique.name.lower():
+            assert index < first_description_match
+
+
+
+
 # Test Suite for get_technique
 # ===================================
 
