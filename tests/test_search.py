@@ -3,7 +3,7 @@ import pytest
 from mitre_ai_mapper.models import Technique
 from mitre_ai_mapper.search import (
     get_technique,
-    search_techniques
+    search_techniques,
 )
 
 @pytest.fixture
@@ -48,18 +48,27 @@ def test_search_techniques_found(techniques):
         "Access Token Manipulation"
     )
 
-    assert len(results) == 1
+    assert len(results) > 0
     assert results[0].id == "T1134"
+    assert any(
+        technique.id == "T1134"
+        for technique in results
+    )
     
 # Case-Insensitive Test 
 def test_search_case_insensitive(techniques):
-    results = search_techniques(
+    lowercase_results = search_techniques(
         techniques,
         "access token manipulation"
     )
 
-    assert len(results) == 1
-    assert results[0].id == "T1134"
+    uppercase_results = search_techniques(
+        techniques,
+        "ACCESS TOKEN MANIPULATION"
+    )
+
+    assert lowercase_results == uppercase_results
+    assert lowercase_results[0].id == "T1134"
 
 # Multiple Matches Test
 def test_search_multiple_matches(techniques):
@@ -95,12 +104,6 @@ def test_search_multiple_words(techniques):
     results = search_techniques(techniques, "account discovery")
 
     assert len(results) > 0
-    assert all(
-        "account" in technique.name.lower()
-        and "discovery" in technique.name.lower()
-        for technique in results
-    )
-
     assert any(technique.id == "T1087" for technique in results)
 
 
@@ -154,6 +157,26 @@ def test_search_empty_query(techniques):
     assert search_techniques(techniques, "") == []
     assert search_techniques(techniques, "   ") == []
 
+def test_search_ranks_higher_relevance_first():
+    techniques = [
+        Technique(
+            id="T1",
+            name="Account Access",
+            description="Account access management.",
+            url=""
+        ),
+        Technique(
+            id="T2",
+            name="Account Discovery",
+            description="Discover accounts on a system.",
+            url=""
+        )
+    ]
+
+    results = search_techniques(techniques, "account access")
+
+    assert results[0].id == "T1"
+
 
 
 
@@ -167,7 +190,11 @@ def test_get_technique(techniques):
     assert result.name == "Access Token Manipulation"
 
 def test_get_technique_not_found(techniques):
-    result = get_technique(techniques, "T99999" )
+    result = get_technique(techniques, "T99999")
 
     assert result is None
+
+
+
+
 

@@ -1,5 +1,10 @@
 from mitre_ai_mapper.models import Technique
 
+from mitre_ai_mapper.tfidf import (
+    calculate_inverse_document_frequency,
+    calculate_relevance_score
+)
+
 def get_technique(
     techniques: list[Technique], 
     technique_id: str
@@ -14,28 +19,32 @@ def search_techniques(
     query: str
 ) -> list[Technique]:
 
-    queries = query.lower().split()
-    name_matches = []
-    description_matches = []
-    cross_field_matches = []
+    documents = [
+    f"{technique.name} {technique.description}"
+    for technique in techniques
+    ]
 
-    if not queries:
-        return []
+    idf_scores = calculate_inverse_document_frequency(documents)
 
-    for technique in techniques:
-        combined_text = technique.name + " " + technique.description
+    scored_techniques = []
 
-        if all(query in technique.name.lower() for query in queries):
-            name_matches.append(technique)
-            
-        elif all(query in combined_text.lower() for query in queries):
-            cross_field_matches.append(technique)
+    for technique, document in zip(techniques, documents):
+        score = calculate_relevance_score(document, query, idf_scores)
+        scored_techniques.append((technique, score))
 
-        elif all(query in technique.description.lower() for query in queries):
-            description_matches.append(technique)
+    scored_techniques.sort(key=lambda item: item[1], reverse=True)
+
+    return [
+        technique
+        for technique, score in scored_techniques
+        if score > 0
+    ]
 
 
-    return name_matches + cross_field_matches + description_matches
+
+
+
+
 
 
 

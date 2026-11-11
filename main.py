@@ -5,7 +5,13 @@ from mitre_ai_mapper.loader import (
 
 from mitre_ai_mapper.search import (
     get_technique,
-    search_techniques
+    search_techniques,
+)
+
+from mitre_ai_mapper.tfidf import (
+    calculate_term_frequency,
+    calculate_inverse_document_frequency,
+    calculate_tfidf
 )
 
 def main():
@@ -50,6 +56,17 @@ def main():
             print("No matching techniques found.")
 
 
+
+
 if __name__ == "__main__":
-    main()
+    corpus = corpus = [
+        "That cat in the hat",
+        "that hat on the mat",
+        "tHat mat under the cat"
+    ]
+    print(
+        calculate_tfidf(
+            "That cat with a hat on the mat under the bat",
+            calculate_inverse_document_frequency(corpus))
+        )
 
