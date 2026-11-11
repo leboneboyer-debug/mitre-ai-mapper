@@ -14,17 +14,28 @@ def search_techniques(
     query: str
 ) -> list[Technique]:
 
-    query = query.lower()
+    queries = query.lower().split()
     name_matches = []
     description_matches = []
+    cross_field_matches = []
+
+    if not queries:
+        return []
 
     for technique in techniques:
-        if query in technique.name.lower():
+        combined_text = technique.name + " " + technique.description
+
+        if all(query in technique.name.lower() for query in queries):
             name_matches.append(technique)
-        elif query in technique.description.lower():
+            
+        elif all(query in combined_text.lower() for query in queries):
+            cross_field_matches.append(technique)
+
+        elif all(query in technique.description.lower() for query in queries):
             description_matches.append(technique)
 
-    return name_matches + description_matches
+
+    return name_matches + cross_field_matches + description_matches
 
 
 

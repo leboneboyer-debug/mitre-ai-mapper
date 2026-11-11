@@ -91,6 +91,69 @@ def test_search_techniques_order(techniques):
         if "account" in technique.name.lower():
             assert index < first_description_match
 
+def test_search_multiple_words(techniques):
+    results = search_techniques(techniques, "account discovery")
+
+    assert len(results) > 0
+    assert all(
+        "account" in technique.name.lower()
+        and "discovery" in technique.name.lower()
+        for technique in results
+    )
+
+    assert any(technique.id == "T1087" for technique in results)
+
+
+def test_search_cross_field_matches(techniques):
+    results = search_techniques(techniques, "manipulation access")
+
+    assert any(
+        technique.id == "T1098"
+        for technique in results
+    )
+
+
+def test_search_cross_field_ordering():
+    techniques = [
+        Technique(
+            id="T1",
+            name="Account Access",
+            description="Manage account access.",
+            url=""
+        ),
+        Technique(
+            id="T2",
+            name="Account Discovery",
+            description="Provides remote access.",
+            url=""
+        ),
+        Technique(
+            id="T3",
+            name="User Discovery",
+            description="Manage account access.",
+            url=""
+        )
+    ]
+
+    results = search_techniques(techniques, "account access")
+
+    assert [technique.id for technique in results] == ["T1", "T2", "T3"]
+
+
+
+def test_search_reversed_word_order(techniques):
+    results = search_techniques(techniques, "account discovery")
+
+    expected = search_techniques(techniques, "discovery account")
+
+    assert [technique.id for technique in results] == [
+        technique.id for technique in expected
+    ]
+
+def test_search_empty_query(techniques):
+    assert search_techniques(techniques, "") == []
+    assert search_techniques(techniques, "   ") == []
+
 
 
 
