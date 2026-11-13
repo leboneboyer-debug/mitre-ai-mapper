@@ -4,6 +4,7 @@ from mitre_ai_mapper.models import Technique
 from mitre_ai_mapper.search import (
     get_technique,
     search_techniques,
+    search_techniques_cosine
 )
 
 @pytest.fixture
@@ -176,6 +177,31 @@ def test_search_ranks_higher_relevance_first():
     results = search_techniques(techniques, "account access")
 
     assert results[0].id == "T1"
+
+def test_search_handles_punctuation(techniques):
+    results = search_techniques(techniques, "access, tokens.")
+
+    assert results
+    assert results[0].id == "T1134"
+
+# Test Suite for search_techniques_cosine()
+# ===================================
+def test_cosine_search_ranks_best_match_first(techniques):
+    results = search_techniques_cosine(
+        techniques,
+        "access token manipulation"
+    )
+
+    assert results[0].id == "T1134"
+
+
+def test_cosine_search_excludes_unrelated_techniques(techniques):
+    results = search_techniques_cosine(
+        techniques,
+        "quantum computing"
+    )
+
+    assert results == []
 
 
 

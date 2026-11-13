@@ -1,8 +1,23 @@
 import math
+import re
+
+# Small-scale NLP model
+import spacy
+nlp = spacy.load("en_core_web_sm")
+
+# Tokenize words in a stirng, removing attached punctuation
+def tokenize(text: str) -> list[str]:
+    doc = nlp(text)
+
+    return [
+        token.lemma_.lower()
+        for token in doc
+        if not token.is_punct and not token.is_space
+    ]
 
 def calculate_term_frequency(string: str) -> dict[str, int]:
 
-    terms = string.lower().split()
+    terms = tokenize(string)
     frequencies = {}
 
     for term in terms:
@@ -18,7 +33,7 @@ def calculate_inverse_document_frequency(
     if total_docs == 0:
         return {}
 
-    doc_sets = [set(doc.lower().split()) for doc in documents]
+    doc_sets = [set(tokenize(doc)) for doc in documents]
     unique_terms = {term for doc in doc_sets for term in doc}
 
     return {
@@ -34,10 +49,25 @@ def calculate_tfidf(
     idf_scores: dict[str, float]
 ) -> dict[str, float]:
 
-    term_frequencies = calculate_term_frequency(document)
+    # Tokenize the docuemnt and get the total number
+    tokens = tokenize(document)
+    total_tokens = len(tokens)
+    if total_tokens == 0:
+        return {}
+
+    # Calculate the term frequency
+    tf = calculate_term_frequency(document)
+    
+    # Normalize the term frequencies
+    normalized_tf = {
+        term: frequency / total_tokens
+        for term, frequency in tf.items() 
+    }
+
+    # Calculate the TF-IDF using Normalized TF
     tfidf_scores = {
-        term: tf * idf_scores.get(term, 0.0)
-        for term, tf in term_frequencies.items() 
+        term: frequency * idf_scores.get(term, 0.0)
+        for term, frequency in normalized_tf.items() 
     }
 
     return tfidf_scores
@@ -50,7 +80,7 @@ def calculate_relevance_score(
 
     tfidf_scores = calculate_tfidf(document, idf_scores)
 
-    query_terms = query.lower().split()
+    query_terms = set(tokenize(query))
 
     if not query_terms:
         return 0.0
@@ -62,6 +92,40 @@ def calculate_relevance_score(
 
     return relevance_score
 
+def calculate_cosine_similarity(
+    document: str,
+    query: str,
+    idf_scores: dict[str, float]
+) -> float:
+
+    document_tf = calculate_term_frequency(document)
+    query_terms = set(tokenize(query))
+
+    document_vector = {
+        term: frequency * idf_scores.get(term, 0.0)
+        for term, frequency in document_tf.items()
+    }
+
+    query_vector = {
+        term: idf_scores.get(term, 0.0)
+        for term in query_terms
+    }
+
+    dot_product = sum(
+        document_vector.get(term, 0.0) * weight
+        for term, weight in query_vector.items()
+    )
+
+    doc_magnitude = math.sqrt(
+        sum(weight ** 2 for weight in document_vector.values())
+    )
+
+    query_magnitude = math.sqrt(
+        sum(weight ** 2 for weight in document_vector.values())
+    )
+
+    cos_sim = dot_product / (doc_magnitude * query_magnitude)
+    return cos_sim
 
 
 

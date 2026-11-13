@@ -59,14 +59,5 @@ def main():
 
 
 if __name__ == "__main__":
-    corpus = corpus = [
-        "That cat in the hat",
-        "that hat on the mat",
-        "tHat mat under the cat"
-    ]
-    print(
-        calculate_tfidf(
-            "That cat with a hat on the mat under the bat",
-            calculate_inverse_document_frequency(corpus))
-        )
+    main()
 
