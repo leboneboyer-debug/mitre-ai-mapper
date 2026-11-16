@@ -10,11 +10,13 @@ def load_attack_data(path: str | Path) -> dict:
     with path.open("r", encoding="utf-8") as file:
         return json.load(file)
 
+
 def get_attack_reference(obj: dict) -> dict | None:
     for reference in obj.get("external_references", []):
         if reference.get("source_name") == "mitre-attack":
             return reference
     return None
+
 
 def parse_technique(obj: dict) -> Technique | None:
     reference = get_attack_reference(obj)
@@ -30,7 +32,8 @@ def parse_technique(obj: dict) -> Technique | None:
     if technique_id is None or name is None:
         return None
 
-    return Technique(technique_id, name, description, url)  
+    return Technique(technique_id, name, description, url)
+
 
 def parse_techniques(data: dict) -> list[Technique]:
     techniques = []
@@ -43,8 +46,5 @@ def parse_techniques(data: dict) -> list[Technique]:
 
         if technique is not None:
             techniques.append(technique)
-    
+
     return techniques
-
-    
-

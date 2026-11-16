@@ -3,7 +3,9 @@ import re
 
 # Small-scale NLP model
 import spacy
+
 nlp = spacy.load("en_core_web_sm", disable=["parser", "ner"])
+
 
 # Tokenize words in a stirng, removing attached punctuation
 def tokenize(text: str) -> list[str]:
@@ -14,15 +16,16 @@ def tokenize(text: str) -> list[str]:
     for token in doc:
         if token.is_punct or token.is_space:
             continue
-        
+
         lemma = token.lemma_.lower()
 
         if lemma.startswith(".") and len(lemma) > 1:
             lemma = lemma[1:]
-        
+
         tokens.append(lemma)
-        
+
     return tokens
+
 
 def calculate_term_frequency(string: str) -> dict[str, int]:
 
@@ -34,9 +37,8 @@ def calculate_term_frequency(string: str) -> dict[str, int]:
 
     return frequencies
 
-def calculate_inverse_document_frequency(
-    documents: list[str]
-) -> dict[str, float]:
+
+def calculate_inverse_document_frequency(documents: list[str]) -> dict[str, float]:
 
     total_docs = len(documents)
     if total_docs == 0:
@@ -46,17 +48,15 @@ def calculate_inverse_document_frequency(
     unique_terms = {term for doc in doc_sets for term in doc}
 
     return {
-    term: math.log(
-        (total_docs + 1) /
-        (sum(1 for doc in doc_sets if term in doc) + 1)
-    ) + 1
-    for term in unique_terms
+        term: math.log(
+            (total_docs + 1) / (sum(1 for doc in doc_sets if term in doc) + 1)
+        )
+        + 1
+        for term in unique_terms
     }
 
-def calculate_tfidf(
-    document: str,
-    idf_scores: dict[str, float]
-) -> dict[str, float]:
+
+def calculate_tfidf(document: str, idf_scores: dict[str, float]) -> dict[str, float]:
 
     # Tokenize the docuemnt and get the total number
     tokens = tokenize(document)
@@ -66,25 +66,21 @@ def calculate_tfidf(
 
     # Calculate the term frequency
     tf = calculate_term_frequency(document)
-    
+
     # Normalize the term frequencies
-    normalized_tf = {
-        term: frequency / total_tokens
-        for term, frequency in tf.items() 
-    }
+    normalized_tf = {term: frequency / total_tokens for term, frequency in tf.items()}
 
     # Calculate the TF-IDF using Normalized TF
     tfidf_scores = {
         term: frequency * idf_scores.get(term, 0.0)
-        for term, frequency in normalized_tf.items() 
+        for term, frequency in normalized_tf.items()
     }
 
     return tfidf_scores
 
+
 def calculate_relevance_score(
-    document: str,
-    query: str,
-    idf_scores: dict[str, float]
+    document: str, query: str, idf_scores: dict[str, float]
 ) -> float:
 
     tfidf_scores = calculate_tfidf(document, idf_scores)
@@ -94,17 +90,13 @@ def calculate_relevance_score(
     if not query_terms:
         return 0.0
 
-    relevance_score = sum(
-        tfidf_scores.get(term, 0.0)
-        for term in query_terms
-    )
+    relevance_score = sum(tfidf_scores.get(term, 0.0) for term in query_terms)
 
     return relevance_score
 
+
 def calculate_cosine_similarity(
-    document: str,
-    query: str,
-    idf_scores: dict[str, float]
+    document: str, query: str, idf_scores: dict[str, float]
 ) -> float:
 
     document_tf = calculate_term_frequency(document)
@@ -115,31 +107,15 @@ def calculate_cosine_similarity(
         for term, frequency in document_tf.items()
     }
 
-    query_vector = {
-        term: idf_scores.get(term, 0.0)
-        for term in query_terms
-    }
+    query_vector = {term: idf_scores.get(term, 0.0) for term in query_terms}
 
     dot_product = sum(
-        document_vector.get(term, 0.0) * weight
-        for term, weight in query_vector.items()
+        document_vector.get(term, 0.0) * weight for term, weight in query_vector.items()
     )
 
-    doc_magnitude = math.sqrt(
-        sum(weight ** 2 for weight in document_vector.values())
-    )
+    doc_magnitude = math.sqrt(sum(weight**2 for weight in document_vector.values()))
 
-    query_magnitude = math.sqrt(
-        sum(weight ** 2 for weight in document_vector.values())
-    )
+    query_magnitude = math.sqrt(sum(weight**2 for weight in document_vector.values()))
 
     cos_sim = dot_product / (doc_magnitude * query_magnitude)
     return cos_sim
-
-
-
-
-
-
-        
-    

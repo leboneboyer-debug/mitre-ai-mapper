@@ -7,7 +7,7 @@ from mitre_ai_mapper.tfidf import (
     tokenize
 )
 
-data = load_attack_data("data/raw/enterprise-attack-1.0.json")
+data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
 
 documents = [
@@ -66,27 +66,6 @@ for query, technique_id in expected.items():
 
         print(f"{result.id} | {result.name} | {score:.6f}")
     
-    candidates = [technique] + results[:5]
-
-    print("\nScoring breakdown:")
-
-    for candidate in candidates:
-        document = f"{candidate.name} {candidate.description}"
-
-        tokens = tokenize(document)
-        frequencies = calculate_term_frequency(document)
-
-        contributions = {
-            term: (
-                frequencies.get(term, 0) / len(tokens)
-            ) * idf_scores.get(term, 0.0)
-            for term in set(tokenize(query))
-        }
-
-        print(f"\n{candidate.id} | {candidate.name}")
-        print(f"Document length: {len(tokens)}")
-        print(f"Term frequencies: {frequencies}")
-        print(f"Query contributions: {contributions}")
     
     cosine_results = search_techniques_cosine(
         techniques,
