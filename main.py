@@ -56,8 +56,6 @@ def main():
             print("No matching techniques found.")
 
 
-
-
 if __name__ == "__main__":
     main()
 

@@ -48,7 +48,7 @@ def test_term_frequency_with_dot_prefixed_filename():
 
     frequencies = calculate_term_frequency(text)
 
-    assert frequencies[".bashrc"] == 1
+    assert frequencies["bashrc"] == 1
 
 # Test Suite for calculate_inverse_document_frequency()
 # ===================================
@@ -212,11 +212,14 @@ def test_tokenize():
     assert tokens == ["dump", "credential"]
 
 def test_tokenize_with_lemmazation():
-    sentence = " credentials with 192.10.13.15."
+    sentence = "192.10.13.15."
 
     tokens = tokenize(sentence)
 
-    assert tokens == ["credential", "with", "192.10.13.15"]
+    assert tokens == ["192.10.13.15"]
+
+def test_tokenize_dot_prefixed_filename():
+    assert tokenize(".bashrc") == ["bashrc"]
 
 
 

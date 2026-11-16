@@ -3,17 +3,26 @@ import re
 
 # Small-scale NLP model
 import spacy
-nlp = spacy.load("en_core_web_sm")
+nlp = spacy.load("en_core_web_sm", disable=["parser", "ner"])
 
 # Tokenize words in a stirng, removing attached punctuation
 def tokenize(text: str) -> list[str]:
     doc = nlp(text)
 
-    return [
-        token.lemma_.lower()
-        for token in doc
-        if not token.is_punct and not token.is_space
-    ]
+    tokens = []
+
+    for token in doc:
+        if token.is_punct or token.is_space:
+            continue
+        
+        lemma = token.lemma_.lower()
+
+        if lemma.startswith(".") and len(lemma) > 1:
+            lemma = lemma[1:]
+        
+        tokens.append(lemma)
+        
+    return tokens
 
 def calculate_term_frequency(string: str) -> dict[str, int]:
 
