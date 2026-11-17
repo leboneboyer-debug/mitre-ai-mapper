@@ -1,9 +1,19 @@
 from mitre_ai_mapper.models import Technique
 
 from mitre_ai_mapper.tfidf import (
+    tokenize,
     calculate_inverse_document_frequency,
     calculate_relevance_score,
     calculate_cosine_similarity,
+)
+
+
+
+from mitre_ai_mapper.bm25 import (
+    calculate_bm25_idf,
+    calculate_average_field_lengths,
+    calculate_bm25f_term_frequency,
+    calculate_bm25f_score
 )
 
 
@@ -52,3 +62,76 @@ def search_techniques_cosine(
     scored_techniques.sort(key=lambda item: item[1], reverse=True)
 
     return [technique for technique, score in scored_techniques if score > 0]
+
+def search_techniques_bm25f(
+    techniques: list[Technique],
+    query: str
+) -> list[Technique]:
+
+    corpus = [
+        {
+            "name": technique.name,
+            "description": technique.description
+        }
+        for technique in techniques
+    ]
+
+    corpus_as_strings = [
+        f"{doc['name']} {doc['description']}"
+        for doc in corpus
+    ]
+
+    idf_scores = calculate_bm25_idf(corpus_as_strings)
+    average_lengths = calculate_average_field_lengths(corpus)
+
+    # Control the relative importance of each filed
+    field_weights = {
+        "name": 3.0,
+        "description": 1.0
+    }
+
+    # controls the strength of the normalization
+    b_values = {
+        "name": 0.75,
+        "description": 0.75
+    }
+
+    # controls the term-frequency saturation
+    k1 = 1.5
+
+    query_terms = set(tokenize(query))
+
+    scored_techniques = []
+
+    for technique, document in zip(techniques, corpus):
+        score = 0.0
+        for term in query_terms:
+            bm25f_tf = calculate_bm25f_term_frequency(
+                document,
+                term,
+                average_lengths,
+                field_weights,
+                b_values
+            )
+
+            term_score = calculate_bm25f_score(
+                bm25f_tf,
+                idf_scores.get(term, 0.0),
+                k1
+            )
+
+            score += term_score
+        scored_techniques.append((technique, score))
+    
+    scored_techniques.sort(
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+    return [
+        technique
+        for technique, score in scored_techniques
+        if score > 0
+    ]
+
+

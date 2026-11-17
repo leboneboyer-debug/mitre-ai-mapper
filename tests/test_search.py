@@ -4,7 +4,8 @@ from mitre_ai_mapper.models import Technique
 from mitre_ai_mapper.search import (
     get_technique,
     search_techniques,
-    search_techniques_cosine
+    search_techniques_cosine,
+    search_techniques_bm25f
 )
 
 @pytest.fixture
@@ -27,6 +28,12 @@ def techniques():
             name="Account Manipulation",
             description="Modify account settings to maintain access.",
             url="https://attack.mitre.org/techniques/T1098/"
+        ),
+        Technique(
+            id="T1178",
+            name="SID-History Injection",
+            description="Uses access tokens to inject in SID-history attributes",
+            url="https://attack.mitre.org/techniques/T1178/"
         )
     ]
 
@@ -202,6 +209,35 @@ def test_cosine_search_excludes_unrelated_techniques(techniques):
     )
 
     assert results == []
+
+# Test Suite for search_techniques_bm25f()
+# ===================================
+
+def test_search_techniques_bm25(techniques):
+    results = search_techniques_bm25f(
+        techniques,
+        "Account Discovery"
+    )
+
+    assert results[0].name == "Account Discovery"
+
+def test_priority_technique_bm25f(techniques):
+    results = search_techniques_bm25f(
+        techniques,
+        "Access Token"
+    )
+
+    assert results[0].name == "Access Token Manipulation"
+
+def test_mission_technique_bm25f(techniques):
+    results = search_techniques_bm25f(
+        techniques,
+        "quantum attacking"
+    )
+
+    assert results == []
+
+
 
 
 

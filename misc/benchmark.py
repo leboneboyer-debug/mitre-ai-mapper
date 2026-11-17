@@ -1,5 +1,9 @@
 from mitre_ai_mapper.loader import load_attack_data, parse_techniques
-from mitre_ai_mapper.search import search_techniques, search_techniques_cosine
+from mitre_ai_mapper.search import (
+    search_techniques, 
+    search_techniques_cosine,
+    search_techniques_bm25f
+)
 from mitre_ai_mapper.tfidf import (
     calculate_term_frequency,
     calculate_inverse_document_frequency,
@@ -87,3 +91,22 @@ for query, technique_id in expected.items():
     )
 
     print(f"Expected technique rank: {expected_rank}")
+
+    bm25f_results = search_techniques_bm25f(
+        techniques,
+        query
+    )
+
+    print("\nBM25F — Top 5:")
+
+    for rank, result in enumerate(bm25f_results[:5], start=1):
+        print(f"{rank}. {result.id} | {result.name}")
+
+for technique_id in ["T1087", "T1088"]:
+        technique = next(
+        t for t in techniques if t.id == technique_id
+        )
+
+        print(f"\n{technique.id}: {technique.name}")
+        print(f"Description: {technique.description}")
+        print(f"Tokens: {tokenize(technique.name)}")

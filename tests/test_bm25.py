@@ -16,7 +16,9 @@ from mitre_ai_mapper.tfidf import (
 
 from mitre_ai_mapper.bm25 import (
     calculate_bm25_idf,
-    calculate_average_field_lengths
+    calculate_average_field_lengths,
+    calculate_bm25f_term_frequency,
+    calculate_bm25f_score
 )
 
 # Test Suite for calculate_bm25_idf()
@@ -101,8 +103,157 @@ def test_empty_length():
     token_count = calculate_average_field_lengths(corpus)
     assert token_count == {}
 
+# Test Suite for bm25_term_frequency()
+# ===================================
 
+def test_bm25f_term_frequency():
+    document = {
+        "name": "Account Discovery",
+        "description": "Discover accounts on a system"
+    }
 
+    average_lengths = {
+        "name": 2.0,
+        "description": 5.0
+    }
+
+    field_weights = {
+        "name": 3.0,
+        "description": 1.0
+    }
+
+    b_values = {
+        "name": 0.75,
+        "description": 0.75
+    }
+
+    score = calculate_bm25f_term_frequency(
+        document,
+        "account",
+        average_lengths,
+        field_weights,
+        b_values
+    )
+
+    assert score > 0
+
+def test_name_match_has_higher_weight():
+    average_lengths = {
+        "name": 2.0,
+        "description": 5.0
+    }
+
+    field_weights = {
+        "name": 3.0,
+        "description": 1.0
+    }
+
+    b_values = {
+        "name": 0.75,
+        "description": 0.75
+    }
+
+    name_match = {
+        "name": "Account Discovery",
+        "description": "Identify users on a system"
+    }
+
+    description_match = {
+        "name": "System Information Discovery",
+        "description": "Discover accounts on a system"
+    }
+
+    name_score = calculate_bm25f_term_frequency(
+        name_match, "account", average_lengths, field_weights, b_values
+    )
+
+    description_score = calculate_bm25f_term_frequency(
+        description_match, "account", average_lengths, field_weights, b_values
+    )
+
+    assert name_score > description_score
+
+def test_bm25f_empty_description():
+    document = {
+        "name": "Account Discovery",
+        "description": ""
+    }
+
+    average_lengths = {
+        "name": 2.0,
+        "description": 0.0
+    }
+
+    field_weights = {
+        "name": 3.0,
+        "description": 1.0
+    }
+
+    b_values = {
+        "name": 0.75,
+        "description": 0.75
+    }
+
+    score = calculate_bm25f_term_frequency(
+        document, "account", average_lengths, field_weights, b_values
+    )
+
+    assert score > 0
+
+def test_bm25f_empty_name():
+    document = {
+        "name": "",
+        "description": "Discover accounts on a system"
+    }
+
+    average_lengths = {
+        "name": 0.0,
+        "description": 5.0
+    }
+
+    field_weights = {
+        "name": 3.0,
+        "description": 1.0
+    }
+
+    b_values = {
+        "name": 0.75,
+        "description": 0.75
+    }
+
+    score = calculate_bm25f_term_frequency(
+        document, "account", average_lengths, field_weights, b_values
+    )
+
+    assert score > 0
+
+# Test Suite for calculate_bm25_score()
+# ===================================
+
+def test_bm25_score():
+    score = calculate_bm25f_score(
+        bm25f_tf = 2.4,
+        idf = 2.0,
+        k1 = 1.5
+    )
+
+    assert score > 0
+
+def test_bm25_score():
+    score1 = calculate_bm25f_score(
+        bm25f_tf = 2.0,
+        idf = 0.8,
+        k1 = 1.5
+    )
+
+    score2 = calculate_bm25f_score(
+        bm25f_tf = 4.0,
+        idf = 0.8,
+        k1 = 1.5
+    )
+
+    assert score2 > score1
+    assert score2 < score1 * 2
 
 
 
