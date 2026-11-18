@@ -11,6 +11,11 @@ from mitre_ai_mapper.tfidf import (
     tokenize
 )
 
+from mitre_ai_mapper.ngrams import(
+    generate_ngrams,
+    calculate_ngram_similarity
+)
+
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
 
@@ -101,12 +106,34 @@ for query, technique_id in expected.items():
 
     for rank, result in enumerate(bm25f_results[:5], start=1):
         print(f"{rank}. {result.id} | {result.name}")
+    
+    print("\nN-gram Similarity — Top 5:")
 
-for technique_id in ["T1087", "T1088"]:
-        technique = next(
-        t for t in techniques if t.id == technique_id
+    scored_techniques = []
+
+    for technique in techniques:
+        score = calculate_ngram_similarity(
+            query,
+            technique.name
         )
 
-        print(f"\n{technique.id}: {technique.name}")
-        print(f"Description: {technique.description}")
-        print(f"Tokens: {tokenize(technique.name)}")
+        scored_techniques.append((technique, score))
+
+    scored_techniques.sort(
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+    for rank, (technique, score) in enumerate(scored_techniques[:5], start=1):
+        print(f"{rank}. {technique.id} | {technique.name} | {score:.4f}")
+
+    expected_rank = next(
+        (
+            rank
+            for rank, (technique, score) in enumerate(scored_techniques, start=1)
+            if technique.id == technique_id
+        ),
+        None
+    )
+
+    print(f"Expected technique rank: {expected_rank}")

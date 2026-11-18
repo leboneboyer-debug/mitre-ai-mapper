@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.10"
 dependencies = [
+    "nltk>=3.10.4",
     "spacy>=3.8.18",
 ]
 

@@ -58,7 +58,7 @@ def calculate_inverse_document_frequency(documents: list[str]) -> dict[str, floa
 
 def calculate_tfidf(document: str, idf_scores: dict[str, float]) -> dict[str, float]:
 
-    # Tokenize the docuemnt and get the total number
+    # Tokenize the document and get the total number
     tokens = tokenize(document)
     total_tokens = len(tokens)
     if total_tokens == 0:
