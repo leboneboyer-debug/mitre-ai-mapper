@@ -1,8 +1,6 @@
 import math
-from mitre_ai_mapper.ngrams import (
-    generate_ngrams,
-    calculate_ngram_similarity
-)
+from mitre_ai_mapper.ngrams import generate_ngrams, calculate_ngram_similarity
+
 
 def test_trigrams():
     text = "discovery"
@@ -10,11 +8,13 @@ def test_trigrams():
 
     assert trigrams == ["dis", "isc", "sco", "cov", "ove", "ver", "ery"]
 
+
 def test_short_trigram():
     text = "AI"
     trigrams = generate_ngrams(text, n=3)
 
     assert trigrams == []
+
 
 def test_bigrams():
     text = "discover"
@@ -22,7 +22,9 @@ def test_bigrams():
 
     assert bigrams == ["di", "is", "sc", "co", "ov", "ve", "er"]
 
+
 # Test Suite for calculate_ngram_similarity()
+
 
 def test_ngram_similarity():
     query = "discover"
@@ -32,6 +34,7 @@ def test_ngram_similarity():
 
     assert math.isclose(similarity, 0.857142857)
 
+
 def test_ngram_nosimilarity():
     query = "discover"
     document = "Bypass User Account Control"
@@ -39,6 +42,7 @@ def test_ngram_nosimilarity():
     similarity = calculate_ngram_similarity(query, document)
 
     assert similarity == 0.0
+
 
 def test_ngram_noquery():
     query = ""
@@ -48,6 +52,7 @@ def test_ngram_noquery():
 
     assert similarity == 0.0
 
+
 def test_ngram_multiple_query_words():
     query = "discover accounts"
     document = "Account Discovery"
@@ -55,6 +60,7 @@ def test_ngram_multiple_query_words():
     similarity = calculate_ngram_similarity(query, document)
 
     assert math.isclose(similarity, 0.84523809, abs_tol=1e-7)
+
 
 def test_ngram_unrelated_query_term():
     query = "discover quantum"

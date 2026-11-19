@@ -1,17 +1,14 @@
-
 def generate_ngrams(text: str, n: int = 3) -> list[str]:
 
     text = text.lower().strip()
-   
+
     if len(text) < n:
         return []
-    
-    return [text[i: i + n] for i in range(len(text) - n + 1)]
 
-def calculate_ngram_similarity(
-    query: str,
-    document: str
-) -> float:
+    return [text[i : i + n] for i in range(len(text) - n + 1)]
+
+
+def calculate_ngram_similarity(query: str, document: str) -> float:
 
     if not query:
         return 0.0
@@ -37,10 +34,5 @@ def calculate_ngram_similarity(
                 best_similarity = similarity
 
         best_scores.append(best_similarity)
-    
+
     return sum(best_scores) / len(best_scores) if best_scores else 0.0
-
-
-        
-
-

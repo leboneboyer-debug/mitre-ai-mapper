@@ -2,10 +2,7 @@ from mitre_ai_mapper.ngrams import generate_ngrams
 
 query = "discover"
 
-technique_names = [
-    "Account Discovery",
-    "Bypass User Account Control"
-]
+technique_names = ["Account Discovery", "Bypass User Account Control"]
 
 names = technique_names[0].lower().split() + technique_names[1].lower().split()
 

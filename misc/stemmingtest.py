@@ -18,4 +18,3 @@ for example in examples:
     print(f"\nOriginal: {example}")
     print(f"Lemmas:   {tokens}")
     print(f"Stems:    {stems}")
-

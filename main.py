@@ -1,7 +1,4 @@
-from mitre_ai_mapper.loader import (
-    load_attack_data,
-    parse_techniques
-)
+from mitre_ai_mapper.loader import load_attack_data, parse_techniques
 
 from mitre_ai_mapper.search import (
     get_technique,
@@ -11,8 +8,9 @@ from mitre_ai_mapper.search import (
 from mitre_ai_mapper.tfidf import (
     calculate_term_frequency,
     calculate_inverse_document_frequency,
-    calculate_tfidf
+    calculate_tfidf,
 )
+
 
 def main():
     data = load_attack_data("data/raw/enterprise-attack-1.0.json")
@@ -48,7 +46,7 @@ def main():
 
                 if len(description) > 200:
                     description = description[:200] + "..."
-                
+
                 print(f"Description: {description}")
 
                 print(f"URL: {technique.url}")
@@ -58,4 +56,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
