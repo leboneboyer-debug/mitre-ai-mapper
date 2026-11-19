@@ -3,7 +3,6 @@ from mitre_ai_mapper.fusion import reciprocal_rank_fusion
 
 import math
 
-
 def test_reciprocal_rank_fusion():
     technique_a = Technique(
         id="T1001",

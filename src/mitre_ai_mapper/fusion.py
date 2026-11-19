@@ -1,5 +1,6 @@
 from mitre_ai_mapper.models import Technique
 
+
 def reciprocal_rank_fusion(
     ranked_lists: list[list[Technique]],
     k: int = 60
