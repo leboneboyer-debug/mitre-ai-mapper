@@ -6,6 +6,8 @@ from mitre_ai_mapper.search import (
     search_techniques,
     search_techniques_cosine,
     search_techniques_bm25f,
+    search_techniques_ngrams,
+    search_techniques_hybrid,
 )
 
 
@@ -209,6 +211,26 @@ def test_mission_technique_bm25f(techniques):
     results = search_techniques_bm25f(techniques, "quantum attacking")
 
     assert results == []
+
+
+# Test Suite for search_techniques_ngrams()
+# ===================================
+
+
+def test_search_techniques_ngrams(techniques):
+    results = search_techniques_ngrams(techniques, "discover accounts")
+
+    assert results[0].name == "Account Discovery"
+
+
+# Test Suite for search_techniques_hybrid()
+# ===================================
+
+
+def test_search_techniques_hybrid(techniques):
+    results = search_techniques_hybrid(techniques, "discover accounts")
+
+    assert results[0][0].name == "Account Discovery"
 
 
 # Test Suite for get_technique

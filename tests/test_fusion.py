@@ -3,6 +3,7 @@ from mitre_ai_mapper.fusion import reciprocal_rank_fusion
 
 import math
 
+
 def test_reciprocal_rank_fusion():
     technique_a = Technique(
         id="T1001",
@@ -35,6 +36,7 @@ def test_reciprocal_rank_fusion():
     assert len(results) == 3
     assert {technique.id for technique, score in results} == {"T1001", "T1002", "T1003"}
 
+
 def test_reciprocal_rank_fusion_overlapping_ranking():
     technique_a = Technique(
         id="T1001",
@@ -64,18 +66,17 @@ def test_reciprocal_rank_fusion_overlapping_ranking():
     results = reciprocal_rank_fusion([bm25f_results, ngram_results])
 
     assert {technique.id for technique, score in results} == {"T1001", "T1002", "T1003"}
-    assert results[0][1] == results[1][1] # Score of Tech A == Score of Tech B
+    assert results[0][1] == results[1][1]  # Score of Tech A == Score of Tech B
     assert results[-1][1] < results[0][1] and results[-1][1] < results[1][1]
 
+
 def test_reciprocal_rank_fusion_empty_ranking():
-    ranked_lists = [
-        [],
-        []
-    ]
+    ranked_lists = [[], []]
 
     results = reciprocal_rank_fusion(ranked_lists)
 
     assert results == []
+
 
 def test_reciprocal_rank_fusion_matching_techniques():
     technique_a = Technique(
@@ -105,8 +106,4 @@ def test_reciprocal_rank_fusion_matching_techniques():
     results = reciprocal_rank_fusion([bm25f_results, ngram_results])
 
     assert {technique.id for technique, score in results} == {"T1001", "T1002", "T1003"}
-    assert results[0][1] == 2/61
-
-
-
-
+    assert results[0][1] == 2 / 61
