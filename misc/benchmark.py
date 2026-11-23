@@ -3,6 +3,8 @@ from mitre_ai_mapper.search import (
     search_techniques,
     search_techniques_cosine,
     search_techniques_bm25f,
+    search_techniques_hybrid,
+    search_techniques_ngrams
 )
 from mitre_ai_mapper.tfidf import (
     calculate_term_frequency,
@@ -12,6 +14,7 @@ from mitre_ai_mapper.tfidf import (
 )
 
 from mitre_ai_mapper.ngrams import generate_ngrams, calculate_ngram_similarity
+from mitre_ai_mapper.eval import evaluate_retrieval
 
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
@@ -21,9 +24,30 @@ documents = [f"{technique.name} {technique.description}" for technique in techni
 idf_scores = calculate_inverse_document_frequency(documents)
 
 expected = {
-    "dump credentials": "T1003",
-    "discover accounts": "T1087",
-    "modify access tokens": "T1134",
+    # T1003 - Credential Dumping
+    "extract passwords from memory": "T1003",
+    "retrieve Windows credentials": "T1003",
+    "dump authentication secrets": "T1003",
+
+    # T1087 - Account Discovery
+    "enumerate user accounts": "T1087",
+    "identify accounts on a system": "T1087",
+    "list domain users": "T1087",
+
+    # T1057 - Process Discovery
+    "enumerate running processes": "T1057",
+    "identify active processes": "T1057",
+    "list processes executing on a host": "T1057",
+
+    # T1082 - System Information Discovery
+    "determine operating system version": "T1082",
+    "gather host system information": "T1082",
+    "identify hardware configuration": "T1082",
+
+    # T1083 - File and Directory Discovery
+    "enumerate files and folders": "T1083",
+    "search directories on a compromised host": "T1083",
+    "locate files on the filesystem": "T1083",
 }
 
 for query, technique_id in expected.items():
@@ -109,3 +133,41 @@ for query, technique_id in expected.items():
     )
 
     print(f"Expected technique rank: {expected_rank}")
+
+    hybrid_results = search_techniques_hybrid(techniques, query)
+
+    print("\nBM25F + N-Gram Pipeline (RRF) — Top 5:")
+
+    for rank, (technique, score) in enumerate(hybrid_results[:5], start=1):
+        print(f"{rank}. {technique.id} | {technique.name} | RRF: {score:.6f}")
+
+    expected_rank = next(
+        (
+            rank
+            for rank, (result, score) in enumerate(hybrid_results, start=1)
+            if result.id == technique_id
+        ),
+        None,
+    )
+
+    print(f"Expected technique rank: {expected_rank}")
+
+methods = {
+    "TF-IDF": search_techniques,
+    "Cosine": search_techniques_cosine,
+    "BM25F": search_techniques_bm25f,
+    "N-Gram": search_techniques_ngrams,
+    "Hybrid": search_techniques_hybrid
+}
+
+for name, search_function in methods.items():
+    metrics = evaluate_retrieval(
+        techniques,
+        expected,
+        search_function
+    )
+
+    print(f"\n{name}: {metrics}")
+    
+
+

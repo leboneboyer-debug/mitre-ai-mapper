@@ -15,6 +15,10 @@ from mitre_ai_mapper.bm25 import (
     calculate_bm25f_score,
 )
 
+from mitre_ai_mapper.ngrams import calculate_ngram_similarity
+
+from mitre_ai_mapper.fusion import reciprocal_rank_fusion
+
 
 def get_technique(techniques: list[Technique], technique_id: str) -> Technique | None:
     for technique in techniques:
@@ -103,3 +107,30 @@ def search_techniques_bm25f(techniques: list[Technique], query: str) -> list[Tec
     scored_techniques.sort(key=lambda item: item[1], reverse=True)
 
     return [technique for technique, score in scored_techniques if score > 0]
+
+
+def search_techniques_ngrams(
+    techniques: list[Technique], query: str
+) -> list[Technique]:
+
+    scored_techniques = []
+
+    for technique in techniques:
+        score = calculate_ngram_similarity(query, technique.name)
+
+        scored_techniques.append((technique, score))
+
+    scored_techniques.sort(key=lambda item: item[1], reverse=True)
+
+    return [technique for technique, score in scored_techniques if score > 0.0]
+
+
+# Combines BM25F and N-Grams into a single retrival pipeline using RRF
+def search_techniques_hybrid(
+    techniques: list[Technique], query: str
+) -> list[tuple[Technique, float]]:
+
+    bm25_results = search_techniques_bm25f(techniques, query)
+    ngram_results = search_techniques_ngrams(techniques, query)
+
+    return reciprocal_rank_fusion([bm25_results, ngram_results])
