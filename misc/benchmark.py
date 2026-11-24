@@ -23,6 +23,7 @@ documents = [f"{technique.name} {technique.description}" for technique in techni
 
 idf_scores = calculate_inverse_document_frequency(documents)
 
+
 expected = {
     # T1003 - Credential Dumping
     "extract passwords from memory": "T1003",
@@ -48,7 +49,33 @@ expected = {
     "enumerate files and folders": "T1083",
     "search directories on a compromised host": "T1083",
     "locate files on the filesystem": "T1083",
+
+    # T1110 - Brute Force
+    "guess account passwords": "T1110",
+    "attempt repeated password logins": "T1110",
+    "try different password combinations against an account": "T1110",
+
+    # T1059 - Command and Scripting Interpreter
+    "execute commands through a shell": "T1059",
+    "run commands using PowerShell": "T1059",
+    "use a command interpreter to execute commands": "T1059",
+
+    # T1041 - Exfiltration Over C2 Channel
+    "send collected data over command and control": "T1041",
+    "transfer stolen files through a C2 channel": "T1041",
+    "exfiltrate data using an established command and control connection": "T1041",
+
+    # T1046 - Network Service Discovery
+    "scan hosts for open network services": "T1046",
+    "identify listening services on remote systems": "T1046",
+    "probe a network to find running services": "T1046",
+
+    # T1021 - Remote Services
+    "access systems through remote services": "T1021",
+    "use RDP to connect to another computer": "T1021",
+    "move laterally through SSH": "T1021",
 }
+
 
 for query, technique_id in expected.items():
     technique = next((t for t in techniques if t.id == technique_id), None)
@@ -75,14 +102,25 @@ for query, technique_id in expected.items():
 
     results = search_techniques(techniques, query)
 
-    print("\nTop 5 results:")
+    print("\nTF-IDF results:")
 
-    for result in results[:5]:
+    for rank, result in enumerate(results[:5], start=1):
         score = calculate_relevance_score(
             f"{result.name} {result.description}", query, idf_scores
         )
 
-        print(f"{result.id} | {result.name} | {score:.6f}")
+        print(f"{rank}. {result.id} | {result.name}")
+    
+    expected_rank1 = next(
+        (
+            rank
+            for rank, result in enumerate(results, start=1)
+            if result.id == technique_id
+        ),
+        None,
+    )
+
+    print(f"Expected technique rank: {expected_rank1}")
 
     cosine_results = search_techniques_cosine(techniques, query)
 
@@ -91,7 +129,7 @@ for query, technique_id in expected.items():
     for rank, result in enumerate(cosine_results[:5], start=1):
         print(f"{rank}. {result.id} | {result.name}")
 
-    expected_rank = next(
+    expected_rank2 = next(
         (
             rank
             for rank, result in enumerate(cosine_results, start=1)
@@ -100,7 +138,7 @@ for query, technique_id in expected.items():
         None,
     )
 
-    print(f"Expected technique rank: {expected_rank}")
+    print(f"Expected technique rank: {expected_rank2}")
 
     bm25f_results = search_techniques_bm25f(techniques, query)
 
@@ -109,6 +147,17 @@ for query, technique_id in expected.items():
     for rank, result in enumerate(bm25f_results[:5], start=1):
         print(f"{rank}. {result.id} | {result.name}")
 
+    expected_rank3 = next(
+        (
+            rank
+            for rank, result in enumerate(bm25f_results, start=1)
+            if result.id == technique_id
+        ),
+        None,
+    )
+
+    print(f"Expected technique rank: {expected_rank3}")
+    
     print("\nN-gram Similarity — Top 5:")
 
     scored_techniques = []
@@ -123,7 +172,7 @@ for query, technique_id in expected.items():
     for rank, (technique, score) in enumerate(scored_techniques[:5], start=1):
         print(f"{rank}. {technique.id} | {technique.name} | {score:.4f}")
 
-    expected_rank = next(
+    expected_rank4 = next(
         (
             rank
             for rank, (technique, score) in enumerate(scored_techniques, start=1)
@@ -132,7 +181,7 @@ for query, technique_id in expected.items():
         None,
     )
 
-    print(f"Expected technique rank: {expected_rank}")
+    print(f"Expected technique rank: {expected_rank4}")
 
     hybrid_results = search_techniques_hybrid(techniques, query)
 
@@ -141,7 +190,7 @@ for query, technique_id in expected.items():
     for rank, (technique, score) in enumerate(hybrid_results[:5], start=1):
         print(f"{rank}. {technique.id} | {technique.name} | RRF: {score:.6f}")
 
-    expected_rank = next(
+    expected_rank5 = next(
         (
             rank
             for rank, (result, score) in enumerate(hybrid_results, start=1)
@@ -150,7 +199,7 @@ for query, technique_id in expected.items():
         None,
     )
 
-    print(f"Expected technique rank: {expected_rank}")
+    print(f"Expected technique rank: {expected_rank5}")
 
 methods = {
     "TF-IDF": search_techniques,
