@@ -72,8 +72,10 @@ expected = {
 
     # T1021 - Remote Services
     "access systems through remote services": "T1021",
-    "use RDP to connect to another computer": "T1021",
-    "move laterally through SSH": "T1021",
+    "use SSH as a remote service to access another system": "T1021",
+
+    # T1076 - Remote Desktop Protocol
+    "use RDP to connect to another computer": "T1076",
 }
 
 
