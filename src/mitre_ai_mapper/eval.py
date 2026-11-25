@@ -2,9 +2,7 @@ from mitre_ai_mapper.models import Technique
 
 
 def evaluate_retrieval(
-    techniques: list[Technique], 
-    expected: dict[str, str], 
-    search_function
+    techniques: list[Technique], expected: dict[str, str], search_function
 ) -> dict[str, float]:
 
     metrics = {"top_1": 0, "top_5": 0, "mrr": 0.0}

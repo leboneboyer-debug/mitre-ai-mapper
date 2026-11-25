@@ -8,6 +8,7 @@ from mitre_ai_mapper.search import (
     search_techniques_bm25f,
     search_techniques_ngrams,
     search_techniques_hybrid,
+    search_techniques_weighted_hybrid
 )
 
 
@@ -229,6 +230,13 @@ def test_search_techniques_ngrams(techniques):
 
 def test_search_techniques_hybrid(techniques):
     results = search_techniques_hybrid(techniques, "discover accounts")
+
+    assert results[0][0].name == "Account Discovery"
+
+def test_search_techniques_weighted_hybrid(techniques):
+    results = search_techniques_weighted_hybrid(
+        techniques,
+        "discover accounts")
 
     assert results[0][0].name == "Account Discovery"
 

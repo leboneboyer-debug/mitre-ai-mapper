@@ -17,7 +17,10 @@ from mitre_ai_mapper.bm25 import (
 
 from mitre_ai_mapper.ngrams import calculate_ngram_similarity
 
-from mitre_ai_mapper.fusion import reciprocal_rank_fusion
+from mitre_ai_mapper.fusion import (
+    reciprocal_rank_fusion,
+    weighted_reciprocal_rank_fusion
+)
 
 
 def get_technique(techniques: list[Technique], technique_id: str) -> Technique | None:
@@ -134,3 +137,16 @@ def search_techniques_hybrid(
     ngram_results = search_techniques_ngrams(techniques, query)
 
     return reciprocal_rank_fusion([bm25_results, ngram_results])
+
+def search_techniques_weighted_hybrid(
+    techniques: list[Technique],
+    query: str,
+) -> list[tuple[Technique, float]]:
+
+    bm25_results = search_techniques_bm25f(techniques, query)
+    ngram_results = search_techniques_ngrams(techniques, query)
+
+    return weighted_reciprocal_rank_fusion(
+        [bm25_results, ngram_results],
+        weights=[0.7, 0.3]
+    )

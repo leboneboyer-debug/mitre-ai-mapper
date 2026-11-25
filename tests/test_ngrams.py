@@ -1,8 +1,9 @@
 import math
 from mitre_ai_mapper.ngrams import (
-    generate_ngrams, 
-    calculate_ngram_similarity, 
+    generate_ngrams,
+    calculate_ngram_similarity,
 )
+
 
 def test_trigrams():
     text = "discovery"
@@ -23,6 +24,7 @@ def test_bigrams():
     bigrams = generate_ngrams(text, n=2)
 
     assert bigrams == ["di", "is", "sc", "co", "ov", "ve", "er"]
+
 
 # Test Suite for calculate_ngram_similarity()
 

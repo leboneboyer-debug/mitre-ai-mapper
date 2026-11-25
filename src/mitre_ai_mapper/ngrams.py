@@ -1,7 +1,4 @@
-from mitre_ai_mapper.helpers import (
-    remove_stopwords,
-    normalize_cybersecurity_terms
-)
+from mitre_ai_mapper.helpers import remove_stopwords, normalize_cybersecurity_terms
 
 
 def generate_ngrams(text: str, n: int = 3) -> list[str]:
@@ -12,6 +9,7 @@ def generate_ngrams(text: str, n: int = 3) -> list[str]:
         return []
 
     return [text[i : i + n] for i in range(len(text) - n + 1)]
+
 
 def calculate_ngram_similarity(query: str, document: str) -> float:
 

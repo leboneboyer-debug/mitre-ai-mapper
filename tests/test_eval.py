@@ -84,10 +84,9 @@ def test_evaluate_retrieval_top_5(techniques):
     assert results["top_5"] == 1.0
     assert results["mrr"] == 1 / 3
 
+
 def test_evaluate_retrieval_missing(techniques):
-    expected = {
-        "discover accounts": "T1087"
-    }
+    expected = {"discover accounts": "T1087"}
 
     def mock_search(techniques, query):
         return [
