@@ -36,7 +36,7 @@ def reciprocal_rank_fusion(
 def weighted_reciprocal_rank_fusion(
     ranked_lists: list[list[Technique]],
     weights: list[float],
-    k: int = 60,
+    k: int = 15,
 ) -> list[tuple[Technique, float]]:
 
     if len(weights) != len(ranked_lists):

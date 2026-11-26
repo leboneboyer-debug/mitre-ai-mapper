@@ -148,5 +148,5 @@ def search_techniques_weighted_hybrid(
 
     return weighted_reciprocal_rank_fusion(
         [bm25_results, ngram_results],
-        weights=[0.7, 0.3]
+        weights=[0.5, 0.5]
     )
