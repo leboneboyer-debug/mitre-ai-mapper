@@ -1034,6 +1034,9 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "nltk" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "sentence-transformers" },
     { name = "spacy" },
 ]
@@ -1046,6 +1049,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "nltk", specifier = ">=3.10.4" },
+    { name = "numpy", specifier = ">=2.2.6" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
     { name = "spacy", specifier = ">=3.8.18" },
 ]

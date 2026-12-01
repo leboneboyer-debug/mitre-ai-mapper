@@ -1,12 +1,16 @@
+import time
 from mitre_ai_mapper.loader import load_attack_data, parse_techniques
+
 from mitre_ai_mapper.search import (
     search_techniques,
     search_techniques_cosine,
     search_techniques_bm25f,
     search_techniques_hybrid,
     search_techniques_ngrams,
-    search_techniques_weighted_hybrid
+    search_techniques_weighted_hybrid,
+    search_techniques_weighted_hybrid_2
 )
+
 from mitre_ai_mapper.tfidf import (
     calculate_term_frequency,
     calculate_inverse_document_frequency,
@@ -15,15 +19,22 @@ from mitre_ai_mapper.tfidf import (
 )
 
 from mitre_ai_mapper.ngrams import generate_ngrams, calculate_ngram_similarity
+
+from mitre_ai_mapper.embeddings import EmbeddingRetreiver
+
 from mitre_ai_mapper.eval import evaluate_retrieval
+
 
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
 
+
+bge_retriever = EmbeddingRetreiver()
+bge_retriever.index_techniques(techniques)
+
 documents = [f"{technique.name} {technique.description}" for technique in techniques]
 
 idf_scores = calculate_inverse_document_frequency(documents)
-
 
 expected = {
     # T1003 - Credential Dumping
@@ -69,6 +80,7 @@ expected = {
     "use RDP to connect to another computer": "T1076",
 }
 
+start_time = time.perf_counter()
 
 for query, technique_id in expected.items():
     technique = next((t for t in techniques if t.id == technique_id), None)
@@ -92,46 +104,6 @@ for query, technique_id in expected.items():
     )
 
     print(f"Expected technique score: {score:.6f}")
-
-    results = search_techniques(techniques, query)
-
-    print("\nTF-IDF results:")
-
-    for rank, result in enumerate(results[:5], start=1):
-        score = calculate_relevance_score(
-            f"{result.name} {result.description}", query, idf_scores
-        )
-
-        print(f"{rank}. {result.id} | {result.name}")
-
-    expected_rank = next(
-        (
-            rank
-            for rank, result in enumerate(results, start=1)
-            if result.id == technique_id
-        ),
-        None,
-    )
-
-    print(f"Expected technique rank: {expected_rank}")
-
-    cosine_results = search_techniques_cosine(techniques, query)
-
-    print("\nCosine Similarity — Top 5:")
-
-    for rank, result in enumerate(cosine_results[:5], start=1):
-        print(f"{rank}. {result.id} | {result.name}")
-
-    cosine_rank = next(
-        (
-            rank
-            for rank, result in enumerate(cosine_results, start=1)
-            if result.id == technique_id
-        ),
-        None,
-    )
-
-    print(f"Expected technique rank: {cosine_rank}")
 
     bm25f_results = search_techniques_bm25f(techniques, query)
 
@@ -212,17 +184,41 @@ for query, technique_id in expected.items():
 
     print(f"Expected technique rank: {weighted_expected_rank}")
 
+    weighted_hybrid_bge_results = search_techniques_weighted_hybrid_2(techniques, query, bge_retriever)
+
+    print("BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:")
+
+    for rank, (technique, score) in enumerate(weighted_hybrid_bge_results[:5], start=1):
+        print(f"{rank}. {technique.id} | {technique.name} | WRRF: {score:.6f}")
+
+    weighted_bge_expected_rank = next(
+        (
+            rank
+            for rank, (result, score) in enumerate(weighted_hybrid_bge_results, start=1)
+            if result.id == technique_id
+        ),
+        None,
+    )
+
+    print(f"Expected technique rank: {weighted_bge_expected_rank}")
+
 
 methods = {
-    "TF-IDF": search_techniques,
-    "Cosine": search_techniques_cosine,
     "BM25F": search_techniques_bm25f,
     "N-Gram": search_techniques_ngrams,
-    "Hybrid": search_techniques_hybrid,
-    "Weighted Hybrid": search_techniques_weighted_hybrid
+    "BM25F + N-Grams Hybrid Retrieval": search_techniques_hybrid,
+    "Weighted BM25 + N-Grams Hybrid Retrieval": search_techniques_weighted_hybrid,
+    "Weighted BM25 + BGE Model Hybrid Retrieval": search_techniques_weighted_hybrid_2
 }
 
 for name, search_function in methods.items():
     metrics = evaluate_retrieval(techniques, expected, search_function)
 
     print(f"\n{name}: {metrics}")
+
+end_time = time.perf_counter()
+
+total_time = end_time - start_time
+
+print(f"\nTotal Benchmark Runtime: {total_time:.2f} seconds")
+print(f"Total Benchmark Runtime: {total_time / 60:.2f} minutes")

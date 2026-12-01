@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.10"
 dependencies = [
     "nltk>=3.10.4",
+    "numpy>=2.2.6",
     "sentence-transformers>=6.3.0",
     "spacy>=3.8.18",
 ]

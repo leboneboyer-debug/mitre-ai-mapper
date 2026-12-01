@@ -1,4 +1,5 @@
 from mitre_ai_mapper.models import Technique
+from mitre_ai_mapper.embeddings import EmbeddingRetreiver
 
 from mitre_ai_mapper.tfidf import (
     tokenize,
@@ -150,3 +151,20 @@ def search_techniques_weighted_hybrid(
         [bm25_results, ngram_results],
         weights=[0.6, 0.4]
     )
+
+def search_techniques_weighted_hybrid_2(
+    techniques: list[Technique],
+    query: str,
+    retriever: EmbeddingRetreiver
+) -> list[tuple[Technique, float]]:
+
+    bm25_results = search_techniques_bm25f(techniques, query)
+
+    bge_results = retriever.search(query, top_k=10)  
+
+    return weighted_reciprocal_rank_fusion(
+        [bm25_results, bge_results],
+        weights=[0.5, 0.5]
+    )
+
+
