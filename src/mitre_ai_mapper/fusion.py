@@ -2,7 +2,8 @@ from mitre_ai_mapper.models import Technique
 
 
 def reciprocal_rank_fusion(
-    ranked_lists: list[list[Technique]], k: int = 60
+    ranked_lists: list[list[Technique]],
+    k: int = 60
 ) -> list[tuple[Technique, float]]:
 
     scores = {}
@@ -34,7 +35,7 @@ def reciprocal_rank_fusion(
 
 
 def weighted_reciprocal_rank_fusion(
-    ranked_lists: list[list[Technique]],
+    ranked_lists: list[list[Technique] | list[tuple[Technique, float]]],
     weights: list[float],
     k: int = 60,
 ) -> list[tuple[Technique, float]]:
@@ -55,7 +56,9 @@ def weighted_reciprocal_rank_fusion(
         seen = set()
         deduplicated_list = []
 
-        for technique in ranked_list:
+        for item in ranked_list:
+            technique = item[0] if isinstance(item, tuple) else item
+
             if technique.id not in seen:
                 seen.add(technique.id)
                 deduplicated_list.append(technique)

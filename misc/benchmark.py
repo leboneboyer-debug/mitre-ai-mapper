@@ -105,88 +105,9 @@ for query, technique_id in expected.items():
 
     print(f"Expected technique score: {score:.6f}")
 
-    bm25f_results = search_techniques_bm25f(techniques, query)
-
-    print("\nBM25F — Top 5:")
-
-    for rank, result in enumerate(bm25f_results[:5], start=1):
-        print(f"{rank}. {result.id} | {result.name}")
-
-    bm25f_rank = next(
-        (
-            rank
-            for rank, result in enumerate(bm25f_results, start=1)
-            if result.id == technique_id
-        ),
-        None,
-    )
-
-    print(f"Expected technique rank: {bm25f_rank}")
-
-    print("\nN-gram Similarity — Top 5:")
-
-    scored_techniques = []
-
-    for technique in techniques:
-        score = calculate_ngram_similarity(query, technique.name)
-
-        scored_techniques.append((technique, score))
-
-    scored_techniques.sort(key=lambda item: item[1], reverse=True)
-
-    for rank, (technique, score) in enumerate(scored_techniques[:5], start=1):
-        print(f"{rank}. {technique.id} | {technique.name} | {score:.4f}")
-
-    ngram_rank = next(
-        (
-            rank
-            for rank, (technique, score) in enumerate(scored_techniques, start=1)
-            if technique.id == technique_id
-        ),
-        None,
-    )
-
-    print(f"Expected technique rank: {ngram_rank}")
-
-    hybrid_results = search_techniques_hybrid(techniques, query)
-
-    print("\nBM25F + N-Gram Pipeline (RRF) — Top 5:")
-
-    for rank, (technique, score) in enumerate(hybrid_results[:5], start=1):
-        print(f"{rank}. {technique.id} | {technique.name} | RRF: {score:.6f}")
-
-    hybrid_rank = next(
-        (
-            rank
-            for rank, (result, score) in enumerate(hybrid_results, start=1)
-            if result.id == technique_id
-        ),
-        None,
-    )
-
-    print(f"Expected technique rank: {hybrid_rank}")
-
-    weighted_hybrid_results = search_techniques_weighted_hybrid(techniques, query)
-
-    print("\nBM25F + N-Gram Pipeline (Weighted RRF) — Top 5:")
-
-    for rank, (technique, score) in enumerate(weighted_hybrid_results[:5], start=1):
-        print(f"{rank}. {technique.id} | {technique.name} | RRF: {score:.6f}")
-
-    weighted_expected_rank = next(
-        (
-            rank
-            for rank, (result, score) in enumerate(weighted_hybrid_results, start=1)
-            if result.id == technique_id
-        ),
-        None,
-    )
-
-    print(f"Expected technique rank: {weighted_expected_rank}")
-
     weighted_hybrid_bge_results = search_techniques_weighted_hybrid_2(techniques, query, bge_retriever)
 
-    print("BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:")
+    print("\nBM25F + BGE Model Pipeline (Weighted RRF) — Top 5:")
 
     for rank, (technique, score) in enumerate(weighted_hybrid_bge_results[:5], start=1):
         print(f"{rank}. {technique.id} | {technique.name} | WRRF: {score:.6f}")
@@ -204,11 +125,12 @@ for query, technique_id in expected.items():
 
 
 methods = {
-    "BM25F": search_techniques_bm25f,
-    "N-Gram": search_techniques_ngrams,
-    "BM25F + N-Grams Hybrid Retrieval": search_techniques_hybrid,
-    "Weighted BM25 + N-Grams Hybrid Retrieval": search_techniques_weighted_hybrid,
-    "Weighted BM25 + BGE Model Hybrid Retrieval": search_techniques_weighted_hybrid_2
+    "Weighted BM25 + BGE Model Hybrid Retrieval": (
+        lambda techniques, query:
+        search_techniques_weighted_hybrid_2(
+            techniques, query, bge_retriever
+        )
+    )
 }
 
 for name, search_function in methods.items():
