@@ -81,6 +81,7 @@ expected = {
 }
 
 start_time = time.perf_counter()
+all_results = {}
 
 for query, technique_id in expected.items():
     technique = next((t for t in techniques if t.id == technique_id), None)
@@ -107,6 +108,8 @@ for query, technique_id in expected.items():
 
     weighted_hybrid_bge_results = search_techniques_weighted_hybrid_2(techniques, query, bge_retriever)
 
+    all_results[query] = weighted_hybrid_bge_results
+    
     print("\nBM25F + BGE Model Pipeline (Weighted RRF) — Top 5:")
 
     for rank, (technique, score) in enumerate(weighted_hybrid_bge_results[:5], start=1):
@@ -123,20 +126,43 @@ for query, technique_id in expected.items():
 
     print(f"Expected technique rank: {weighted_bge_expected_rank}")
 
+    
 
-methods = {
-    "Weighted BM25 + BGE Model Hybrid Retrieval": (
-        lambda techniques, query:
-        search_techniques_weighted_hybrid_2(
-            techniques, query, bge_retriever
-        )
+top_1 = 0
+top_5 = 0
+reciprocal_ranks = []
+
+for query, technique_id in expected.items():
+    results = all_results[query]
+
+    expected_rank = next(
+        (
+            rank
+            for rank, (technique, score) in enumerate(results, start=1)
+            if technique.id == technique_id
+        ),
+        None,
     )
+
+    if expected_rank == 1:
+        top_1 += 1
+
+    if expected_rank is not None and expected_rank <= 5:
+        top_5 += 1
+
+    reciprocal_ranks.append(
+        1 / expected_rank if expected_rank is not None else 0
+    )
+
+total_queries = len(expected)
+
+metrics = {
+    "top_1": top_1 / total_queries,
+    "top_5": top_5 / total_queries,
+    "mrr": sum(reciprocal_ranks) / total_queries,
 }
 
-for name, search_function in methods.items():
-    metrics = evaluate_retrieval(techniques, expected, search_function)
-
-    print(f"\n{name}: {metrics}")
+print(f"\nWeighted BM25F + BGE: {metrics}")
 
 end_time = time.perf_counter()
 
