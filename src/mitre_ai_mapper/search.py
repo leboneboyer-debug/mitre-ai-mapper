@@ -17,6 +17,8 @@ from mitre_ai_mapper.bm25 import (
     calculate_bm25f_score,
 )
 
+from mitre_ai_mapper.bm25_index import BM25FIndex
+
 from mitre_ai_mapper.ngrams import calculate_ngram_similarity
 
 from mitre_ai_mapper.fusion import (
@@ -173,3 +175,21 @@ def search_techniques_weighted_hybrid_2(
     )
 
 
+def search_techniques_weighted_hybrid_indexed(
+    index: BM25FIndex,
+    query: str,
+    retriever: EmbeddingRetreiver,
+    top_k: int = 10,
+) -> list[tuple[Technique, float]]:
+    """
+    Same pipeline as search_techniques_weighted_hybrid_2, but BM25F runs on a
+    prebuilt BM25FIndex instead of re-indexing the corpus for every query.
+    """
+
+    bm25_results = index.search(query)
+    bge_results = retriever.search(query, top_k=top_k)
+
+    return weighted_reciprocal_rank_fusion(
+        [bm25_results, bge_results],
+        weights=[0.5, 0.5]
+    )
