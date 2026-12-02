@@ -1,3 +1,4 @@
+import time
 from mitre_ai_mapper.models import Technique
 from mitre_ai_mapper.embeddings import EmbeddingRetreiver
 
@@ -158,9 +159,13 @@ def search_techniques_weighted_hybrid_2(
     retriever: EmbeddingRetreiver
 ) -> list[tuple[Technique, float]]:
 
+    start = time.perf_counter()
     bm25_results = search_techniques_bm25f(techniques, query)
+    bm25f_time = time.perf_counter() - start
 
+    start = time.perf_counter()
     bge_results = retriever.search(query, top_k=10)  
+    bge_time = time.perf_counter() - start
 
     return weighted_reciprocal_rank_fusion(
         [bm25_results, bge_results],
