@@ -161,13 +161,8 @@ def search_techniques_weighted_hybrid_2(
     retriever: EmbeddingRetreiver
 ) -> list[tuple[Technique, float]]:
 
-    start = time.perf_counter()
     bm25_results = search_techniques_bm25f(techniques, query)
-    bm25f_time = time.perf_counter() - start
-
-    start = time.perf_counter()
     bge_results = retriever.search(query, top_k=10)  
-    bge_time = time.perf_counter() - start
 
     return weighted_reciprocal_rank_fusion(
         [bm25_results, bge_results],
@@ -191,5 +186,5 @@ def search_techniques_weighted_hybrid_indexed(
 
     return weighted_reciprocal_rank_fusion(
         [bm25_results, bge_results],
-        weights=[0.5, 0.5]
+        weights=[0.4, 0.6]
     )

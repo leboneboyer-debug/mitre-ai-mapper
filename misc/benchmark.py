@@ -8,7 +8,8 @@ from mitre_ai_mapper.search import (
     search_techniques_hybrid,
     search_techniques_ngrams,
     search_techniques_weighted_hybrid,
-    search_techniques_weighted_hybrid_2
+    search_techniques_weighted_hybrid_2,
+    search_techniques_weighted_hybrid_indexed
 )
 
 from mitre_ai_mapper.tfidf import (
@@ -18,16 +19,18 @@ from mitre_ai_mapper.tfidf import (
     tokenize,
 )
 
+from mitre_ai_mapper.bm25_index import BM25FIndex
+
 from mitre_ai_mapper.ngrams import generate_ngrams, calculate_ngram_similarity
 
 from mitre_ai_mapper.embeddings import EmbeddingRetreiver
 
 from mitre_ai_mapper.eval import evaluate_retrieval
 
-
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
 
+bm25_index = BM25FIndex(techniques)
 
 bge_retriever = EmbeddingRetreiver()
 bge_retriever.index_techniques(techniques)
@@ -106,7 +109,7 @@ for query, technique_id in expected.items():
 
     print(f"Expected technique score: {score:.6f}")
 
-    weighted_hybrid_bge_results = search_techniques_weighted_hybrid_2(techniques, query, bge_retriever)
+    weighted_hybrid_bge_results = search_techniques_weighted_hybrid_indexed(bm25_index, query, bge_retriever)
 
     all_results[query] = weighted_hybrid_bge_results
     
