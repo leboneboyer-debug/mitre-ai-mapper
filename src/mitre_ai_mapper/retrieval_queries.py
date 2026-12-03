@@ -1,0 +1,192 @@
+# DEVELOPMENT SET - 30 Queries
+development_queries = [
+    # T1003 - Credential Dumping
+    {"query": "extract passwords from memory", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "retrieve Windows credentials", "expected": "T1003", "category": "technical_description", "split": "development"},
+    {"query": "dump authentication secrets", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
+
+    # T1087 - Account Discovery
+    {"query": "enumerate user accounts", "expected": "T1087", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "identify accounts on a system", "expected": "T1087", "category": "abstract_behavior", "split": "development"},
+    {"query": "list domain users", "expected": "T1087", "category": "technical_description", "split": "development"},
+
+    # T1057 - Process Discovery
+    {"query": "enumerate running processes", "expected": "T1057", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "identify active processes", "expected": "T1057", "category": "abstract_behavior", "split": "development"},
+    {"query": "list processes executing on a host", "expected": "T1057", "category": "technical_description", "split": "development"},
+
+    # T1082 - System Information Discovery
+    {"query": "determine operating system version", "expected": "T1082", "category": "technical_description", "split": "development"},
+    {"query": "gather host system information", "expected": "T1082", "category": "abstract_behavior", "split": "development"},
+    {"query": "identify hardware configuration", "expected": "T1082", "category": "technical_description", "split": "development"},
+
+    # T1083 - File and Directory Discovery
+    {"query": "enumerate files and folders", "expected": "T1083", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "search directories on a compromised host", "expected": "T1083", "category": "abstract_behavior", "split": "development"},
+    {"query": "locate files on the filesystem", "expected": "T1083", "category": "technical_description", "split": "development"},
+
+    # T1110 - Brute Force
+    {"query": "guess account passwords", "expected": "T1110", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "attempt repeated password logins", "expected": "T1110", "category": "abstract_behavior", "split": "development"},
+    {"query": "try different password combinations against an account", "expected": "T1110", "category": "paraphrased_behavior", "split": "development"},
+
+    # T1059 - Command and Scripting Interpreter
+    {"query": "execute commands through a shell", "expected": "T1059", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "run commands using PowerShell", "expected": "T1059", "category": "technical_description", "split": "development"},
+    {"query": "use a command interpreter to execute commands", "expected": "T1059", "category": "abstract_behavior", "split": "development"},
+
+    # T1041 - Exfiltration Over C2 Channel
+    {"query": "send collected data over command and control", "expected": "T1041", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "transfer stolen files through a C2 channel", "expected": "T1041", "category": "multi_concept", "split": "development"},
+    {"query": "exfiltrate data using an established command and control connection", "expected": "T1041", "category": "technical_description", "split": "development"},
+
+    # T1046 - Network Service Scanning
+    {"query": "scan hosts for open network services", "expected": "T1046", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "identify listening services on remote systems", "expected": "T1046", "category": "technical_description", "split": "development"},
+    {"query": "probe a network to find running services", "expected": "T1046", "category": "paraphrased_behavior", "split": "development"},
+
+    # T1021 - Remote Services
+    {"query": "access systems through remote services", "expected": "T1021", "category": "abstract_behavior", "split": "development"},
+    {"query": "use SSH as a remote service to access another system", "expected": "T1021", "category": "multi_concept", "split": "development"},
+
+    # T1076 - Remote Desktop Protocol
+    {"query": "use RDP to connect to another computer", "expected": "T1076", "category": "technical_description", "split": "development"},
+]
+
+
+# VALIDATION SET — 10 queries
+
+validation_queries = [
+    {
+        "query": "inspect a machine's IP configuration and network interfaces",
+        "expected": "T1016",
+        "category": "technical_description",
+        "split": "validation",
+    },
+    {
+        "query": "enumerate network connections on the compromised host",
+        "expected": "T1049",
+        "category": "paraphrased_behavior",
+        "split": "validation",
+    },
+    {
+        "query": "discover other systems present on the network",
+        "expected": "T1018",
+        "category": "abstract_behavior",
+        "split": "validation",
+    },
+    {
+        "query": "execute malicious code inside the address space of a legitimate process",
+        "expected": "T1055",
+        "category": "technical_description",
+        "split": "validation",
+    },
+    {
+        "query": "use HTTP as an application layer protocol for C2 communications",
+        "expected": "T1071",
+        "category": "direct_terminology",
+        "split": "validation",
+    },
+    {
+        "query": "the operator retrieved a second-stage tool from an external server and copied it onto the infected endpoint",
+        "expected": "T1105",
+        "category": "incident_report_language",
+        "split": "validation",
+    },
+    {
+        "query": "modify Windows registry entries to change host settings",
+        "expected": "T1112",
+        "category": "paraphrased_behavior",
+        "split": "validation",
+    },
+    {
+        "query": "decode an encoded payload before running it",
+        "expected": "T1140",
+        "category": "technical_description",
+        "split": "validation",
+    },
+    {
+        "query": "log in with stolen legitimate credentials to access a remote host",
+        "expected": "T1078",
+        "category": "multi_concept",
+        "split": "validation",
+    },
+    {
+        "query": "a script created a scheduled task to launch the payload at recurring intervals",
+        "expected": "T1053",
+        "category": "incident_report_language",
+        "split": "validation",
+    },
+]
+
+
+# TEST SET — 10 queries
+
+test_queries = [
+    {
+        "query": "collect documents and other files stored on the infected machine",
+        "expected": "T1005",
+        "category": "paraphrased_behavior",
+        "split": "test",
+    },
+    {
+        "query": "rename a malicious executable to resemble a legitimate Windows utility",
+        "expected": "T1036",
+        "category": "technical_description",
+        "split": "test",
+    },
+    {
+        "query": "exploit a local vulnerability to gain higher privileges",
+        "expected": "T1068",
+        "category": "abstract_behavior",
+        "split": "test",
+    },
+    {
+        "query": "send command traffic through a proxy server to conceal its source",
+        "expected": "T1090",
+        "category": "multi_concept",
+        "split": "test",
+    },
+    {
+        "query": "create a new local user account for continued access",
+        "expected": "T1136",
+        "category": "paraphrased_behavior",
+        "split": "test",
+    },
+    {
+        "query": "add an attacker-controlled SSH key to an existing account",
+        "expected": "T1098",
+        "category": "technical_description",
+        "split": "test",
+    },
+    {
+        "query": "enumerate shared folders on remote computers",
+        "expected": "T1135",
+        "category": "direct_terminology",
+        "split": "test",
+    },
+    {
+        "query": "obfuscate malicious code to make static analysis more difficult",
+        "expected": "T1027",
+        "category": "abstract_behavior",
+        "split": "test",
+    },
+    {
+        "query": "disable endpoint security software before executing a payload",
+        "expected": "T1089",
+        "category": "incident_report_language",
+        "split": "test",
+    },
+    {
+        "query": "communicate with a command and control server using DNS queries",
+        "expected": "T1071",
+        "category": "technical_description",
+        "split": "test",
+    },
+]
+
+ALL_QUERIES = (
+    development_queries
+    + validation_queries
+    + test_queries
+)

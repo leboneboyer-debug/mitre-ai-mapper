@@ -3,6 +3,7 @@ from collections import defaultdict
 from typing import Any
 
 from mitre_ai_mapper.models import Technique
+from mitre_ai_mapper.helpers import _unwrap_result
 
 # Find the 1-based rank of the expected technique.
 def _find_expected_rank(results, expected_id: str) -> int | None:
@@ -39,13 +40,8 @@ def evaluate_results(
     split: str | None = None,
 ) -> dict[str, Any]:
     """
-    Each query entry should contain:
-        query: The search query.
-        expected: The expected ATT&CK technique ID.
-        category: The query category.
-        split: The dataset split.
-
-    Missing retrieval results count as unsuccessful queries.
+    Returns overall metrics, category metrics, macro-averaged category
+    metrics, and a per-query diagnostic report.
     """
     selected_queries = [
         item for item in queries

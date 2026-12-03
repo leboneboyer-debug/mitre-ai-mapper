@@ -94,3 +94,8 @@ def remove_stopwords(text: str) -> list[str]:
 
 def normalize_cybersecurity_terms(text: str) -> list[str]:
     return [SYNONYMS.get(word, word) for word in text.lower().split()]
+
+def _unwrap_result(result):
+    if isinstance(result, tuple):
+        return result[0]
+    return result

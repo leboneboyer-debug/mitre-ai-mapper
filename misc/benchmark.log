@@ -1,11 +1,12 @@
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 186/199 [00:00<00:00, 1856.58it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1959.01it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 103/199 [00:00<00:00, 1019.77it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1272.45it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:08<00:41,  8.30s/it]Batches:  33%|███▎      | 2/6 [00:18<00:37,  9.49s/it]Batches:  50%|█████     | 3/6 [00:24<00:23,  7.77s/it]Batches:  67%|██████▋   | 4/6 [00:28<00:13,  6.51s/it]Batches:  83%|████████▎ | 5/6 [00:32<00:05,  5.54s/it]Batches: 100%|██████████| 6/6 [00:35<00:00,  4.65s/it]Batches: 100%|██████████| 6/6 [00:35<00:00,  5.95s/it]
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:07<00:37,  7.53s/it]Batches:  33%|███▎      | 2/6 [00:15<00:31,  7.76s/it]Batches:  50%|█████     | 3/6 [00:21<00:20,  6.84s/it]Batches:  67%|██████▋   | 4/6 [00:25<00:11,  5.93s/it]Batches:  83%|████████▎ | 5/6 [00:29<00:05,  5.25s/it]Batches: 100%|██████████| 6/6 [00:33<00:00,  4.75s/it]Batches: 100%|██████████| 6/6 [00:33<00:00,  5.59s/it]
 
 Query: extract passwords from memory
+Category Type: paraphrased_behavior
 Technique: Credential Dumping
-Query terms: {'memory', 'from', 'extract', 'password'}
-Matching terms: {'memory', 'from', 'extract', 'password'}
+Query terms: {'from', 'password', 'extract', 'memory'}
+Matching terms: {'from', 'password', 'extract', 'memory'}
 Missing terms: set()
 Expected technique score: 0.089949
 
@@ -18,9 +19,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: retrieve Windows credentials
+Category Type: technical_description
 Technique: Credential Dumping
-Query terms: {'credential', 'retrieve', 'windows'}
-Matching terms: {'credential', 'windows'}
+Query terms: {'windows', 'retrieve', 'credential'}
+Matching terms: {'windows', 'credential'}
 Missing terms: {'retrieve'}
 Expected technique score: 0.065046
 
@@ -33,9 +35,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 2
 
 Query: dump authentication secrets
+Category Type: paraphrased_behavior
 Technique: Credential Dumping
-Query terms: {'secret', 'authentication', 'dump'}
-Matching terms: {'secret', 'dump'}
+Query terms: {'authentication', 'dump', 'secret'}
+Matching terms: {'dump', 'secret'}
 Missing terms: {'authentication'}
 Expected technique score: 0.032575
 
@@ -48,9 +51,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: enumerate user accounts
+Category Type: paraphrased_behavior
 Technique: Account Discovery
-Query terms: {'user', 'enumerate', 'account'}
-Matching terms: {'user', 'enumerate', 'account'}
+Query terms: {'user', 'account', 'enumerate'}
+Matching terms: {'user', 'account', 'enumerate'}
 Missing terms: set()
 Expected technique score: 0.116174
 
@@ -63,9 +67,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: identify accounts on a system
+Category Type: abstract_behavior
 Technique: Account Discovery
-Query terms: {'a', 'on', 'account', 'identify', 'system'}
-Matching terms: {'a', 'on', 'account', 'identify', 'system'}
+Query terms: {'on', 'a', 'identify', 'system', 'account'}
+Matching terms: {'on', 'a', 'identify', 'system', 'account'}
 Missing terms: set()
 Expected technique score: 0.065672
 
@@ -78,9 +83,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 2
 
 Query: list domain users
+Category Type: technical_description
 Technique: Account Discovery
-Query terms: {'user', 'list', 'domain'}
-Matching terms: {'user', 'list', 'domain'}
+Query terms: {'user', 'domain', 'list'}
+Matching terms: {'user', 'domain', 'list'}
 Missing terms: set()
 Expected technique score: 0.059708
 
@@ -93,9 +99,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: enumerate running processes
+Category Type: paraphrased_behavior
 Technique: Process Discovery
-Query terms: {'process', 'enumerate', 'running'}
-Matching terms: {'process', 'running'}
+Query terms: {'running', 'process', 'enumerate'}
+Matching terms: {'running', 'process'}
 Missing terms: {'enumerate'}
 Expected technique score: 0.061114
 
@@ -108,6 +115,7 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: identify active processes
+Category Type: abstract_behavior
 Technique: Process Discovery
 Query terms: {'identify', 'active', 'process'}
 Matching terms: {'process'}
@@ -123,10 +131,11 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 3
 
 Query: list processes executing on a host
+Category Type: technical_description
 Technique: Process Discovery
-Query terms: {'execute', 'a', 'list', 'host', 'on', 'process'}
-Matching terms: {'a', 'process', 'on'}
-Missing terms: {'execute', 'list', 'host'}
+Query terms: {'on', 'execute', 'a', 'list', 'process', 'host'}
+Matching terms: {'a', 'on', 'process'}
+Missing terms: {'list', 'host', 'execute'}
 Expected technique score: 0.080419
 
 BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
@@ -138,9 +147,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 8
 
 Query: determine operating system version
+Category Type: technical_description
 Technique: System Information Discovery
-Query terms: {'determine', 'system', 'operating', 'version'}
-Matching terms: {'operating', 'system', 'version'}
+Query terms: {'system', 'version', 'determine', 'operating'}
+Matching terms: {'system', 'version', 'operating'}
 Missing terms: {'determine'}
 Expected technique score: 0.059963
 
@@ -153,9 +163,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: gather host system information
+Category Type: abstract_behavior
 Technique: System Information Discovery
-Query terms: {'gather', 'system', 'host', 'information'}
-Matching terms: {'gather', 'system', 'information'}
+Query terms: {'information', 'system', 'host', 'gather'}
+Matching terms: {'system', 'information', 'gather'}
 Missing terms: {'host'}
 Expected technique score: 0.123426
 
@@ -168,6 +179,7 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 5
 
 Query: identify hardware configuration
+Category Type: technical_description
 Technique: System Information Discovery
 Query terms: {'identify', 'configuration', 'hardware'}
 Matching terms: {'identify', 'configuration', 'hardware'}
@@ -183,9 +195,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: enumerate files and folders
+Category Type: paraphrased_behavior
 Technique: File and Directory Discovery
-Query terms: {'and', 'enumerate', 'file', 'folder'}
-Matching terms: {'and', 'enumerate', 'file', 'folder'}
+Query terms: {'and', 'folder', 'file', 'enumerate'}
+Matching terms: {'and', 'folder', 'file', 'enumerate'}
 Missing terms: set()
 Expected technique score: 0.125270
 
@@ -198,9 +211,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: search directories on a compromised host
+Category Type: abstract_behavior
 Technique: File and Directory Discovery
-Query terms: {'a', 'directory', 'host', 'search', 'on', 'compromise'}
-Matching terms: {'a', 'directory', 'host', 'search', 'on'}
+Query terms: {'on', 'a', 'host', 'compromise', 'directory', 'search'}
+Matching terms: {'on', 'a', 'host', 'directory', 'search'}
 Missing terms: {'compromise'}
 Expected technique score: 0.081702
 
@@ -213,8 +227,9 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: locate files on the filesystem
+Category Type: technical_description
 Technique: File and Directory Discovery
-Query terms: {'the', 'locate', 'filesystem', 'on', 'file'}
+Query terms: {'on', 'the', 'locate', 'filesystem', 'file'}
 Matching terms: {'on', 'file', 'the'}
 Missing terms: {'locate', 'filesystem'}
 Expected technique score: 0.059690
@@ -228,9 +243,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 5
 
 Query: guess account passwords
+Category Type: paraphrased_behavior
 Technique: Brute Force
-Query terms: {'guess', 'account', 'password'}
-Matching terms: {'guess', 'account', 'password'}
+Query terms: {'password', 'account', 'guess'}
+Matching terms: {'password', 'account', 'guess'}
 Missing terms: set()
 Expected technique score: 0.233992
 
@@ -243,9 +259,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 2
 
 Query: attempt repeated password logins
+Category Type: abstract_behavior
 Technique: Brute Force
-Query terms: {'repeat', 'attempt', 'login', 'password'}
-Matching terms: {'attempt', 'login', 'password'}
+Query terms: {'login', 'repeat', 'password', 'attempt'}
+Matching terms: {'login', 'password', 'attempt'}
 Missing terms: {'repeat'}
 Expected technique score: 0.262483
 
@@ -258,9 +275,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: try different password combinations against an account
+Category Type: paraphrased_behavior
 Technique: Brute Force
-Query terms: {'against', 'try', 'password', 'different', 'account', 'combination', 'an'}
-Matching terms: {'different', 'an', 'account', 'password'}
+Query terms: {'against', 'different', 'try', 'an', 'combination', 'password', 'account'}
+Matching terms: {'account', 'password', 'different', 'an'}
 Missing terms: {'against', 'combination', 'try'}
 Expected technique score: 0.238061
 
@@ -273,9 +291,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: execute commands through a shell
+Category Type: paraphrased_behavior
 Technique: Command-Line Interface
-Query terms: {'execute', 'a', 'command', 'shell', 'through'}
-Matching terms: {'execute', 'a', 'command', 'shell', 'through'}
+Query terms: {'execute', 'a', 'shell', 'command', 'through'}
+Matching terms: {'execute', 'a', 'shell', 'command', 'through'}
 Missing terms: set()
 Expected technique score: 0.171305
 
@@ -288,9 +307,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 3
 
 Query: run commands using PowerShell
+Category Type: technical_description
 Technique: Command-Line Interface
-Query terms: {'command', 'powershell', 'use', 'run'}
-Matching terms: {'command', 'use', 'run'}
+Query terms: {'run', 'use', 'powershell', 'command'}
+Matching terms: {'run', 'command', 'use'}
 Missing terms: {'powershell'}
 Expected technique score: 0.122745
 
@@ -303,9 +323,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 34
 
 Query: use a command interpreter to execute commands
+Category Type: abstract_behavior
 Technique: Command-Line Interface
-Query terms: {'a', 'command', 'execute', 'use', 'to', 'interpreter'}
-Matching terms: {'a', 'command', 'execute', 'use', 'to'}
+Query terms: {'execute', 'a', 'interpreter', 'to', 'command', 'use'}
+Matching terms: {'execute', 'a', 'command', 'to', 'use'}
 Missing terms: {'interpreter'}
 Expected technique score: 0.169096
 
@@ -318,9 +339,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 2
 
 Query: send collected data over command and control
+Category Type: paraphrased_behavior
 Technique: Exfiltration Over Command and Control Channel
-Query terms: {'command', 'datum', 'over', 'control', 'and', 'collect', 'send'}
-Matching terms: {'command', 'datum', 'over', 'control', 'and', 'send'}
+Query terms: {'collect', 'control', 'datum', 'and', 'command', 'send', 'over'}
+Matching terms: {'control', 'datum', 'and', 'command', 'send', 'over'}
 Missing terms: {'collect'}
 Expected technique score: 0.260572
 
@@ -333,10 +355,11 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: transfer stolen files through a C2 channel
+Category Type: multi_concept
 Technique: Exfiltration Over Command and Control Channel
-Query terms: {'steal', 'a', 'transfer', 'c2', 'channel', 'through', 'file'}
-Matching terms: {'a', 'c2', 'channel'}
-Missing terms: {'steal', 'transfer', 'through', 'file'}
+Query terms: {'channel', 'a', 'steal', 'transfer', 'c2', 'file', 'through'}
+Matching terms: {'a', 'channel', 'c2'}
+Missing terms: {'steal', 'transfer', 'file', 'through'}
 Expected technique score: 0.133203
 
 BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
@@ -348,10 +371,11 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 16
 
 Query: exfiltrate data using an established command and control connection
+Category Type: technical_description
 Technique: Exfiltration Over Command and Control Channel
-Query terms: {'command', 'datum', 'control', 'and', 'use', 'establish', 'exfiltrate', 'connection', 'an'}
-Matching terms: {'command', 'datum', 'control', 'and', 'use'}
-Missing terms: {'connection', 'establish', 'an', 'exfiltrate'}
+Query terms: {'exfiltrate', 'control', 'datum', 'command', 'an', 'connection', 'establish', 'and', 'use'}
+Matching terms: {'control', 'datum', 'command', 'and', 'use'}
+Missing terms: {'exfiltrate', 'establish', 'connection', 'an'}
 Expected technique score: 0.207737
 
 BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
@@ -363,9 +387,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 3
 
 Query: scan hosts for open network services
+Category Type: paraphrased_behavior
 Technique: Network Service Scanning
-Query terms: {'scan', 'open', 'network', 'host', 'for', 'service'}
-Matching terms: {'scan', 'open', 'network', 'host', 'for', 'service'}
+Query terms: {'network', 'host', 'service', 'open', 'for', 'scan'}
+Matching terms: {'network', 'scan', 'host', 'open', 'for', 'service'}
 Missing terms: set()
 Expected technique score: 0.218836
 
@@ -378,9 +403,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: identify listening services on remote systems
+Category Type: technical_description
 Technique: Network Service Scanning
-Query terms: {'remote', 'on', 'identify', 'service', 'system', 'listening'}
-Matching terms: {'remote', 'on', 'identify', 'service', 'system'}
+Query terms: {'on', 'listening', 'remote', 'identify', 'system', 'service'}
+Matching terms: {'on', 'remote', 'identify', 'system', 'service'}
 Missing terms: {'listening'}
 Expected technique score: 0.133970
 
@@ -393,9 +419,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: probe a network to find running services
+Category Type: paraphrased_behavior
 Technique: Network Service Scanning
-Query terms: {'a', 'run', 'network', 'probe', 'to', 'find', 'service'}
-Matching terms: {'a', 'run', 'network', 'to', 'service'}
+Query terms: {'run', 'network', 'probe', 'a', 'find', 'to', 'service'}
+Matching terms: {'run', 'network', 'a', 'to', 'service'}
 Missing terms: {'find', 'probe'}
 Expected technique score: 0.165216
 
@@ -408,9 +435,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 1
 
 Query: access systems through remote services
+Category Type: abstract_behavior
 Technique: Remote Services
-Query terms: {'remote', 'service', 'access', 'through', 'system'}
-Matching terms: {'remote', 'service', 'system', 'through'}
+Query terms: {'remote', 'access', 'system', 'service', 'through'}
+Matching terms: {'remote', 'system', 'service', 'through'}
 Missing terms: {'access'}
 Expected technique score: 0.195631
 
@@ -423,10 +451,11 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 2
 
 Query: use SSH as a remote service to access another system
+Category Type: multi_concept
 Technique: Remote Services
-Query terms: {'a', 'remote', 'ssh', 'access', 'use', 'another', 'to', 'service', 'system', 'as'}
-Matching terms: {'a', 'remote', 'ssh', 'use', 'to', 'service', 'system', 'as'}
-Missing terms: {'access', 'another'}
+Query terms: {'as', 'a', 'ssh', 'to', 'use', 'remote', 'another', 'access', 'system', 'service'}
+Matching terms: {'as', 'a', 'ssh', 'to', 'use', 'remote', 'system', 'service'}
+Missing terms: {'another', 'access'}
 Expected technique score: 0.329942
 
 BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
@@ -438,9 +467,10 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 Expected technique rank: 3
 
 Query: use RDP to connect to another computer
+Category Type: technical_description
 Technique: Remote Desktop Protocol
-Query terms: {'use', 'another', 'rdp', 'to', 'computer', 'connect'}
-Matching terms: {'use', 'rdp', 'connect', 'to'}
+Query terms: {'connect', 'rdp', 'computer', 'to', 'another', 'use'}
+Matching terms: {'use', 'connect', 'rdp', 'to'}
 Missing terms: {'another', 'computer'}
 Expected technique score: 0.192564
 
@@ -452,25 +482,340 @@ BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
 5. T1043 | Commonly Used Port | WRRF: 0.014888
 Expected technique rank: 1
 
-Overall Metrics:
-{'top_1': 0.5333333333333333, 'top_5': 0.9, 'mrr': 0.6816748366013071, 'query_count': 30}
+Query: inspect a machine's IP configuration and network interfaces
+Category Type: technical_description
+Technique: System Network Configuration Discovery
+Query terms: {'network', 'inspect', 'ip', 'a', 'configuration', 'interface', "'s", 'and', 'machine'}
+Matching terms: {'a', 'network', 'configuration', 'and'}
+Missing terms: {'inspect', 'ip', 'interface', "'s", 'machine'}
+Expected technique score: 0.124018
 
-Category Metrics:
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1040 | Network Sniffing | WRRF: 0.016027
+2. T1016 | System Network Configuration Discovery | WRRF: 0.015550
+3. T1046 | Network Service Scanning | WRRF: 0.015152
+4. T1018 | Remote System Discovery | WRRF: 0.015079
+5. T1061 | Graphical User Interface | WRRF: 0.013977
+Expected technique rank: 2
 
-abstract_behavior:
-{'top_1': 0.2857142857142857, 'top_5': 1.0, 'mrr': 0.5761904761904761, 'query_count': 7}
+Query: enumerate network connections on the compromised host
+Category Type: paraphrased_behavior
+Technique: System Network Connections Discovery
+Query terms: {'on', 'network', 'the', 'host', 'enumerate', 'connection', 'compromise'}
+Matching terms: {'on', 'network', 'the', 'connection', 'compromise'}
+Missing terms: {'host', 'enumerate'}
+Expected technique score: 0.096599
 
-multi_concept:
-{'top_1': 0.0, 'top_5': 0.5, 'mrr': 0.19791666666666666, 'query_count': 2}
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1102 | Web Service | WRRF: 0.016393
+2. T1087 | Account Discovery | WRRF: 0.015341
+3. T1040 | Network Sniffing | WRRF: 0.015147
+4. T1049 | System Network Connections Discovery | WRRF: 0.015003
+5. T1126 | Network Share Connection Removal | WRRF: 0.014794
+Expected technique rank: 4
 
-paraphrased_behavior:
-{'top_1': 0.8181818181818182, 'top_5': 1.0, 'mrr': 0.8939393939393938, 'query_count': 11}
+Query: discover other systems present on the network
+Category Type: abstract_behavior
+Technique: Remote System Discovery
+Query terms: {'on', 'network', 'the', 'discover', 'other', 'present', 'system'}
+Matching terms: {'on', 'network', 'the', 'discover', 'other', 'system'}
+Missing terms: {'present'}
+Expected technique score: 0.173734
 
-technical_description:
-{'top_1': 0.5, 'top_5': 0.8, 'mrr': 0.6187745098039216, 'query_count': 10}
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1018 | Remote System Discovery | WRRF: 0.016081
+2. T1082 | System Information Discovery | WRRF: 0.015147
+3. T1135 | Network Share Discovery | WRRF: 0.014439
+4. T1016 | System Network Configuration Discovery | WRRF: 0.014281
+5. T1049 | System Network Connections Discovery | WRRF: 0.013457
+Expected technique rank: 1
 
-Macro-Averaged Category Metrics:
-{'top_1': 0.400974025974026, 'top_5': 0.825, 'mrr': 0.5717052616501145}
+Query: execute malicious code inside the address space of a legitimate process
+Category Type: technical_description
+Technique: Process Injection
+Query terms: {'address', 'code', 'the', 'execute', 'of', 'malicious', 'a', 'inside', 'space', 'legitimate', 'process'}
+Matching terms: {'address', 'code', 'execute', 'the', 'of', 'malicious', 'a', 'inside', 'space', 'legitimate', 'process'}
+Missing terms: set()
+Expected technique score: 0.226606
 
-Total Benchmark Runtime: 2.78 seconds
-Total Benchmark Runtime: 0.05 minutes
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1055 | Process Injection | WRRF: 0.016393
+2. T1151 | Space after Filename | WRRF: 0.016027
+3. T1036 | Masquerading | WRRF: 0.015321
+4. T1179 | Hooking | WRRF: 0.015016
+5. T1140 | Deobfuscate/Decode Files or Information | WRRF: 0.014379
+Expected technique rank: 1
+
+Query: use HTTP as an application layer protocol for C2 communications
+Category Type: direct_terminology
+Technique: Standard Application Layer Protocol
+Query terms: {'communication', 'as', 'application', 'protocol', 'an', 'layer', 'http', 'use', 'c2', 'for'}
+Matching terms: {'communication', 'as', 'application', 'protocol', 'an', 'layer', 'http', 'use', 'c2', 'for'}
+Missing terms: set()
+Expected technique score: 0.328756
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1095 | Standard Non-Application Layer Protocol | WRRF: 0.016288
+2. T1071 | Standard Application Layer Protocol | WRRF: 0.016235
+3. T1001 | Data Obfuscation | WRRF: 0.015774
+4. T1094 | Custom Command and Control Protocol | WRRF: 0.015304
+5. T1079 | Multilayer Encryption | WRRF: 0.015245
+Expected technique rank: 2
+
+Query: the operator retrieved a second-stage tool from an external server and copied it onto the infected endpoint
+Category Type: incident_report_language
+Technique: Remote File Copy
+Query terms: {'stage', 'retrieve', 'from', 'server', 'the', 'a', 'endpoint', 'an', 'external', 'and', 'second', 'infected', 'it', 'copy', 'onto', 'tool', 'operator'}
+Matching terms: {'stage', 'from', 'server', 'the', 'a', 'an', 'external', 'and', 'it', 'copy', 'tool'}
+Missing terms: {'retrieve', 'endpoint', 'second', 'infected', 'onto', 'operator'}
+Expected technique score: 0.248584
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1104 | Multi-Stage Channels | WRRF: 0.016393
+2. T1108 | Redundant Access | WRRF: 0.016027
+3. T1105 | Remote File Copy | WRRF: 0.015682
+4. T1091 | Replication Through Removable Media | WRRF: 0.014973
+5. T1072 | Third-party Software | WRRF: 0.014570
+Expected technique rank: 3
+
+Query: modify Windows registry entries to change host settings
+Category Type: paraphrased_behavior
+Technique: Modify Registry
+Query terms: {'registry', 'entry', 'host', 'modify', 'windows', 'change', 'setting', 'to'}
+Matching terms: {'registry', 'entry', 'host', 'modify', 'windows', 'change', 'to'}
+Missing terms: {'setting'}
+Expected technique score: 0.249362
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1112 | Modify Registry | WRRF: 0.016393
+2. T1031 | Modify Existing Service | WRRF: 0.016027
+3. T1042 | Change Default File Association | WRRF: 0.015407
+4. T1060 | Registry Run Keys / Start Folder | WRRF: 0.015345
+5. T1058 | Service Registry Permissions Weakness | WRRF: 0.015158
+Expected technique rank: 1
+
+Query: decode an encoded payload before running it
+Category Type: technical_description
+Technique: Deobfuscate/Decode Files or Information
+Query terms: {'payload', 'run', 'decode', 'an', 'encode', 'it', 'before'}
+Matching terms: {'it', 'before', 'decode', 'an'}
+Missing terms: {'payload', 'encode', 'run'}
+Expected technique score: 0.106792
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1140 | Deobfuscate/Decode Files or Information | WRRF: 0.016288
+2. T1132 | Data Encoding | WRRF: 0.016027
+3. T1001 | Data Obfuscation | WRRF: 0.015494
+4. T1024 | Custom Cryptographic Protocol | WRRF: 0.015257
+5. T1041 | Exfiltration Over Command and Control Channel | WRRF: 0.015205
+Expected technique rank: 1
+
+Query: log in with stolen legitimate credentials to access a remote host
+Category Type: multi_concept
+Technique: Valid Accounts
+Query terms: {'with', 'a', 'in', 'steal', 'legitimate', 'host', 'credential', 'to', 'remote', 'log', 'access'}
+Matching terms: {'with', 'a', 'in', 'steal', 'legitimate', 'host', 'credential', 'to', 'remote', 'log', 'access'}
+Missing terms: set()
+Expected technique score: 0.254810
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1076 | Remote Desktop Protocol | WRRF: 0.016393
+2. T1078 | Valid Accounts | WRRF: 0.016129
+3. T1133 | External Remote Services | WRRF: 0.015774
+4. T1184 | SSH Hijacking | WRRF: 0.015724
+5. T1003 | Credential Dumping | WRRF: 0.014888
+Expected technique rank: 2
+
+Query: a script created a scheduled task to launch the payload at recurring intervals
+Category Type: incident_report_language
+Technique: Scheduled Task
+Query terms: {'payload', 'the', 'script', 'a', 'interval', 'schedule', 'create', 'at', 'recur', 'to', 'launch', 'task'}
+Matching terms: {'the', 'script', 'a', 'schedule', 'create', 'at', 'to', 'task'}
+Missing terms: {'payload', 'launch', 'interval', 'recur'}
+Expected technique score: 0.456578
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1168 | Local Job Scheduling | WRRF: 0.016393
+2. T1053 | Scheduled Task | WRRF: 0.016129
+3. T1029 | Scheduled Transfer | WRRF: 0.015873
+4. T1064 | Scripting | WRRF: 0.015345
+5. T1159 | Launch Agent | WRRF: 0.015109
+Expected technique rank: 2
+
+Query: collect documents and other files stored on the infected machine
+Category Type: paraphrased_behavior
+Technique: Data from Local System
+Query terms: {'on', 'document', 'collect', 'the', 'other', 'store', 'and', 'machine', 'infected', 'file'}
+Matching terms: {'on', 'the', 'collect', 'and', 'file'}
+Missing terms: {'document', 'other', 'store', 'machine', 'infected'}
+Expected technique score: 0.178818
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1119 | Automated Collection | WRRF: 0.015718
+2. T1005 | Data from Local System | WRRF: 0.014439
+3. T1025 | Data from Removable Media | WRRF: 0.013968
+4. T1080 | Taint Shared Content | WRRF: 0.013890
+5. T1074 | Data Staged | WRRF: 0.013586
+Expected technique rank: 2
+
+Query: rename a malicious executable to resemble a legitimate Windows utility
+Category Type: technical_description
+Technique: Masquerading
+Query terms: {'executable', 'a', 'malicious', 'resemble', 'legitimate', 'windows', 'rename', 'to', 'utility'}
+Matching terms: {'executable', 'a', 'malicious', 'legitimate', 'windows', 'rename', 'to', 'utility'}
+Missing terms: {'resemble'}
+Expected technique score: 0.190870
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1036 | Masquerading | WRRF: 0.016393
+2. T1127 | Trusted Developer Utilities | WRRF: 0.015475
+3. T1044 | File System Permissions Weakness | WRRF: 0.015440
+4. T1038 | DLL Search Order Hijacking | WRRF: 0.015436
+5. T1023 | Shortcut Modification | WRRF: 0.015238
+Expected technique rank: 1
+
+Query: exploit a local vulnerability to gain higher privileges
+Category Type: abstract_behavior
+Technique: Exploitation of Vulnerability
+Query terms: {'a', 'high', 'local', 'vulnerability', 'privilege', 'to', 'exploit', 'gain'}
+Matching terms: {'a', 'high', 'vulnerability', 'to', 'exploit', 'privilege'}
+Missing terms: {'local', 'gain'}
+Expected technique score: 0.245079
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1068 | Exploitation of Vulnerability | WRRF: 0.016393
+2. T1088 | Bypass User Account Control | WRRF: 0.015975
+3. T1044 | File System Permissions Weakness | WRRF: 0.015529
+4. T1141 | Input Prompt | WRRF: 0.015061
+5. T1078 | Valid Accounts | WRRF: 0.014872
+Expected technique rank: 1
+
+Query: send command traffic through a proxy server to conceal its source
+Category Type: multi_concept
+Technique: Connection Proxy
+Query terms: {'server', 'its', 'a', 'conceal', 'to', 'source', 'command', 'traffic', 'send', 'proxy', 'through'}
+Matching terms: {'server', 'a', 'to', 'source', 'command', 'traffic', 'send', 'proxy', 'through'}
+Missing terms: {'conceal', 'its'}
+Expected technique score: 0.158130
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1090 | Connection Proxy | WRRF: 0.016288
+2. T1188 | Multi-hop Proxy | WRRF: 0.016081
+3. T1001 | Data Obfuscation | WRRF: 0.015648
+4. T1094 | Custom Command and Control Protocol | WRRF: 0.014137
+5. T1020 | Automated Exfiltration | WRRF: 0.014127
+Expected technique rank: 1
+
+Query: create a new local user account for continued access
+Category Type: paraphrased_behavior
+Technique: Create Account
+Query terms: {'a', 'local', 'create', 'continued', 'for', 'user', 'access', 'account', 'new'}
+Matching terms: {'a', 'local', 'create', 'for', 'user', 'access', 'account'}
+Missing terms: {'continued', 'new'}
+Expected technique score: 0.425173
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1136 | Create Account | WRRF: 0.016393
+2. T1147 | Hidden Users | WRRF: 0.016027
+3. T1078 | Valid Accounts | WRRF: 0.015774
+4. T1174 | Password Filter DLL | WRRF: 0.014977
+5. T1037 | Logon Scripts | WRRF: 0.014756
+Expected technique rank: 1
+
+Query: add an attacker-controlled SSH key to an existing account
+Category Type: technical_description
+Technique: Account Manipulation
+Query terms: {'add', 'control', 'ssh', 'exist', 'an', 'to', 'attacker', 'account', 'key'}
+Matching terms: {'add', 'account', 'an', 'to'}
+Missing terms: {'control', 'ssh', 'exist', 'attacker', 'key'}
+Expected technique score: 0.149087
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1184 | SSH Hijacking | WRRF: 0.016393
+2. T1145 | Private Keys | WRRF: 0.015580
+3. T1098 | Account Manipulation | WRRF: 0.015475
+4. T1101 | Security Support Provider | WRRF: 0.014725
+5. T1078 | Valid Accounts | WRRF: 0.014361
+Expected technique rank: 3
+
+Query: enumerate shared folders on remote computers
+Category Type: direct_terminology
+Technique: Network Share Discovery
+Query terms: {'share', 'on', 'enumerate', 'computer', 'remote', 'folder'}
+Matching terms: {'remote', 'share', 'on', 'folder'}
+Missing terms: {'computer', 'enumerate'}
+Expected technique score: 0.170917
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1135 | Network Share Discovery | WRRF: 0.016393
+2. T1080 | Taint Shared Content | WRRF: 0.015975
+3. T1039 | Data from Network Shared Drive | WRRF: 0.015927
+4. T1077 | Windows Admin Shares | WRRF: 0.015436
+5. T1083 | File and Directory Discovery | WRRF: 0.015173
+Expected technique rank: 1
+
+Query: obfuscate malicious code to make static analysis more difficult
+Category Type: abstract_behavior
+Technique: Obfuscated Files or Information
+Query terms: {'analysis', 'obfuscate', 'code', 'make', 'malicious', 'difficult', 'static', 'more', 'to'}
+Matching terms: {'analysis', 'obfuscate', 'make', 'malicious', 'difficult', 'to'}
+Missing terms: {'static', 'code', 'more'}
+Expected technique score: 0.174057
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1027 | Obfuscated Files or Information | WRRF: 0.016393
+2. T1001 | Data Obfuscation | WRRF: 0.015678
+3. T1140 | Deobfuscate/Decode Files or Information | WRRF: 0.015392
+4. T1036 | Masquerading | WRRF: 0.013293
+5. T1024 | Custom Cryptographic Protocol | WRRF: 0.012867
+Expected technique rank: 1
+
+Query: disable endpoint security software before executing a payload
+Category Type: incident_report_language
+Technique: Disabling Security Tools
+Query terms: {'payload', 'execute', 'a', 'endpoint', 'disable', 'software', 'before', 'security'}
+Matching terms: {'disable', 'security', 'software'}
+Missing terms: {'payload', 'execute', 'a', 'endpoint', 'before'}
+Expected technique score: 0.205189
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1089 | Disabling Security Tools | WRRF: 0.016393
+2. T1068 | Exploitation of Vulnerability | WRRF: 0.015083
+3. T1183 | Image File Execution Options Injection | WRRF: 0.014621
+4. T1044 | File System Permissions Weakness | WRRF: 0.014511
+5. T1038 | DLL Search Order Hijacking | WRRF: 0.013636
+Expected technique rank: 1
+
+Query: communicate with a command and control server using DNS queries
+Category Type: technical_description
+Technique: Standard Application Layer Protocol
+Query terms: {'query', 'server', 'dns', 'with', 'a', 'control', 'and', 'communicate', 'command', 'use'}
+Matching terms: {'dns', 'server', 'with', 'a', 'and', 'communicate', 'command', 'use'}
+Missing terms: {'control', 'query'}
+Expected technique score: 0.170495
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1094 | Custom Command and Control Protocol | WRRF: 0.016086
+2. T1102 | Web Service | WRRF: 0.015345
+3. T1041 | Exfiltration Over Command and Control Channel | WRRF: 0.015233
+4. T1012 | Query Registry | WRRF: 0.014849
+5. T1001 | Data Obfuscation | WRRF: 0.014359
+Expected technique rank: 11
+
+DEVELOPMENT RESULTS
+Overall: {'top_1': 0.5333333333333333, 'top_5': 0.9, 'mrr': 0.6816748366013071, 'query_count': 30}
+By Category: {'abstract_behavior': {'top_1': 0.2857142857142857, 'top_5': 1.0, 'mrr': 0.5761904761904761, 'query_count': 7}, 'multi_concept': {'top_1': 0.0, 'top_5': 0.5, 'mrr': 0.19791666666666666, 'query_count': 2}, 'paraphrased_behavior': {'top_1': 0.8181818181818182, 'top_5': 1.0, 'mrr': 0.8939393939393938, 'query_count': 11}, 'technical_description': {'top_1': 0.5, 'top_5': 0.8, 'mrr': 0.6187745098039216, 'query_count': 10}}
+Macro Category: {'top_1': 0.400974025974026, 'top_5': 0.825, 'mrr': 0.5717052616501145}
+
+VALIDATION RESULTS
+Overall: {'top_1': 0.4, 'top_5': 1.0, 'mrr': 0.6583333333333334, 'query_count': 10}
+By Category: {'abstract_behavior': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 1}, 'direct_terminology': {'top_1': 0.0, 'top_5': 1.0, 'mrr': 0.5, 'query_count': 1}, 'incident_report_language': {'top_1': 0.0, 'top_5': 1.0, 'mrr': 0.41666666666666663, 'query_count': 2}, 'multi_concept': {'top_1': 0.0, 'top_5': 1.0, 'mrr': 0.5, 'query_count': 1}, 'paraphrased_behavior': {'top_1': 0.5, 'top_5': 1.0, 'mrr': 0.625, 'query_count': 2}, 'technical_description': {'top_1': 0.6666666666666666, 'top_5': 1.0, 'mrr': 0.8333333333333334, 'query_count': 3}}
+Macro Category: {'top_1': 0.3611111111111111, 'top_5': 1.0, 'mrr': 0.6458333333333334}
+
+TEST RESULTS
+Overall: {'top_1': 0.7, 'top_5': 0.9, 'mrr': 0.7924242424242424, 'query_count': 10}
+By Category: {'abstract_behavior': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 2}, 'direct_terminology': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 1}, 'incident_report_language': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 1}, 'multi_concept': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 1}, 'paraphrased_behavior': {'top_1': 0.5, 'top_5': 1.0, 'mrr': 0.75, 'query_count': 2}, 'technical_description': {'top_1': 0.3333333333333333, 'top_5': 0.6666666666666666, 'mrr': 0.4747474747474747, 'query_count': 3}}
+Macro Category: {'top_1': 0.8055555555555555, 'top_5': 0.9444444444444445, 'mrr': 0.8707912457912458}
+
+Total Benchmark Runtime: 5.13 seconds
+Total Benchmark Runtime: 0.09 minutes
