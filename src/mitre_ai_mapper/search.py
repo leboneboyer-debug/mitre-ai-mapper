@@ -27,6 +27,7 @@ from mitre_ai_mapper.fusion import (
 )
 
 
+# Retrieves a single technique by its exact ID, or None if not found.
 def get_technique(techniques: list[Technique], technique_id: str) -> Technique | None:
     for technique in techniques:
         if technique.id == technique_id:
@@ -34,6 +35,7 @@ def get_technique(techniques: list[Technique], technique_id: str) -> Technique |
     return None
 
 
+# Ranks matching techniques using TF-IDF relevance scoring over name and description.
 def search_techniques(techniques: list[Technique], query: str) -> list[Technique]:
 
     documents = [
@@ -53,6 +55,7 @@ def search_techniques(techniques: list[Technique], query: str) -> list[Technique
     return [technique for technique, score in scored_techniques if score > 0]
 
 
+# Ranks matching techniques using TF-IDF cosine similarity over name and description.
 def search_techniques_cosine(
     techniques: list[Technique], query: str
 ) -> list[Technique]:
@@ -74,6 +77,7 @@ def search_techniques_cosine(
     return [technique for technique, score in scored_techniques if score > 0]
 
 
+# Ranks matching techniques using field-weighted BM25F over name and description.
 def search_techniques_bm25f(techniques: list[Technique], query: str) -> list[Technique]:
 
     corpus = [
@@ -116,6 +120,7 @@ def search_techniques_bm25f(techniques: list[Technique], query: str) -> list[Tec
     return [technique for technique, score in scored_techniques if score > 0]
 
 
+# Ranks techniques by n-gram similarity between the query and technique name.
 def search_techniques_ngrams(
     techniques: list[Technique], query: str
 ) -> list[Technique]:
@@ -142,6 +147,8 @@ def search_techniques_hybrid(
 
     return reciprocal_rank_fusion([bm25_results, ngram_results])
 
+
+# Combines BM25F and N-Grams using weighted reciprocal rank fusion.
 def search_techniques_weighted_hybrid(
     techniques: list[Technique],
     query: str,
@@ -155,6 +162,8 @@ def search_techniques_weighted_hybrid(
         weights=[0.6, 0.4]
     )
 
+
+# Combines BM25F and embedding retrieval with equal weights using RRF.
 def search_techniques_weighted_hybrid_2(
     techniques: list[Technique],
     query: str,
@@ -162,7 +171,7 @@ def search_techniques_weighted_hybrid_2(
 ) -> list[tuple[Technique, float]]:
 
     bm25_results = search_techniques_bm25f(techniques, query)
-    bge_results = retriever.search(query, top_k=10)  
+    bge_results = retriever.search(query, top_k=10)
 
     return weighted_reciprocal_rank_fusion(
         [bm25_results, bge_results],
@@ -170,6 +179,7 @@ def search_techniques_weighted_hybrid_2(
     )
 
 
+# Runs weighted RRF over a prebuilt BM25F index and embedding retriever results.
 def search_techniques_weighted_hybrid_indexed(
     index: BM25FIndex,
     query: str,

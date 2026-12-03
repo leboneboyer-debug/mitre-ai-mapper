@@ -1,6 +1,7 @@
 from mitre_ai_mapper.models import Technique
 
 
+# Combines multiple ranked lists into a single ranked list using Reciprocal Rank Fusion.
 def reciprocal_rank_fusion(
     ranked_lists: list[list[Technique]],
     k: int = 60
@@ -13,6 +14,7 @@ def reciprocal_rank_fusion(
         seen = set()
         deduplicated_list = []
 
+        # Deduplication removes later duplicate occurrences in the list so later items shift up and take the removed duplicates' rank positions.
         for technique in ranked_list:
             if technique.id not in seen:
                 seen.add(technique.id)
@@ -34,6 +36,7 @@ def reciprocal_rank_fusion(
     return [(techniques_by_id[tech_id], score) for tech_id, score in sorted_items]
 
 
+# Combines multiple ranked lists using weighted Reciprocal Rank Fusion.
 def weighted_reciprocal_rank_fusion(
     ranked_lists: list[list[Technique] | list[tuple[Technique, float]]],
     weights: list[float],
@@ -56,6 +59,8 @@ def weighted_reciprocal_rank_fusion(
         seen = set()
         deduplicated_list = []
 
+        # Deduplication removes later duplicate occurrences in the list 
+        # so later items shift up and take the removed duplicates' rank positions.
         for item in ranked_list:
             technique = item[0] if isinstance(item, tuple) else item
 

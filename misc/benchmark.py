@@ -25,7 +25,7 @@ from mitre_ai_mapper.ngrams import generate_ngrams, calculate_ngram_similarity
 
 from mitre_ai_mapper.embeddings import EmbeddingRetreiver
 
-from mitre_ai_mapper.eval import evaluate_retrieval
+from mitre_ai_mapper.eval import evaluate_results
 
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
@@ -39,54 +39,67 @@ documents = [f"{technique.name} {technique.description}" for technique in techni
 
 idf_scores = calculate_inverse_document_frequency(documents)
 
-expected = {
+queries = [
     # T1003 - Credential Dumping
-    "extract passwords from memory": "T1003",
-    "retrieve Windows credentials": "T1003",
-    "dump authentication secrets": "T1003",
+    {"query": "extract passwords from memory", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "retrieve Windows credentials", "expected": "T1003", "category": "technical_description", "split": "development"},
+    {"query": "dump authentication secrets", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
+
     # T1087 - Account Discovery
-    "enumerate user accounts": "T1087",
-    "identify accounts on a system": "T1087",
-    "list domain users": "T1087",
+    {"query": "enumerate user accounts", "expected": "T1087", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "identify accounts on a system", "expected": "T1087", "category": "abstract_behavior", "split": "development"},
+    {"query": "list domain users", "expected": "T1087", "category": "technical_description", "split": "development"},
+
     # T1057 - Process Discovery
-    "enumerate running processes": "T1057",
-    "identify active processes": "T1057",
-    "list processes executing on a host": "T1057",
+    {"query": "enumerate running processes", "expected": "T1057", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "identify active processes", "expected": "T1057", "category": "abstract_behavior", "split": "development"},
+    {"query": "list processes executing on a host", "expected": "T1057", "category": "technical_description", "split": "development"},
+
     # T1082 - System Information Discovery
-    "determine operating system version": "T1082",
-    "gather host system information": "T1082",
-    "identify hardware configuration": "T1082",
+    {"query": "determine operating system version", "expected": "T1082", "category": "technical_description", "split": "development"},
+    {"query": "gather host system information", "expected": "T1082", "category": "abstract_behavior", "split": "development"},
+    {"query": "identify hardware configuration", "expected": "T1082", "category": "technical_description", "split": "development"},
+
     # T1083 - File and Directory Discovery
-    "enumerate files and folders": "T1083",
-    "search directories on a compromised host": "T1083",
-    "locate files on the filesystem": "T1083",
+    {"query": "enumerate files and folders", "expected": "T1083", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "search directories on a compromised host", "expected": "T1083", "category": "abstract_behavior", "split": "development"},
+    {"query": "locate files on the filesystem", "expected": "T1083", "category": "technical_description", "split": "development"},
+
     # T1110 - Brute Force
-    "guess account passwords": "T1110",
-    "attempt repeated password logins": "T1110",
-    "try different password combinations against an account": "T1110",
+    {"query": "guess account passwords", "expected": "T1110", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "attempt repeated password logins", "expected": "T1110", "category": "abstract_behavior", "split": "development"},
+    {"query": "try different password combinations against an account", "expected": "T1110", "category": "paraphrased_behavior", "split": "development"},
+
     # T1059 - Command and Scripting Interpreter
-    "execute commands through a shell": "T1059",
-    "run commands using PowerShell": "T1059",
-    "use a command interpreter to execute commands": "T1059",
+    {"query": "execute commands through a shell", "expected": "T1059", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "run commands using PowerShell", "expected": "T1059", "category": "technical_description", "split": "development"},
+    {"query": "use a command interpreter to execute commands", "expected": "T1059", "category": "abstract_behavior", "split": "development"},
+
     # T1041 - Exfiltration Over C2 Channel
-    "send collected data over command and control": "T1041",
-    "transfer stolen files through a C2 channel": "T1041",
-    "exfiltrate data using an established command and control connection": "T1041",
-    # T1046 - Network Service Discovery
-    "scan hosts for open network services": "T1046",
-    "identify listening services on remote systems": "T1046",
-    "probe a network to find running services": "T1046",
+    {"query": "send collected data over command and control", "expected": "T1041", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "transfer stolen files through a C2 channel", "expected": "T1041", "category": "multi_concept", "split": "development"},
+    {"query": "exfiltrate data using an established command and control connection", "expected": "T1041", "category": "technical_description", "split": "development"},
+
+    # T1046 - Network Service Scanning
+    {"query": "scan hosts for open network services", "expected": "T1046", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "identify listening services on remote systems", "expected": "T1046", "category": "technical_description", "split": "development"},
+    {"query": "probe a network to find running services", "expected": "T1046", "category": "paraphrased_behavior", "split": "development"},
+
     # T1021 - Remote Services
-    "access systems through remote services": "T1021",
-    "use SSH as a remote service to access another system": "T1021",
+    {"query": "access systems through remote services", "expected": "T1021", "category": "abstract_behavior", "split": "development"},
+    {"query": "use SSH as a remote service to access another system", "expected": "T1021", "category": "multi_concept", "split": "development"},
+
     # T1076 - Remote Desktop Protocol
-    "use RDP to connect to another computer": "T1076",
-}
+    {"query": "use RDP to connect to another computer", "expected": "T1076", "category": "technical_description", "split": "development"},
+]
 
 start_time = time.perf_counter()
 all_results = {}
 
-for query, technique_id in expected.items():
+for item in queries:
+    query = item["query"]
+    technique_id = item["expected"]
+
     technique = next((t for t in techniques if t.id == technique_id), None)
 
     print(f"\nQuery: {query}")
@@ -129,43 +142,19 @@ for query, technique_id in expected.items():
 
     print(f"Expected technique rank: {weighted_bge_expected_rank}")
 
-    
+metrics = evaluate_results(queries, all_results)
 
-top_1 = 0
-top_5 = 0
-reciprocal_ranks = []
+print("\nOverall Metrics:")
+print(metrics["overall"])
 
-for query, technique_id in expected.items():
-    results = all_results[query]
+print("\nCategory Metrics:")
 
-    expected_rank = next(
-        (
-            rank
-            for rank, (technique, score) in enumerate(results, start=1)
-            if technique.id == technique_id
-        ),
-        None,
-    )
+for category, category_metrics in metrics["by_category"].items():
+    print(f"\n{category}:")
+    print(category_metrics)
 
-    if expected_rank == 1:
-        top_1 += 1
-
-    if expected_rank is not None and expected_rank <= 5:
-        top_5 += 1
-
-    reciprocal_ranks.append(
-        1 / expected_rank if expected_rank is not None else 0
-    )
-
-total_queries = len(expected)
-
-metrics = {
-    "top_1": top_1 / total_queries,
-    "top_5": top_5 / total_queries,
-    "mrr": sum(reciprocal_ranks) / total_queries,
-}
-
-print(f"\nWeighted BM25F + BGE: {metrics}")
+print("\nMacro-Averaged Category Metrics:")
+print(metrics["macro_category"])
 
 end_time = time.perf_counter()
 

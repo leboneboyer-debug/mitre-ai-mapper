@@ -1,6 +1,6 @@
 from mitre_ai_mapper.helpers import remove_stopwords, normalize_cybersecurity_terms
 
-
+# Generates overlapping character n-grams of length n from normalized text.
 def generate_ngrams(text: str, n: int = 3) -> list[str]:
 
     text = text.lower().strip()
@@ -11,6 +11,7 @@ def generate_ngrams(text: str, n: int = 3) -> list[str]:
     return [text[i : i + n] for i in range(len(text) - n + 1)]
 
 
+# Computes average best-match character Jaccard similarity from query terms to document terms.
 def calculate_ngram_similarity(query: str, document: str) -> float:
 
     if not query:

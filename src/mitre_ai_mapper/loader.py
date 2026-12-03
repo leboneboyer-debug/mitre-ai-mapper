@@ -3,7 +3,7 @@ from pathlib import Path
 
 from mitre_ai_mapper.models import Technique
 
-
+# Loads and parses JSON data from a file path into a dictionary.
 def load_attack_data(path: str | Path) -> dict:
     path = Path(path)
 
@@ -11,6 +11,7 @@ def load_attack_data(path: str | Path) -> dict:
         return json.load(file)
 
 
+# Returns the first external reference dictionary from "mitre-attack", or None if absent.
 def get_attack_reference(obj: dict) -> dict | None:
     for reference in obj.get("external_references", []):
         if reference.get("source_name") == "mitre-attack":
@@ -18,6 +19,7 @@ def get_attack_reference(obj: dict) -> dict | None:
     return None
 
 
+# Builds a Technique object from a MITRE ATT&CK dictionary, or returns None if required fields are missing.
 def parse_technique(obj: dict) -> Technique | None:
     reference = get_attack_reference(obj)
 
@@ -35,6 +37,7 @@ def parse_technique(obj: dict) -> Technique | None:
     return Technique(technique_id, name, description, url)
 
 
+# Extracts and parses all valid "attack-pattern" objects from the loaded dataset into Technique instances.
 def parse_techniques(data: dict) -> list[Technique]:
     techniques = []
 

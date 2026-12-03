@@ -1,101 +1,156 @@
 import pytest
 
-from mitre_ai_mapper.models import Technique
-from mitre_ai_mapper.eval import evaluate_retrieval
 
-from mitre_ai_mapper.search import (
-    search_techniques,
-    search_techniques_bm25f,
-    search_techniques_cosine,
-    search_techniques_hybrid,
-    search_techniques_ngrams,
-)
+from types import SimpleNamespace
+
+from mitre_ai_mapper.eval import evaluate_results
 
 
-@pytest.fixture
-def techniques():
-    return [
-        Technique(
-            id="T1134",
-            name="Access Token Manipulation",
-            description="Manipulate access tokens to operate under another user.",
-            url="https://attack.mitre.org/techniques/T1134/",
-        ),
-        Technique(
-            id="T1087",
-            name="Account Discovery",
-            description="Discover accounts on a system or domain.",
-            url="https://attack.mitre.org/techniques/T1087/",
-        ),
-        Technique(
-            id="T1098",
-            name="Account Manipulation",
-            description="Modify account settings to maintain access.",
-            url="https://attack.mitre.org/techniques/T1098/",
-        ),
-        Technique(
-            id="T1178",
-            name="SID-History Injection",
-            description="Uses access tokens to inject in SID-history attributes",
-            url="https://attack.mitre.org/techniques/T1178/",
-        ),
+def make_technique(technique_id):
+    return SimpleNamespace(id=technique_id)
+
+
+def test_evaluate_results_calculates_overall_metrics():
+    queries = [
+        {
+            "query": "query one",
+            "expected": "T1003",
+            "category": "paraphrased_behavior",
+            "split": "development",
+        },
+        {
+            "query": "query two",
+            "expected": "T1087",
+            "category": "technical_description",
+            "split": "development",
+        },
+        {
+            "query": "query three",
+            "expected": "T1057",
+            "category": "paraphrased_behavior",
+            "split": "development",
+        },
     ]
 
+    results = {
+        "query one": [make_technique("T1003")],
+        "query two": [
+            make_technique("T1082"),
+            make_technique("T1087"),
+        ],
+        "query three": [
+            make_technique("T1082"),
+            make_technique("T1083"),
+            make_technique("T1057"),
+        ],
+    }
 
-def test_evaluate_retrival_top_1(techniques):
-    expected = {"discover accounts": "T1087"}
+    metrics = evaluate_results(queries, results)
 
-    def mock_search(techniques, query):
-        return [
-            Technique(
-                id="T1087",
-                name="Account Discovery",
-                description="Discover accounts on a system or domain.",
-                url="https://attack.mitre.org/techniques/T1087/",
-            ),
-            Technique(
-                id="T1136",
-                name="Create Account",
-                description="Create a new account",
-                url="https://attack.mitre.org/techniques/T1136/",
-            ),
+    assert metrics["overall"]["top_1"] == 1 / 3
+    assert metrics["overall"]["top_5"] == 1.0
+    assert abs(metrics["overall"]["mrr"] - (1 + 0.5 + 1 / 3) / 3) < 1e-9
+    assert metrics["overall"]["query_count"] == 3
+
+
+def test_evaluate_results_groups_by_category():
+    queries = [
+        {
+            "query": "query one",
+            "expected": "T1003",
+            "category": "paraphrased_behavior",
+            "split": "development",
+        },
+        {
+            "query": "query two",
+            "expected": "T1087",
+            "category": "technical_description",
+            "split": "development",
+        },
+        {
+            "query": "query three",
+            "expected": "T1057",
+            "category": "paraphrased_behavior",
+            "split": "development",
+        },
+    ]
+
+    results = {
+        "query one": [make_technique("T1003")],
+        "query two": [make_technique("T1087")],
+        "query three": [make_technique("T1057")],
+    }
+
+    metrics = evaluate_results(queries, results)
+
+    assert metrics["by_category"]["paraphrased_behavior"]["query_count"] == 2
+    assert metrics["by_category"]["technical_description"]["query_count"] == 1
+    assert metrics["by_category"]["paraphrased_behavior"]["top_1"] == 1.0
+
+
+def test_evaluate_results_handles_missing_results():
+    queries = [
+        {
+            "query": "missing query",
+            "expected": "T1003",
+            "category": "abstract_behavior",
+            "split": "development",
+        }
+    ]
+
+    metrics = evaluate_results(queries, {})
+
+    assert metrics["overall"]["top_1"] == 0.0
+    assert metrics["overall"]["top_5"] == 0.0
+    assert metrics["overall"]["mrr"] == 0.0
+
+
+def test_evaluate_results_filters_by_split():
+    queries = [
+        {
+            "query": "development query",
+            "expected": "T1003",
+            "category": "paraphrased_behavior",
+            "split": "development",
+        },
+        {
+            "query": "validation query",
+            "expected": "T1087",
+            "category": "technical_description",
+            "split": "validation",
+        },
+    ]
+
+    results = {
+        "development query": [make_technique("T1003")],
+        "validation query": [make_technique("T1082")],
+    }
+
+    metrics = evaluate_results(queries, results, split="development")
+
+    assert metrics["overall"]["query_count"] == 1
+    assert metrics["overall"]["top_1"] == 1.0
+
+
+def test_evaluate_results_accepts_scored_tuples():
+    queries = [
+        {
+            "query": "tuple query",
+            "expected": "T1003",
+            "category": "technical_description",
+            "split": "development",
+        }
+    ]
+
+    results = {
+        "tuple query": [
+            (make_technique("T1087"), 0.9),
+            (make_technique("T1003"), 0.8),
         ]
+    }
 
-    results = evaluate_retrieval(techniques, expected, mock_search)
+    metrics = evaluate_results(queries, results)
 
-    assert results["top_1"] == 1.0
-    assert results["top_5"] == 1.0
-    assert results["mrr"] == 1.0
-
-
-def test_evaluate_retrieval_top_5(techniques):
-    expected = {"discover accounts": "T1087"}
-
-    def mock_search(techniques, query):
-        return [
-            Technique("T1134", "Access Token Manipulation", "Description", "url"),
-            Technique("T1136", "Create Account", "Description", "url"),
-            Technique("T1087", "Account Discovery", "Description", "url"),
-        ]
-
-    results = evaluate_retrieval(techniques, expected, mock_search)
-
-    assert results["top_1"] == 0.0
-    assert results["top_5"] == 1.0
-    assert results["mrr"] == 1 / 3
-
-
-def test_evaluate_retrieval_missing(techniques):
-    expected = {"discover accounts": "T1087"}
-
-    def mock_search(techniques, query):
-        return [
-            Technique("T1134", "Access Token Manipulation", "Description", "url"),
-            Technique("T1136", "Create Account", "Description", "url"),
-        ]
-
-    results = evaluate_retrieval(techniques, expected, mock_search)
-
-    assert results["top_1"] == 0.0
-    assert results["top_5"] == 0.0
-    assert results["mrr"] == 0.0
+    assert metrics["overall"]["top_1"] == 0.0
+    assert metrics["overall"]["top_5"] == 1.0
+    assert metrics["overall"]["mrr"] == 0.5

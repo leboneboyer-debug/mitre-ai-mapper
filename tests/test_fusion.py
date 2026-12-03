@@ -193,7 +193,7 @@ def test_weighted_rrf_deduplicates_techniques():
     )
 
     assert len(results) == 2
-    assert results[0][1] == (0.7 / 16) + (0.3 / 16)
+    assert results[0][1] == (0.7 / 61) + (0.3 / 61)
 
 
 def test_weighted_rrf_empty_rankings():

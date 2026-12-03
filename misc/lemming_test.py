@@ -32,3 +32,7 @@ print(custom_spacy_tokenizer("trash dumping"))
 
 print(custom_spacy_tokenizer("discover accounts"))
 # Output: ['discover', 'account', 'discover_account', 'account_discover']
+
+print(custom_spacy_tokenizer("accessing data"))
+# Output: ['access', 'data', 'access_data']
+

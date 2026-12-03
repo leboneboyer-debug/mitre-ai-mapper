@@ -3,6 +3,7 @@ import math
 from mitre_ai_mapper.tfidf import tokenize, calculate_term_frequency
 
 
+# Computes smoothed Robertson-Sparck Jones IDF weights for all unique terms in the corpus.
 def calculate_bm25_idf(corpus: list[str]) -> dict[str, float]:
     total_docs = len(corpus)
     if total_docs == 0:
@@ -29,6 +30,7 @@ def calculate_bm25_idf(corpus: list[str]) -> dict[str, float]:
     return bm25_idf
 
 
+# Computes average token lengths across the "name" and "description" fields for a corpus.
 def calculate_average_field_lengths(corpus: list[dict[str, str]]) -> dict[str, float]:
 
     if len(corpus) == 0:
@@ -48,6 +50,7 @@ def calculate_average_field_lengths(corpus: list[dict[str, str]]) -> dict[str, f
     return avg_lengths
 
 
+# Computes length-normalized, field-weighted term frequency for a term across document fields.
 def calculate_bm25f_term_frequency(
     document: dict[str, str],
     term: str,
@@ -97,6 +100,7 @@ def calculate_bm25f_term_frequency(
     return bm25f_tf
 
 
+# Computes the final saturated BM25F score for a term from weighted TF, IDF, and k1.
 def calculate_bm25f_score(bm25f_tf: float, idf: float, k1: float) -> float:
 
     numerator = (k1 + 1) * bm25f_tf
