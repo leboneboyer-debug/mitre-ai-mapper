@@ -184,6 +184,69 @@ test_queries = [
     },
 ]
 
+test_queries2 = [
+    {
+        "query": "Configure a user's shell initialization file to automatically execute an unauthorized command whenever a new terminal session starts.",
+        "expected": "T1156",
+        "category": "paraphrased_behavior",
+        "split" : "test"
+    },
+    {
+        "query": "Modify a utility available on the Windows sign-in screen so that it launches a command interpreter without requiring the user to authenticate.",
+        "expected": "T1015",
+        "category": "technical_description",
+        "split" : "test"
+    },
+    {
+        "query": "Automatically transfer collected information from a compromised environment to an external destination using scripts or other automated processes.",
+        "expected": "T1020",
+        "category": "abstract_behavior",
+        "split" : "test"
+    },
+    {
+        "query": "Capture packets traveling across a computer's wired or wireless network connection to obtain information exchanged between other systems.",
+        "expected": "T1040",
+        "category": "technical_description",
+        "split" : "test"
+    },
+    {
+        "query": "Rename a malicious executable to resemble a legitimate system program so that security tools and administrators are less likely to recognize it.",
+        "expected": "T1036",
+        "category": "paraphrased_behavior",
+        "split" : "test"
+    },
+    {
+        "query": "Alter the contents of a suspicious executable through encryption or encoding to make its functionality harder for analysts and security tools to identify.",
+        "expected": "T1027",
+        "category": "abstract_behavior",
+        "split" : "test"
+    },
+    {
+        "query": "Inspect a compromised machine to identify the security groups and associated permissions assigned to local or domain users.",
+        "expected": "T1069",
+        "category": "technical_description",
+        "split" : "test"
+    },
+    {
+        "query": "Change the recorded creation and modification dates of files so that recently introduced malicious files appear to have existed for much longer.",
+        "expected": "T1099",
+        "category": "paraphrased_behavior",
+        "split" : "test"
+    },
+    {
+        "query": "Configure a malicious library in a system registry location so that it is automatically loaded whenever certain applications create new processes.",
+        "expected": "T1182",
+        "category": "technical_description",
+        "split" : "test"
+    },
+    {
+        "query": "Identify external devices connected to a compromised workstation, including hardware attached through its available ports.",
+        "expected": "T1120",
+        "category": "abstract_behavior",
+        "split" : "test"
+    },
+]
+
 
 ALL_QUERIES = (
     development_queries

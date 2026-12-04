@@ -2,16 +2,20 @@ STOPWORDS = {
     "a",
     "an",
     "the",
+    "their"
+    "'s"
     "and",
     "or",
     "but",
     "if",
+    "it",
     "then",
     "else",
     "when",
     "at",
     "by",
     "for",
+    "may"
     "with",
     "about",
     "against",
@@ -30,6 +34,7 @@ STOPWORDS = {
     "in",
     "out",
     "on",
+    "of"
     "off",
     "over",
     "under",
@@ -56,6 +61,7 @@ STOPWORDS = {
     "same",
     "so",
     "than",
+    "that"
     "too",
     "very",
     "can",
