@@ -121,7 +121,7 @@ validation_queries = [
 
 # VALIDATION SET — 10 queries
 
-TEST_QUERIES = [
+test_queries = [
     {
         "query": "Search the compromised computer for locally stored documents that may contain sensitive information.",
         "expected_id": "T1005",
