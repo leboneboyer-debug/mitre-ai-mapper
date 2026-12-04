@@ -8,7 +8,7 @@ examples = [
     "dump dumping dumped",
     "credential credentials",
     "access accessing accessed",
-    "privilege privileges",
+    "",
 ]
 
 for example in examples:

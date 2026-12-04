@@ -1,5 +1,4 @@
 # DEVELOPMENT SET - 30 Queries
-
 development_queries = [
     # T1003 - Credential Dumping
     {"query": "extract passwords from memory", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
@@ -58,17 +57,68 @@ development_queries = [
 # VALIDATION SET — 10 queries
 
 validation_queries = [
-    {"query": "retrieve passwords from process memory", "expected": "T1003", "category": "paraphrased_behavior", "split": "validation"},
-    {"query": "Find user accounts configured on a host", "expected": "T1087", "category": "abstract_behavior", "split": "validation"},
-    {"query": "enumerate running processes on an endpoint", "expected": "T1057", "category": "paraphrased_behavior", "split": "validation"},
-    {"query": "discover the configuration of hardware", "expected": "T1082", "category": "paraphrased_behavior", "split": "validation"},
-    {"query": "browse files and information on a user account", "expected": "T1083", "category": "multi_concept", "split": "validation"},
-    {"query": "overwhelming a computer system", "expected": "T1110", "category": "abstract_behavior", "split": "validation"},
-    {"query": "run commands from a CLI", "expected": "T1059", "category": "technical_description", "split": "validation"},
-    {"query": "run a network scan to determine running services", "expected": "T1046", "category": "paraphrased_behavior", "split": "validation"},
-    {"query": "access systems through SSH remotely", "expected": "T1021", "category": "abstract_behavior", "split": "validation"},
-    {"query": "connect to a seperarte computer using RDP", "expected": "T1076", "category": "technical_description", "split": "validation"},
+    {
+        "query": "inspect a machine's IP configuration and network interfaces",
+        "expected": "T1016",
+        "category": "technical_description",
+        "split": "validation",
+    },
+    {
+        "query": "enumerate network connections on the compromised host",
+        "expected": "T1049",
+        "category": "paraphrased_behavior",
+        "split": "validation",
+    },
+    {
+        "query": "discover other systems present on the network",
+        "expected": "T1018",
+        "category": "abstract_behavior",
+        "split": "validation",
+    },
+    {
+        "query": "compressing or encrypting an executable to change its file signature",
+        "expected": "T1045",
+        "category": "paraphrased_behavior",
+        "split": "validation"
+    }
+    {
+        "query": "execute malicious code inside the address space of a legitimate process",
+        "expected": "T1055",
+        "category": "technical_description",
+        "split": "validation",
+    },
+    {
+        "query": "the operator retrieved a second-stage tool from an external server and copied it onto the infected endpoint",
+        "expected": "T1105",
+        "category": "incident_report_language",
+        "split": "validation",
+    },
+    {
+        "query": "modify Windows registry entries to change host settings",
+        "expected": "T1112",
+        "category": "paraphrased_behavior",
+        "split": "validation",
+    },
+    {
+        "query": "decode an encoded payload before running it",
+        "expected": "T1140",
+        "category": "technical_description",
+        "split": "validation",
+    },
+    {
+        "query": "log in with stolen legitimate credentials to access a remote host",
+        "expected": "T1078",
+        "category": "multi_concept",
+        "split": "validation",
+    },
+    {
+        "query": "a script created a scheduled task to launch the payload at recurring intervals",
+        "expected": "T1053",
+        "category": "incident_report_language",
+        "split": "validation",
+    },
 ]
+
 
 
 # TEST SET — 10 queries
@@ -87,8 +137,8 @@ test_queries = [
         "split": "test",
     },
     {
-        "query": "obfuscate malicious code to make static analysis more difficult",
-        "expected": "T1027",
+        "query": "exploit a local vulnerability to gain higher privileges",
+        "expected": "T1068",
         "category": "abstract_behavior",
         "split": "test",
     },
@@ -136,8 +186,6 @@ test_queries = [
     },
 ]
 
-# 30/10/10
-# Will increase later on
 ALL_QUERIES = (
     development_queries
     + validation_queries

@@ -3,6 +3,7 @@ import re
 
 # Small-scale NLP model
 import spacy
+from mitre_ai_mapper.helpers import STOPWORDS
 
 nlp = spacy.load("en_core_web_sm", disable=["parser", "ner"])
 
@@ -10,17 +11,21 @@ nlp = spacy.load("en_core_web_sm", disable=["parser", "ner"])
 # Tokenize words in a stirng, removing attached punctuation
 def tokenize(text: str) -> list[str]:
     doc = nlp(text)
-
     tokens = []
 
     for token in doc:
         if token.is_punct or token.is_space:
             continue
 
+        raw_lower = token.text.lower()
         lemma = token.lemma_.lower()
 
         if lemma.startswith(".") and len(lemma) > 1:
             lemma = lemma[1:]
+
+        # Check both raw word and lemma in case STOPWORDS has "is" vs "be"
+        if raw_lower in STOPWORDS or lemma in STOPWORDS:
+            continue
 
         tokens.append(lemma)
 
