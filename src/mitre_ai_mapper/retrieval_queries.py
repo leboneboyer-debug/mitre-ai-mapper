@@ -119,69 +119,68 @@ validation_queries = [
     },
 ]
 
-
-
 # TEST SET — 10 queries
+# Expected IDs are absent from both development and validation.
 
 test_queries = [
     {
-        "query": "collect documents and other files stored on the infected machine",
-        "expected": "T1005",
-        "category": "paraphrased_behavior",
-        "split": "test",
-    },
-    {
-        "query": "rename a malicious executable to resemble a legitimate Windows utility",
-        "expected": "T1036",
-        "category": "technical_description",
-        "split": "test",
-    },
-    {
-        "query": "exploit a local vulnerability to gain higher privileges",
-        "expected": "T1068",
+        "query": "establish a hidden communication channel with an external command server",
+        "expected": "T1571",
         "category": "abstract_behavior",
         "split": "test",
     },
     {
-        "query": "send command traffic through a proxy server to conceal its source",
-        "expected": "T1090",
+        "query": "use a legitimate remote access tool to maintain control of a compromised endpoint",
+        "expected": "T1219",
         "category": "multi_concept",
         "split": "test",
     },
     {
-        "query": "create a new local user account for continued access",
-        "expected": "T1136",
-        "category": "paraphrased_behavior",
-        "split": "test",
-    },
-    {
-        "query": "add an attacker-controlled SSH key to an existing account",
-        "expected": "T1098",
+        "query": "copy files from a remote network share onto the compromised machine",
+        "expected": "T1039",
         "category": "technical_description",
         "split": "test",
     },
     {
-        "query": "enumerate shared folders on remote computers",
-        "expected": "T1135",
-        "category": "direct_terminology",
-        "split": "test",
-    },
-    {
-        "query": "obfuscate malicious code to make static analysis more difficult",
-        "expected": "T1027",
-        "category": "abstract_behavior",
-        "split": "test",
-    },
-    {
-        "query": "disable endpoint security software before executing a payload",
-        "expected": "T1089",
+        "query": "the attacker configured malware to launch automatically whenever a user signed in",
+        "expected": "T1547",
         "category": "incident_report_language",
         "split": "test",
     },
     {
-        "query": "communicate with a command and control server using DNS queries",
-        "expected": "T1071",
+        "query": "capture screenshots of the victim's desktop to monitor their activity",
+        "expected": "T1113",
+        "category": "paraphrased_behavior",
+        "split": "test",
+    },
+    {
+        "query": "search local files for documents containing sensitive information",
+        "expected": "T1005",
         "category": "technical_description",
+        "split": "test",
+    },
+    {
+        "query": "use stolen authentication material to impersonate another user",
+        "expected": "T1550",
+        "category": "multi_concept",
+        "split": "test",
+    },
+    {
+        "query": "delete logs and other records that could reveal the intrusion",
+        "expected": "T1070",
+        "category": "paraphrased_behavior",
+        "split": "test",
+    },
+    {
+        "query": "the malware collected keystrokes while the user typed sensitive information",
+        "expected": "T1056",
+        "category": "incident_report_language",
+        "split": "test",
+    },
+    {
+        "query": "modify the system boot process so malicious code executes during startup",
+        "expected": "T1542",
+        "category": "abstract_behavior",
         "split": "test",
     },
 ]
