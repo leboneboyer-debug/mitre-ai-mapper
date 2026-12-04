@@ -22,7 +22,7 @@ class EmbeddingRetreiver:
         self.techniques = techniques
 
         technique_texts = [
-            f"{technique.name}. {technique.description}"
+            f"{technique.name}. {technique.description.split(chr(10))[0]}"
             for technique in techniques
         ]
 
