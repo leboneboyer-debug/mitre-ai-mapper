@@ -136,7 +136,7 @@ test_queries = [
     },
     {
         "query": "Record the keys a user presses so the operator can collect information entered through the keyboard.",
-        "expected_id": "T1056",
+        "expected": "T1056",
         "category": "paraphrased_behavior",
         "split" : "test"
     },
