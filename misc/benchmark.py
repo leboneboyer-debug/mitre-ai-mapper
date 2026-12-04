@@ -1,4 +1,20 @@
 import time
+import argparse
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Evaluate MITRE ATT&CK retrieval performance."
+    )
+
+    parser.add_argument(
+        "--include-test",
+        action="store_true",
+        help="Include the held-out test split in the benchmark."
+    )
+
+    return parser.parse_args()
+
 from mitre_ai_mapper.loader import load_attack_data, parse_techniques
 
 from mitre_ai_mapper.search import (
@@ -23,7 +39,7 @@ from mitre_ai_mapper.bm25_index import BM25FIndex
 from mitre_ai_mapper.ngrams import generate_ngrams, calculate_ngram_similarity
 from mitre_ai_mapper.embeddings import EmbeddingRetreiver
 from mitre_ai_mapper.eval import evaluate_results
-from mitre_ai_mapper.retrieval_queries import ALL_QUERIES
+from mitre_ai_mapper.queries.retrieval_queries import ALL_QUERIES
 
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
@@ -37,7 +53,18 @@ documents = [f"{technique.name} {technique.description}" for technique in techni
 
 idf_scores = calculate_inverse_document_frequency(documents)
 
-queries = ALL_QUERIES
+args = parse_args()
+
+queries = [
+    item for item in ALL_QUERIES
+    if item["split"] in ("development", "validation")
+]
+
+if args.include_test:
+    queries += [
+        item for item in ALL_QUERIES
+        if item["split"] == "test"
+    ]
 
 start_time = time.perf_counter()
 all_results = {}
@@ -46,61 +73,74 @@ for item in queries:
     query = item["query"]
     technique_id = item["expected"]
     category_type = item["category"]
+    split_name = item["split"]
 
     technique = next((t for t in techniques if t.id == technique_id), None)
 
-    print(f"\nQuery: {query}")
-    print(f"Category Type: {category_type}")
-
     if technique is None:
-        print(f"{technique_id} not found in dataset")
+        if split_name != "test":
+            print(f"{technique_id} not found in dataset")
         continue
-
-    query_terms = set(tokenize(query))
-    document_terms = set(tokenize(f"{technique.name} {technique.description}"))
-
-    print(f"Technique: {technique.name}")
-    print(f"Query terms: {query_terms}")
-    print(f"Matching terms: {query_terms & document_terms}")
-    print(f"Missing terms: {query_terms - document_terms}")
-
-    score = calculate_relevance_score(
-        f"{technique.name} {technique.description}", query, idf_scores
-    )
-
-    print(f"Expected technique score: {score:.6f}")
-
-    weighted_hybrid_bge_results = search_techniques_weighted_hybrid_indexed(bm25_index, query, bge_retriever)
-
-    all_results[query] = weighted_hybrid_bge_results
     
-    print("\nBM25F + BGE Model Pipeline (Weighted RRF) — Top 5:")
+    weighted_hybrid_bge_results = search_techniques_weighted_hybrid_indexed(bm25_index, query, bge_retriever)
+    all_results[query] = weighted_hybrid_bge_results
 
-    for rank, (technique, score) in enumerate(weighted_hybrid_bge_results[:5], start=1):
-        print(f"{rank}. {technique.id} | {technique.name} | WRRF: {score:.6f}")
+    if split_name != "test":
+        print(f"\nQuery: {query}")
+        print(f"Category Type: {category_type}")
+        print(f"Technique: {technique.name}")
 
-    weighted_bge_expected_rank = next(
-        (
-            rank
-            for rank, (result, score) in enumerate(weighted_hybrid_bge_results, start=1)
-            if result.id == technique_id
-        ),
-        None,
-    )
+        query_terms = set(tokenize(query))
+        print(f"Query terms: {query_terms}")
+    
+        print("\nBM25F + BGE Model Pipeline (Weighted RRF) — Top 5:")
 
-    print(f"Expected technique rank: {weighted_bge_expected_rank}")
+        for rank, (technique, score) in enumerate(weighted_hybrid_bge_results[:5], start=1):
+            print(f"{rank}. {technique.id} | {technique.name} | WRRF: {score:.6f}")
 
-for split_name in ("development", "validation", "test"):
+        weighted_bge_expected_rank = next(
+            (
+                rank
+                for rank, (result, score) in enumerate(weighted_hybrid_bge_results, start=1)
+                if result.id == technique_id
+            ),
+            None,
+        )
+
+        print(f"Expected technique rank: {weighted_bge_expected_rank}")
+
+splits_to_evaluate = ["development", "validation"]
+
+if args.include_test:
+    splits_to_evaluate.append("test")
+
+for split_name in splits_to_evaluate:
     evaluation = evaluate_results(
         queries,
         all_results,
         split=split_name,
     )
 
-    print(f"\n{split_name.upper()} RESULTS")
-    print("Overall:", evaluation["overall"])
-    print("By Category:", evaluation["by_category"])
-    print("Macro Category:", evaluation["macro_category"])
+    print(f"\n{'=' * 50}")
+    print(f"{split_name.upper()} RESULTS")
+    print(f"{'=' * 50}")
+
+    if split_name == "test":
+        # Only aggregate category metrics are displayed.
+        print("\nTest Category Metrics:")
+
+        for category, metrics in evaluation["by_category"].items():
+            print(f"\n{category}")
+            print(f"  Query Count: {metrics['query_count']}")
+            print(f"  Top-1:       {metrics['top_1']:.4f}")
+            print(f"  Top-5:       {metrics['top_5']:.4f}")
+            print(f"  MRR:         {metrics['mrr']:.4f}")
+
+    else:
+        # Development and validation retain detailed aggregate reporting.
+        print("Overall:", evaluation["overall"])
+        print("By Category:", evaluation["by_category"])
+        print("Macro Category:", evaluation["macro_category"])
 
 end_time = time.perf_counter()
 
