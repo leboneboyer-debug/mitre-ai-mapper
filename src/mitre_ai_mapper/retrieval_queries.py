@@ -1,4 +1,5 @@
 # DEVELOPMENT SET - 30 Queries
+
 development_queries = [
     # T1003 - Credential Dumping
     {"query": "extract passwords from memory", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
@@ -135,6 +136,8 @@ test_queries = [
     },
 ]
 
+# 30/10/10
+# Will increase later on
 ALL_QUERIES = (
     development_queries
     + validation_queries
