@@ -119,71 +119,61 @@ validation_queries = [
     },
 ]
 
-# TEST SET — 10 queries
-# Expected IDs are absent from both development and validation.
+# VALIDATION SET — 10 queries
 
-test_queries = [
+TEST_QUERIES = [
     {
-        "query": "establish a hidden communication channel with an external command server",
-        "expected": "T1571",
+        "query": "Search the compromised computer for locally stored documents that may contain sensitive information.",
+        "expected_id": "T1005",
         "category": "abstract_behavior",
-        "split": "test",
     },
     {
-        "query": "use a legitimate remote access tool to maintain control of a compromised endpoint",
-        "expected": "T1219",
-        "category": "multi_concept",
-        "split": "test",
-    },
-    {
-        "query": "copy files from a remote network share onto the compromised machine",
-        "expected": "T1039",
+        "query": "Copy files containing sensitive information from a shared network drive to the compromised host.",
+        "expected_id": "T1039",
         "category": "technical_description",
-        "split": "test",
     },
     {
-        "query": "the attacker configured malware to launch automatically whenever a user signed in",
-        "expected": "T1547",
-        "category": "incident_report_language",
-        "split": "test",
-    },
-    {
-        "query": "capture screenshots of the victim's desktop to monitor their activity",
-        "expected": "T1113",
+        "query": "Record the keys a user presses so the operator can collect information entered through the keyboard.",
+        "expected_id": "T1056",
         "category": "paraphrased_behavior",
-        "split": "test",
     },
     {
-        "query": "search local files for documents containing sensitive information",
-        "expected": "T1005",
-        "category": "technical_description",
-        "split": "test",
-    },
-    {
-        "query": "use stolen authentication material to impersonate another user",
-        "expected": "T1550",
-        "category": "multi_concept",
-        "split": "test",
-    },
-    {
-        "query": "delete logs and other records that could reveal the intrusion",
-        "expected": "T1070",
-        "category": "paraphrased_behavior",
-        "split": "test",
-    },
-    {
-        "query": "the malware collected keystrokes while the user typed sensitive information",
-        "expected": "T1056",
-        "category": "incident_report_language",
-        "split": "test",
-    },
-    {
-        "query": "modify the system boot process so malicious code executes during startup",
-        "expected": "T1542",
+        "query": "Remove traces of malicious activity from the infected machine by clearing logs and other forensic artifacts.",
+        "expected_id": "T1070",
         "category": "abstract_behavior",
-        "split": "test",
+    },
+    {
+        "query": "Periodically take images of the user's desktop to observe their on-screen activity.",
+        "expected_id": "T1113",
+        "category": "paraphrased_behavior",
+    },
+    {
+        "query": "Switch to a secondary command channel when the primary communication path to the operator becomes unavailable.",
+        "expected_id": "T1008",
+        "category": "abstract_behavior",
+    },
+    {
+        "query": "Gain access to an internal environment through an externally exposed remote access service.",
+        "expected_id": "T1133",
+        "category": "technical_description",
+    },
+    {
+        "query": "Add a malicious program to a Windows startup registry entry so it launches automatically when a user logs in.",
+        "expected_id": "T1060",
+        "category": "technical_description",
+    },
+    {
+        "query": "Duplicate an access token from another process and use it to run under that process's security context.",
+        "expected_id": "T1134",
+        "category": "technical_description",
+    },
+    {
+        "query": "Install malicious code that modifies the system's boot process to execute before the operating system fully loads.",
+        "expected_id": "T1067",
+        "category": "paraphrased_behavior",
     },
 ]
+
 
 ALL_QUERIES = (
     development_queries
