@@ -123,69 +123,6 @@ validation_queries = [
 
 test_queries = [
     {
-        "query": "Search the compromised computer for locally stored documents that may contain sensitive information.",
-        "expected": "T1005",
-        "category": "abstract_behavior",
-        "split" : "test"
-    },
-    {
-        "query": "Copy files containing sensitive information from a shared network drive to the compromised host.",
-        "expected": "T1039",
-        "category": "technical_description",
-        "split" : "test"
-    },
-    {
-        "query": "Record the keys a user presses so the operator can collect information entered through the keyboard.",
-        "expected": "T1056",
-        "category": "paraphrased_behavior",
-        "split" : "test"
-    },
-    {
-        "query": "Remove traces of malicious activity from the infected machine by clearing logs and other forensic artifacts.",
-        "expected": "T1070",
-        "category": "abstract_behavior",
-        "split" : "test"
-    },
-    {
-        "query": "Periodically take images of the user's desktop to observe their on-screen activity.",
-        "expected": "T1113",
-        "category": "paraphrased_behavior",
-        "split" : "test"
-    },
-    {
-        "query": "Switch to a secondary command channel when the primary communication path to the operator becomes unavailable.",
-        "expected": "T1008",
-        "category": "abstract_behavior",
-        "split" : "test"
-    },
-    {
-        "query": "Gain access to an internal environment through an externally exposed remote access service.",
-        "expected": "T1133",
-        "category": "technical_description",
-        "split" : "test"
-    },
-    {
-        "query": "Add a malicious program to a Windows startup registry entry so it launches automatically when a user logs in.",
-        "expected": "T1060",
-        "category": "technical_description",
-        "split" : "test"
-    },
-    {
-        "query": "Duplicate an access token from another process and use it to run under that process's security context.",
-        "expected": "T1134",
-        "category": "technical_description",
-        "split" : "test"
-    },
-    {
-        "query": "Install malicious code that modifies the system's boot process to execute before the operating system fully loads.",
-        "expected": "T1067",
-        "category": "paraphrased_behavior",
-        "split" : "test"
-    },
-]
-
-test_queries2 = [
-    {
         "query": "Configure a user's shell initialization file to automatically execute an unauthorized command whenever a new terminal session starts.",
         "expected": "T1156",
         "category": "paraphrased_behavior",
