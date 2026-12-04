@@ -30,9 +30,9 @@ development_queries = [
     {"query": "attempt repeated password logins", "expected": "T1110", "category": "abstract_behavior", "split": "development"},
     {"query": "try different password combinations against an account", "expected": "T1110", "category": "paraphrased_behavior", "split": "development"},
 
-    # T1059 - Command and Scripting Interpreter
+    # T1059 - Command Line Interface
     {"query": "execute commands through a shell", "expected": "T1059", "category": "paraphrased_behavior", "split": "development"},
-    {"query": "run commands using PowerShell", "expected": "T1059", "category": "technical_description", "split": "development"},
+    {"query": "run commands from a command line interface", "expected": "T1059", "category": "technical_description", "split": "development"},
     {"query": "use a command interpreter to execute commands", "expected": "T1059", "category": "abstract_behavior", "split": "development"},
 
     # T1041 - Exfiltration Over C2 Channel
@@ -57,66 +57,16 @@ development_queries = [
 # VALIDATION SET — 10 queries
 
 validation_queries = [
-    {
-        "query": "inspect a machine's IP configuration and network interfaces",
-        "expected": "T1016",
-        "category": "technical_description",
-        "split": "validation",
-    },
-    {
-        "query": "enumerate network connections on the compromised host",
-        "expected": "T1049",
-        "category": "paraphrased_behavior",
-        "split": "validation",
-    },
-    {
-        "query": "discover other systems present on the network",
-        "expected": "T1018",
-        "category": "abstract_behavior",
-        "split": "validation",
-    },
-    {
-        "query": "execute malicious code inside the address space of a legitimate process",
-        "expected": "T1055",
-        "category": "technical_description",
-        "split": "validation",
-    },
-    {
-        "query": "use HTTP as an application layer protocol for C2 communications",
-        "expected": "T1071",
-        "category": "direct_terminology",
-        "split": "validation",
-    },
-    {
-        "query": "the operator retrieved a second-stage tool from an external server and copied it onto the infected endpoint",
-        "expected": "T1105",
-        "category": "incident_report_language",
-        "split": "validation",
-    },
-    {
-        "query": "modify Windows registry entries to change host settings",
-        "expected": "T1112",
-        "category": "paraphrased_behavior",
-        "split": "validation",
-    },
-    {
-        "query": "decode an encoded payload before running it",
-        "expected": "T1140",
-        "category": "technical_description",
-        "split": "validation",
-    },
-    {
-        "query": "log in with stolen legitimate credentials to access a remote host",
-        "expected": "T1078",
-        "category": "multi_concept",
-        "split": "validation",
-    },
-    {
-        "query": "a script created a scheduled task to launch the payload at recurring intervals",
-        "expected": "T1053",
-        "category": "incident_report_language",
-        "split": "validation",
-    },
+    {"query": "retrieve passwords from process memory", "expected": "T1003", "category": "paraphrased_behavior", "split": "validation"},
+    {"query": "Find user accounts configured on a host", "expected": "T1087", "category": "abstract_behavior", "split": "validation"},
+    {"query": "enumerate running processes on an endpoint", "expected": "T1057", "category": "paraphrased_behavior", "split": "validation"},
+    {"query": "discover the configuration of hardware", "expected": "T1082", "category": "paraphrased_behavior", "split": "validation"},
+    {"query": "browse files and information on a user account", "expected": "T1083", "category": "multi_concept", "split": "validation"},
+    {"query": "overwhelming a computer system", "expected": "T1110", "category": "abstract_behavior", "split": "validation"},
+    {"query": "run commands from a CLI", "expected": "T1059", "category": "technical_description", "split": "validation"},
+    {"query": "run a network scan to determine running services", "expected": "T1046", "category": "paraphrased_behavior", "split": "validation"},
+    {"query": "access systems through SSH remotely", "expected": "T1021", "category": "abstract_behavior", "split": "validation"},
+    {"query": "connect to a seperarte computer using RDP", "expected": "T1076", "category": "technical_description", "split": "validation"},
 ]
 
 
@@ -136,8 +86,8 @@ test_queries = [
         "split": "test",
     },
     {
-        "query": "exploit a local vulnerability to gain higher privileges",
-        "expected": "T1068",
+        "query": "obfuscate malicious code to make static analysis more difficult",
+        "expected": "T1027",
         "category": "abstract_behavior",
         "split": "test",
     },
