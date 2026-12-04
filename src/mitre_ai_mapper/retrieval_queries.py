@@ -80,7 +80,7 @@ validation_queries = [
         "expected": "T1045",
         "category": "paraphrased_behavior",
         "split": "validation"
-    }
+    },
     {
         "query": "execute malicious code inside the address space of a legitimate process",
         "expected": "T1055",
