@@ -126,8 +126,8 @@ for split_name in splits_to_evaluate:
     print(f"{'=' * 50}")
 
     if split_name == "test":
-        # Only aggregate category metrics are displayed.
         print("\nTest Category Metrics:")
+
 
         for category, metrics in evaluation["by_category"].items():
             print(f"\n{category}")
@@ -135,6 +135,12 @@ for split_name in splits_to_evaluate:
             print(f"  Top-1:       {metrics['top_1']:.4f}")
             print(f"  Top-5:       {metrics['top_5']:.4f}")
             print(f"  MRR:         {metrics['mrr']:.4f}")
+
+        print("\nOverall")
+        print(f"  Query Count: {evaluation['overall']['query_count']}")
+        print(f"  Top-1:       {evaluation['overall']['top_1']:.4f}")
+        print(f"  Top-5:       {evaluation['overall']['top_5']:.4f}")
+        print(f"  MRR:         {evaluation['overall']['mrr']:.4f}")
 
     else:
         # Development and validation retain detailed aggregate reporting.
