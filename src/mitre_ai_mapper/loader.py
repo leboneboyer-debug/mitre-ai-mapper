@@ -31,10 +31,27 @@ def parse_technique(obj: dict) -> Technique | None:
     description = obj.get("description", "")
     url = reference.get("url", "")
 
+    tactics = [
+        phase["phase_name"].replace("-", " ").title()
+        for phase in obj.get("kill_chain_phases", "")
+        if phase.get("kill_chain_name") == "mitre-attack"
+    ]
+
+
+    platforms = obj.get("x_mitre_platforms", [])
+    data_sources = obj.get("x_mitre_data_sources", [])
+
     if technique_id is None or name is None:
         return None
 
-    return Technique(technique_id, name, description, url)
+    return Technique(
+        technique_id, 
+        name, 
+        description, 
+        url,
+        tactics,
+        platforms,
+        data_sources)
 
 
 # Extracts and parses all valid "attack-pattern" objects from the loaded dataset into Technique instances.

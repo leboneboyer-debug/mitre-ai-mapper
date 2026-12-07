@@ -26,6 +26,11 @@ def main():
             print(f"Name: {result.name}")
             print(f"Description: {result.description}")
             print(f"URL: {result.url}")
+
+            print(f"\n{'=' * 50}")
+            print(f"INDEXED DESCRIPTION")
+            print(f"{'=' * 50}")
+            print(f"{result.description.split(chr(10))[0]}")
         else:
             print("Technique not found")
     else:

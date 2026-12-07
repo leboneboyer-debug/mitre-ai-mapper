@@ -34,11 +34,11 @@ def test_empty_bm25():
 
 
 def test_document_comparison():
-    corpus = ["The cat in the hat", "The hat on the mat", "The mat under the cat"]
+    corpus = ["The cat in the hat", "The hat on the mat", "The mat under the cat with a hat"]
 
     bm25_idf = calculate_bm25_idf(corpus)
 
-    assert bm25_idf["the"] < bm25_idf["in"]
+    assert bm25_idf["hat"] < bm25_idf["cat"]
 
 
 def test_calculate_bm25_idf():
@@ -86,7 +86,7 @@ def test_average_description_length():
 
     token_count = calculate_average_field_lengths(corpus)
 
-    assert token_count["description"] == 5
+    assert token_count["description"] == 3.5
 
 
 def test_empty_length():

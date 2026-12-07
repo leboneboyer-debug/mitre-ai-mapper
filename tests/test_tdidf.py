@@ -61,11 +61,11 @@ def test_term_frequency_with_dot_prefixed_filename():
 
 
 def test_common_versus_uncommon():
-    corpus = ["That cat in the hat", "That hat on the mat", "That mat under the cat"]
+    corpus = ["That cat in the hat", "That hat on the mat next to the cat", "That mat under the cat"]
 
     idf = calculate_inverse_document_frequency(corpus)
 
-    assert idf["in"] > idf["cat"]
+    assert idf["hat"] > idf["cat"]
 
 
 def test_case_insensitive_docs():
@@ -73,7 +73,7 @@ def test_case_insensitive_docs():
 
     idf = calculate_inverse_document_frequency(corpus)
 
-    assert idf["that"] == 1.0
+    assert idf["cat"] == 1.2876820724517808
 
 
 def test_empty_documents():

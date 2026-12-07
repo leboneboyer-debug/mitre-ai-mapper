@@ -79,6 +79,12 @@ def test_parse_technique():
     sample_object = {
         "name": "Command and Scripting Interpreter",
         "description": "Adversaries may abuse command and script interpreters.",
+        "kill_chain_phases": [
+            {
+                "kill_chain_name": "mitre-attack",
+                "phase_name": "scripting-attack"
+            }
+        ],
         "external_references": [
             {
                 "source_name": "mitre-attack",
@@ -86,6 +92,15 @@ def test_parse_technique():
                 "url": "https://attack.mitre.org/techniques/T1059/",
             }
         ],
+        "x_mitre_data_sources": [
+                "Windows Registry",
+                "File monitoring",
+                "Process monitoring"
+        ],
+        "x_mitre_platforms":[
+            "Windows"
+        ]
+
     }
 
     result = parse_technique(sample_object)
@@ -96,6 +111,13 @@ def test_parse_technique():
         result.description == "Adversaries may abuse command and script interpreters."
     )
     assert result.url == "https://attack.mitre.org/techniques/T1059/"
+
+    assert result.tactics == ["Scripting Attack"]
+    assert result.platforms == ["Windows"]
+    assert result.data_sources == [
+        "Windows Registry",
+        "File monitoring",
+        "Process monitoring"]
 
 
 def test_parse_no_technique():
@@ -168,6 +190,87 @@ def test_parse_technique_no_url():
 
     assert result is not None
     assert result.url == ""
+
+def test_parse_technique_no_tactics():
+    sample_object = {
+        "name": "Command and Scripting Interpreter",
+        "description": "Adversaries may abuse command and script interpreters.",
+        "external_references": [
+            {
+                "source_name": "mitre-attack",
+                "external_id": "T1059",
+                "url": "https://attack.mitre.org/techniques/T1059/",
+            }
+        ],
+        "x_mitre_data_sources": [
+                "Windows Registry",
+                "File monitoring",
+                "Process monitoring"
+        ],
+        "x_mitre_platforms":[
+            "Windows"
+        ]
+
+    }
+
+    result = parse_technique(sample_object)
+
+    assert result is not None
+    assert result.tactics == []
+
+def test_parse_technique_no_data_sources():
+    sample_object = {
+        "name": "Command and Scripting Interpreter",
+        "description": "Adversaries may abuse command and script interpreters.",
+        "kill_chain_phases": [
+            {
+                "kill_chain_name": "mitre-attack",
+                "phase_name": "scripting-attack"
+            }
+        ],
+        "external_references": [
+            {
+                "source_name": "mitre-attack",
+                "external_id": "T1059",
+                "url": "https://attack.mitre.org/techniques/T1059/",
+            }
+        ],
+        "x_mitre_platforms":[
+            "Windows"
+        ]
+
+    }
+
+    result = parse_technique(sample_object)
+
+    assert result is not None
+    assert result.data_sources == []
+
+def test_parse_technique_no_platforms():
+    sample_object = {
+        "name": "Command and Scripting Interpreter",
+        "description": "Adversaries may abuse command and script interpreters.",
+        "kill_chain_phases": [
+            {
+                "kill_chain_name": "mitre-attack",
+                "phase_name": "scripting-attack"
+            }
+        ],
+        "external_references": [
+            {
+                "source_name": "mitre-attack",
+                "external_id": "T1059",
+                "url": "https://attack.mitre.org/techniques/T1059/",
+            }
+        ]
+    }
+
+    result = parse_technique(sample_object)
+
+    assert result is not None
+    assert result.platforms == []
+
+
 
 
 # Test Suite for parse_techniques()
