@@ -9,6 +9,26 @@ QUERY_PREFIX = (
     "Represent this sentence for searching relevant passages: "
 )
 
+# Helper Function to add metadata context
+def build_embedding_text(technique, include_tactics=False,
+                         include_platforms=False, include_data_sources=False):
+
+    parts = [
+        f"Technique: {technique.name}",
+        f"Description: {technique.description.split(chr(10))[0]}"
+    ]
+
+    if include_tactics and technique.tactics:
+        parts.append(f"Tactics: {', '.join(technique.tactics)}")
+
+    if include_platforms and technique.platforms:
+        parts.append(f"Platforms: {', '.join(technique.platforms)}")
+
+    if include_data_sources and technique.data_sources:
+        parts.append(f"Data Sources: {', '.join(technique.data_sources)}")
+
+    return "\n\n".join(parts)
+
 # Encodes and searches techniques using dense sentence embeddings and cosine similarity.
 class EmbeddingRetreiver:
     # Initializes the sentence transformer model and empty index state.
@@ -21,13 +41,16 @@ class EmbeddingRetreiver:
     def index_techniques(self, techniques):
         self.techniques = techniques
 
-        technique_texts = [
-            f"{technique.name}. {technique.description.split(chr(10))[0]}"
+        text_d = [
+            build_embedding_text(technique, 
+            include_tactics=True,
+            include_platforms=True,
+            include_data_sources=True)
             for technique in techniques
         ]
 
         self.embeddings = self.model.encode(
-            technique_texts,
+            text_d,
             normalize_embeddings=True,
             convert_to_numpy=True,
             show_progress_bar=True

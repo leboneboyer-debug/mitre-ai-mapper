@@ -1,7 +1,6 @@
 import time
 import argparse
 
-
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Evaluate MITRE ATT&CK retrieval performance."
