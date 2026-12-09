@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  34%|███▎      | 67/199 [00:00<00:00, 651.48it/s]Loading weights:  67%|██████▋   | 133/199 [00:00<00:00, 628.75it/s]Loading weights:  98%|█████████▊| 196/199 [00:00<00:00, 604.62it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 620.35it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:11<00:55, 11.11s/it]Batches:  33%|███▎      | 2/6 [00:15<00:28,  7.06s/it]Batches:  50%|█████     | 3/6 [00:17<00:14,  4.92s/it]Batches:  67%|██████▋   | 4/6 [00:19<00:07,  3.57s/it]Batches:  83%|████████▎ | 5/6 [00:20<00:02,  2.79s/it]Batches: 100%|██████████| 6/6 [00:22<00:00,  2.36s/it]Batches: 100%|██████████| 6/6 [00:22<00:00,  3.69s/it]
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 84, in <module>
+    weighted_hybrid_bge_results = search_techniques_weighted_hybrid_indexed(bm25_index, query, bge_retriever)
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/search.py", line 194, in search_techniques_weighted_hybrid_indexed
+    bm25_results = index.search(query)
+AttributeError: 'BM25FIndex' object has no attribute 'search'

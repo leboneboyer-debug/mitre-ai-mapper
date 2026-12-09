@@ -1,0 +1,930 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 91/199 [00:00<00:00, 892.27it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1225.53it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:03<00:16,  3.23s/it]Batches:  33%|███▎      | 2/6 [00:05<00:10,  2.63s/it]Batches:  50%|█████     | 3/6 [00:07<00:07,  2.46s/it]Batches:  67%|██████▋   | 4/6 [00:09<00:04,  2.20s/it]Batches:  83%|████████▎ | 5/6 [00:11<00:02,  2.03s/it]Batches: 100%|██████████| 6/6 [00:12<00:00,  1.68s/it]Batches: 100%|██████████| 6/6 [00:12<00:00,  2.04s/it]
+
+Query: extract passwords from memory
+Category Type: paraphrased_behavior
+Technique: Credential Dumping
+Query terms: {'extract', 'memory', 'from', 'password'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1167 | Securityd Memory | WRRF: 0.062500
+2. T1174 | Password Filter DLL | WRRF: 0.055294
+3. T1003 | Credential Dumping | WRRF: 0.054386
+4. T1110 | Brute Force | WRRF: 0.049761
+5. T1025 | Data from Removable Media | WRRF: 0.049616
+Expected technique rank: 3
+
+Query: retrieve Windows credentials
+Category Type: technical_description
+Technique: Credential Dumping
+Query terms: {'credential', 'windows', 'retrieve'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1003 | Credential Dumping | WRRF: 0.058333
+2. T1081 | Credentials in Files | WRRF: 0.053529
+3. T1078 | Valid Accounts | WRRF: 0.050794
+4. T1101 | Security Support Provider | WRRF: 0.043990
+5. T1033 | System Owner/User Discovery | WRRF: 0.037500
+Expected technique rank: 1
+
+Query: dump authentication secrets
+Category Type: paraphrased_behavior
+Technique: Credential Dumping
+Query terms: {'authentication', 'dump', 'secret'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1075 | Pass the Hash | WRRF: 0.053333
+2. T1003 | Credential Dumping | WRRF: 0.037500
+3. T1081 | Credentials in Files | WRRF: 0.035294
+4. T1078 | Valid Accounts | WRRF: 0.031579
+5. T1167 | Securityd Memory | WRRF: 0.030000
+Expected technique rank: 2
+
+Query: enumerate user accounts
+Category Type: paraphrased_behavior
+Technique: Account Discovery
+Query terms: {'enumerate', 'user', 'account'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1147 | Hidden Users | WRRF: 0.059722
+2. T1088 | Bypass User Account Control | WRRF: 0.053529
+3. T1087 | Account Discovery | WRRF: 0.051961
+4. T1098 | Account Manipulation | WRRF: 0.050725
+5. T1083 | File and Directory Discovery | WRRF: 0.050000
+Expected technique rank: 3
+
+Query: identify accounts on a system
+Category Type: abstract_behavior
+Technique: Account Discovery
+Query terms: {'system', 'identify', 'account'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1087 | Account Discovery | WRRF: 0.058553
+2. T1178 | SID-History Injection | WRRF: 0.055000
+3. T1098 | Account Manipulation | WRRF: 0.051579
+4. T1136 | Create Account | WRRF: 0.049495
+5. T1147 | Hidden Users | WRRF: 0.048718
+Expected technique rank: 1
+
+Query: list domain users
+Category Type: technical_description
+Technique: Account Discovery
+Query terms: {'list', 'domain', 'user'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1087 | Account Discovery | WRRF: 0.056548
+2. T1172 | Domain Fronting | WRRF: 0.053571
+3. T1159 | Launch Agent | WRRF: 0.050802
+4. T1069 | Permission Groups Discovery | WRRF: 0.050725
+5. T1136 | Create Account | WRRF: 0.045865
+Expected technique rank: 1
+
+Query: enumerate running processes
+Category Type: paraphrased_behavior
+Technique: Process Discovery
+Query terms: {'running', 'enumerate', 'process'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1057 | Process Discovery | WRRF: 0.062500
+2. T1083 | File and Directory Discovery | WRRF: 0.055556
+3. T1134 | Access Token Manipulation | WRRF: 0.055108
+4. T1085 | Rundll32 | WRRF: 0.047794
+5. T1055 | Process Injection | WRRF: 0.047140
+Expected technique rank: 1
+
+Query: identify active processes
+Category Type: abstract_behavior
+Technique: Process Discovery
+Query terms: {'active', 'identify', 'process'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1057 | Process Discovery | WRRF: 0.057500
+2. T1055 | Process Injection | WRRF: 0.053801
+3. T1093 | Process Hollowing | WRRF: 0.046053
+4. T1134 | Access Token Manipulation | WRRF: 0.045963
+5. T1007 | System Service Discovery | WRRF: 0.035294
+Expected technique rank: 1
+
+Query: list processes executing on a host
+Category Type: technical_description
+Technique: Process Discovery
+Query terms: {'execute', 'list', 'host', 'process'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1055 | Process Injection | WRRF: 0.056347
+2. T1070 | Indicator Removal on Host | WRRF: 0.051515
+3. T1159 | Launch Agent | WRRF: 0.043478
+4. T1035 | Service Execution | WRRF: 0.042979
+5. T1106 | Execution through API | WRRF: 0.042903
+Expected technique rank: 35
+
+Query: determine operating system version
+Category Type: technical_description
+Technique: System Information Discovery
+Query terms: {'operating', 'determine', 'system', 'version'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1082 | System Information Discovery | WRRF: 0.062500
+2. T1165 | Startup Items | WRRF: 0.050794
+3. T1014 | Rootkit | WRRF: 0.049761
+4. T1007 | System Service Discovery | WRRF: 0.047619
+5. T1062 | Hypervisor | WRRF: 0.047140
+Expected technique rank: 1
+
+Query: gather host system information
+Category Type: abstract_behavior
+Technique: System Information Discovery
+Query terms: {'system', 'gather', 'information', 'host'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1082 | System Information Discovery | WRRF: 0.051786
+2. T1046 | Network Service Scanning | WRRF: 0.051579
+3. T1016 | System Network Configuration Discovery | WRRF: 0.050794
+4. T1120 | Peripheral Device Discovery | WRRF: 0.049616
+5. T1012 | Query Registry | WRRF: 0.049000
+Expected technique rank: 1
+
+Query: identify hardware configuration
+Category Type: technical_description
+Technique: System Information Discovery
+Query terms: {'configuration', 'hardware', 'identify'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1016 | System Network Configuration Discovery | WRRF: 0.058553
+2. T1082 | System Information Discovery | WRRF: 0.056863
+3. T1019 | System Firmware | WRRF: 0.055294
+4. T1012 | Query Registry | WRRF: 0.046320
+5. T1063 | Security Software Discovery | WRRF: 0.039815
+Expected technique rank: 2
+
+Query: enumerate files and folders
+Category Type: paraphrased_behavior
+Technique: File and Directory Discovery
+Query terms: {'folder', 'enumerate', 'file'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1083 | File and Directory Discovery | WRRF: 0.062500
+2. T1135 | Network Share Discovery | WRRF: 0.055108
+3. T1006 | File System Logical Offsets | WRRF: 0.050725
+4. T1150 | Plist Modification | WRRF: 0.046105
+5. T1009 | Binary Padding | WRRF: 0.043386
+Expected technique rank: 1
+
+Query: search directories on a compromised host
+Category Type: abstract_behavior
+Technique: File and Directory Discovery
+Query terms: {'search', 'compromise', 'host', 'directory'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1083 | File and Directory Discovery | WRRF: 0.062500
+2. T1070 | Indicator Removal on Host | WRRF: 0.058824
+3. T1046 | Network Service Scanning | WRRF: 0.042390
+4. T1049 | System Network Connections Discovery | WRRF: 0.042087
+5. T1051 | Shared Webroot | WRRF: 0.037874
+Expected technique rank: 1
+
+Query: locate files on the filesystem
+Category Type: technical_description
+Technique: File and Directory Discovery
+Query terms: {'locate', 'filesystem', 'file'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1150 | Plist Modification | WRRF: 0.058824
+2. T1083 | File and Directory Discovery | WRRF: 0.053500
+3. T1006 | File System Logical Offsets | WRRF: 0.050000
+4. T1081 | Credentials in Files | WRRF: 0.045455
+5. T1158 | Hidden Files and Directories | WRRF: 0.042500
+Expected technique rank: 2
+
+Query: guess account passwords
+Category Type: paraphrased_behavior
+Technique: Brute Force
+Query terms: {'password', 'guess', 'account'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1110 | Brute Force | WRRF: 0.058824
+2. T1174 | Password Filter DLL | WRRF: 0.058333
+3. T1087 | Account Discovery | WRRF: 0.054167
+4. T1078 | Valid Accounts | WRRF: 0.047579
+5. T1003 | Credential Dumping | WRRF: 0.045000
+Expected technique rank: 1
+
+Query: attempt repeated password logins
+Category Type: abstract_behavior
+Technique: Brute Force
+Query terms: {'repeat', 'attempt', 'login', 'password'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1110 | Brute Force | WRRF: 0.061029
+2. T1162 | Login Item | WRRF: 0.053801
+3. T1174 | Password Filter DLL | WRRF: 0.047273
+4. T1075 | Pass the Hash | WRRF: 0.043182
+5. T1087 | Account Discovery | WRRF: 0.042754
+Expected technique rank: 1
+
+Query: try different password combinations against an account
+Category Type: paraphrased_behavior
+Technique: Brute Force
+Query terms: {'password', 'against', 'account', 'different', 'combination', 'try'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1110 | Brute Force | WRRF: 0.061029
+2. T1098 | Account Manipulation | WRRF: 0.051294
+3. T1087 | Account Discovery | WRRF: 0.048148
+4. T1078 | Valid Accounts | WRRF: 0.045865
+5. T1136 | Create Account | WRRF: 0.041667
+Expected technique rank: 1
+
+Query: execute commands through a shell
+Category Type: paraphrased_behavior
+Technique: Command-Line Interface
+Query terms: {'shell', 'execute', 'command', 'through'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1100 | Web Shell | WRRF: 0.058824
+2. T1153 | Source | WRRF: 0.058553
+3. T1154 | Trap | WRRF: 0.053801
+4. T1156 | .bash_profile and .bashrc | WRRF: 0.051087
+5. T1059 | Command-Line Interface | WRRF: 0.048571
+Expected technique rank: 5
+
+Query: run commands from a command line interface
+Category Type: technical_description
+Technique: Command-Line Interface
+Query terms: {'run', 'line', 'command', 'from', 'interface'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1059 | Command-Line Interface | WRRF: 0.062500
+2. T1152 | Launchctl | WRRF: 0.055294
+3. T1086 | PowerShell | WRRF: 0.055108
+4. T1153 | Source | WRRF: 0.048148
+5. T1061 | Graphical User Interface | WRRF: 0.044571
+Expected technique rank: 1
+
+Query: use a command interpreter to execute commands
+Category Type: abstract_behavior
+Technique: Command-Line Interface
+Query terms: {'interpreter', 'command', 'execute', 'use'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1154 | Trap | WRRF: 0.060294
+2. T1059 | Command-Line Interface | WRRF: 0.059722
+3. T1035 | Service Execution | WRRF: 0.050627
+4. T1152 | Launchctl | WRRF: 0.046087
+5. T1086 | PowerShell | WRRF: 0.041905
+Expected technique rank: 2
+
+Query: send collected data over command and control
+Category Type: paraphrased_behavior
+Technique: Exfiltration Over Command and Control Channel
+Query terms: {'command', 'collect', 'control', 'send', 'datum', 'over'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1041 | Exfiltration Over Command and Control Channel | WRRF: 0.058553
+2. T1048 | Exfiltration Over Alternative Protocol | WRRF: 0.055108
+3. T1074 | Data Staged | WRRF: 0.050000
+4. T1132 | Data Encoding | WRRF: 0.049333
+5. T1011 | Exfiltration Over Other Network Medium | WRRF: 0.048309
+Expected technique rank: 1
+
+Query: transfer stolen files through a C2 channel
+Category Type: multi_concept
+Technique: Exfiltration Over Command and Control Channel
+Query terms: {'through', 'transfer', 'channel', 'c2', 'steal', 'file'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1105 | Remote File Copy | WRRF: 0.055108
+2. T1001 | Data Obfuscation | WRRF: 0.052315
+3. T1092 | Communication Through Removable Media | WRRF: 0.050794
+4. T1065 | Uncommonly Used Port | WRRF: 0.050679
+5. T1079 | Multilayer Encryption | WRRF: 0.047126
+Expected technique rank: 14
+
+Query: exfiltrate data using an established command and control connection
+Category Type: technical_description
+Technique: Exfiltration Over Command and Control Channel
+Query terms: {'use', 'command', 'control', 'connection', 'exfiltrate', 'establish', 'datum'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1020 | Automated Exfiltration | WRRF: 0.057516
+2. T1011 | Exfiltration Over Other Network Medium | WRRF: 0.055108
+3. T1041 | Exfiltration Over Command and Control Channel | WRRF: 0.054891
+4. T1022 | Data Encrypted | WRRF: 0.052273
+5. T1132 | Data Encoding | WRRF: 0.048571
+Expected technique rank: 3
+
+Query: scan hosts for open network services
+Category Type: paraphrased_behavior
+Technique: Network Service Scanning
+Query terms: {'service', 'scan', 'host', 'network', 'open'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1046 | Network Service Scanning | WRRF: 0.062500
+2. T1171 | LLMNR/NBT-NS Poisoning | WRRF: 0.056863
+3. T1095 | Standard Non-Application Layer Protocol | WRRF: 0.047140
+4. T1007 | System Service Discovery | WRRF: 0.045294
+5. T1172 | Domain Fronting | WRRF: 0.038793
+Expected technique rank: 1
+
+Query: identify listening services on remote systems
+Category Type: technical_description
+Technique: Network Service Scanning
+Query terms: {'service', 'remote', 'system', 'identify', 'listening'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1046 | Network Service Scanning | WRRF: 0.058824
+2. T1007 | System Service Discovery | WRRF: 0.054891
+3. T1133 | External Remote Services | WRRF: 0.053571
+4. T1021 | Remote Services | WRRF: 0.050627
+5. T1018 | Remote System Discovery | WRRF: 0.047619
+Expected technique rank: 1
+
+Query: probe a network to find running services
+Category Type: paraphrased_behavior
+Technique: Network Service Scanning
+Query terms: {'probe', 'run', 'service', 'find', 'network'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1046 | Network Service Scanning | WRRF: 0.060294
+2. T1057 | Process Discovery | WRRF: 0.051515
+3. T1007 | System Service Discovery | WRRF: 0.050833
+4. T1133 | External Remote Services | WRRF: 0.048309
+5. T1050 | New Service | WRRF: 0.046000
+Expected technique rank: 1
+
+Query: access systems through remote services
+Category Type: abstract_behavior
+Technique: Remote Services
+Query terms: {'service', 'through', 'remote', 'system', 'access'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1133 | External Remote Services | WRRF: 0.062500
+2. T1046 | Network Service Scanning | WRRF: 0.049048
+3. T1021 | Remote Services | WRRF: 0.048627
+4. T1076 | Remote Desktop Protocol | WRRF: 0.048148
+5. T1018 | Remote System Discovery | WRRF: 0.046964
+Expected technique rank: 3
+
+Query: use SSH as a remote service to access another system
+Category Type: multi_concept
+Technique: Remote Services
+Query terms: {'service', 'remote', 'use', 'ssh', 'system', 'another', 'access'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1184 | SSH Hijacking | WRRF: 0.062500
+2. T1133 | External Remote Services | WRRF: 0.057516
+3. T1021 | Remote Services | WRRF: 0.056863
+4. T1028 | Windows Remote Management | WRRF: 0.046000
+5. T1018 | Remote System Discovery | WRRF: 0.045963
+Expected technique rank: 3
+
+Query: use RDP to connect to another computer
+Category Type: technical_description
+Technique: Remote Desktop Protocol
+Query terms: {'connect', 'rdp', 'use', 'computer', 'another'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1076 | Remote Desktop Protocol | WRRF: 0.057500
+2. T1105 | Remote File Copy | WRRF: 0.052685
+3. T1133 | External Remote Services | WRRF: 0.051515
+4. T1175 | Distributed Component Object Model | WRRF: 0.037121
+5. T1095 | Standard Non-Application Layer Protocol | WRRF: 0.036349
+Expected technique rank: 1
+
+Query: Execute a VBScript or Python payload on the target host to automate post-exploitation actions.
+Category Type: paraphrased_behavior
+Technique: Scripting
+Query terms: {'exploitation', 'target', 'execute', 'action', 'vbscript', 'python', 'host', 'post', 'automate', 'payload'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1064 | Scripting | WRRF: 0.053333
+2. T1044 | File System Permissions Weakness | WRRF: 0.049000
+3. T1035 | Service Execution | WRRF: 0.041544
+4. T1106 | Execution through API | WRRF: 0.038136
+5. T1100 | Web Shell | WRRF: 0.037516
+Expected technique rank: 1
+
+Query: Run encoded commands directly in memory using Windows PowerShell to download and launch stage-two payloads.
+Category Type: technical_description
+Technique: PowerShell
+Query terms: {'two', 'run', 'powershell', 'use', 'command', 'windows', 'directly', 'launch', 'payload', 'stage', 'download', 'memory', 'encode'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1086 | PowerShell | WRRF: 0.062500
+2. T1152 | Launchctl | WRRF: 0.053333
+3. T1132 | Data Encoding | WRRF: 0.047579
+4. T1153 | Source | WRRF: 0.047391
+5. T1106 | Execution through API | WRRF: 0.043386
+Expected technique rank: 1
+
+Query: Abuse Windows Management Instrumentation to spawn processes and query system state across local or remote endpoints.
+Category Type: technical_description
+Technique: Windows Management Instrumentation
+Query terms: {'state', 'endpoint', 'remote', 'instrumentation', 'system', 'windows', 'abuse', 'query', 'spawn', 'process', 'across', 'local', 'management'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1047 | Windows Management Instrumentation | WRRF: 0.062500
+2. T1084 | Windows Management Instrumentation Event Subscription | WRRF: 0.058824
+3. T1028 | Windows Remote Management | WRRF: 0.055556
+4. T1012 | Query Registry | WRRF: 0.046053
+5. T1106 | Execution through API | WRRF: 0.039126
+Expected technique rank: 1
+
+Query: Inspect Windows registry hives to gather configuration details about installed software and security settings.
+Category Type: paraphrased_behavior
+Technique: Query Registry
+Query terms: {'gather', 'configuration', 'instal', 'detail', 'setting', 'windows', 'inspect', 'security', 'hive', 'software', 'registry'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1012 | Query Registry | WRRF: 0.062500
+2. T1058 | Service Registry Permissions Weakness | WRRF: 0.055294
+3. T1112 | Modify Registry | WRRF: 0.052381
+4. T1016 | System Network Configuration Discovery | WRRF: 0.052101
+5. T1031 | Modify Existing Service | WRRF: 0.044664
+Expected technique rank: 1
+
+Query: Enumerate background daemons and system services running on a compromised machine.
+Category Type: abstract_behavior
+Technique: System Service Discovery
+Query terms: {'service', 'run', 'machine', 'background', 'enumerate', 'system', 'compromise', 'daemon'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1083 | File and Directory Discovery | WRRF: 0.056347
+2. T1050 | New Service | WRRF: 0.053529
+3. T1007 | System Service Discovery | WRRF: 0.053500
+4. T1046 | Network Service Scanning | WRRF: 0.052381
+5. T1160 | Launch Daemon | WRRF: 0.050000
+Expected technique rank: 3
+
+Query: Determine the currently logged-in user account and primary owner of an infected workstation.
+Category Type: paraphrased_behavior
+Technique: System Owner/User Discovery
+Query terms: {'currently', 'workstation', 'account', 'owner', 'primary', 'log', 'infected', 'determine', 'user'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1033 | System Owner/User Discovery | WRRF: 0.062500
+2. T1134 | Access Token Manipulation | WRRF: 0.056347
+3. T1060 | Registry Run Keys / Start Folder | WRRF: 0.053529
+4. T1162 | Login Item | WRRF: 0.047579
+5. T1178 | SID-History Injection | WRRF: 0.047126
+Expected technique rank: 1
+
+Query: Register a new background service on Windows so a malicious binary executes automatically at startup.
+Category Type: technical_description
+Technique: New Service
+Query terms: {'service', 'background', 'execute', 'windows', 'malicious', 'register', 'startup', 'automatically', 'binary', 'new'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1050 | New Service | WRRF: 0.062500
+2. T1035 | Service Execution | WRRF: 0.058824
+3. T1044 | File System Permissions Weakness | WRRF: 0.049495
+4. T1149 | LC_MAIN Hijacking | WRRF: 0.047619
+5. T1085 | Rundll32 | WRRF: 0.047126
+Expected technique rank: 1
+
+Query: Place a malicious dynamic library in a folder searched before the legitimate system path so a trusted program loads it.
+Category Type: abstract_behavior
+Technique: DLL Search Order Hijacking
+Query terms: {'system', 'legitimate', 'malicious', 'place', 'program', 'trust', 'dynamic', 'folder', 'search', 'load', 'path', 'before', 'library'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1157 | Dylib Hijacking | WRRF: 0.060294
+2. T1103 | AppInit DLLs | WRRF: 0.053333
+3. T1038 | DLL Search Order Hijacking | WRRF: 0.052632
+4. T1073 | DLL Side-Loading | WRRF: 0.047619
+5. T1009 | Binary Padding | WRRF: 0.042905
+Expected technique rank: 3
+
+Query: During the intrusion, FIN7 deployed a custom script that continuously swept local drives for financial spreadsheets.
+Category Type: incident_report_language
+Technique: Automated Collection
+Query terms: {'spreadsheet', 'continuously', 'financial', 'fin7', 'script', 'drive', 'deploy', 'sweep', 'during', 'custom', 'intrusion', 'local'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1064 | Scripting | WRRF: 0.054167
+2. T1020 | Automated Exfiltration | WRRF: 0.042365
+3. T1186 | Process Doppelgänging | WRRF: 0.040881
+4. T1061 | Graphical User Interface | WRRF: 0.035526
+5. T1173 | Dynamic Data Exchange | WRRF: 0.035294
+Expected technique rank: 11
+
+Query: The threat actor aggregated harvested archive files inside C:\ProgramData\Temp prior to external transfer.
+Category Type: incident_report_language
+Technique: Data Staged
+Query terms: {'aggregate', 'transfer', 'c:\\programdata\\temp', 'harvest', 'prior', 'inside', 'external', 'actor', 'archive', 'file', 'threat'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1022 | Data Encrypted | WRRF: 0.060294
+2. T1074 | Data Staged | WRRF: 0.057500
+3. T1105 | Remote File Copy | WRRF: 0.048970
+4. T1030 | Data Transfer Size Limits | WRRF: 0.047529
+5. T1002 | Data Compressed | WRRF: 0.045455
+Expected technique rank: 2
+
+Query: inspect a machine's IP configuration and network interfaces
+Category Type: technical_description
+Technique: System Network Configuration Discovery
+Query terms: {'machine', 'configuration', 'inspect', 'ip', 'network', 'interface'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1016 | System Network Configuration Discovery | WRRF: 0.062500
+2. T1018 | Remote System Discovery | WRRF: 0.058824
+3. T1040 | Network Sniffing | WRRF: 0.053801
+4. T1046 | Network Service Scanning | WRRF: 0.041844
+5. T1049 | System Network Connections Discovery | WRRF: 0.039683
+Expected technique rank: 1
+
+Query: enumerate network connections on the compromised host
+Category Type: paraphrased_behavior
+Technique: System Network Connections Discovery
+Query terms: {'enumerate', 'compromise', 'host', 'network', 'connection'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1049 | System Network Connections Discovery | WRRF: 0.061029
+2. T1083 | File and Directory Discovery | WRRF: 0.058333
+3. T1092 | Communication Through Removable Media | WRRF: 0.050794
+4. T1046 | Network Service Scanning | WRRF: 0.050109
+5. T1070 | Indicator Removal on Host | WRRF: 0.049761
+Expected technique rank: 1
+
+Query: discover other systems present on the network
+Category Type: abstract_behavior
+Technique: Remote System Discovery
+Query terms: {'system', 'discover', 'network', 'present'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1049 | System Network Connections Discovery | WRRF: 0.056548
+2. T1016 | System Network Configuration Discovery | WRRF: 0.051294
+3. T1135 | Network Share Discovery | WRRF: 0.049761
+4. T1018 | Remote System Discovery | WRRF: 0.044762
+5. T1057 | Process Discovery | WRRF: 0.043333
+Expected technique rank: 4
+
+Query: compressing or encrypting an executable to change its file signature
+Category Type: paraphrased_behavior
+Technique: Software Packing
+Query terms: {'change', 'signature', 'executable', 'compress', 'encrypt', 'file'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1045 | Software Packing | WRRF: 0.062500
+2. T1002 | Data Compressed | WRRF: 0.057516
+3. T1009 | Binary Padding | WRRF: 0.056863
+4. T1022 | Data Encrypted | WRRF: 0.052632
+5. T1027 | Obfuscated Files or Information | WRRF: 0.047619
+Expected technique rank: 1
+
+Query: execute malicious code inside the address space of a legitimate process
+Category Type: technical_description
+Technique: Process Injection
+Query terms: {'process', 'address', 'execute', 'legitimate', 'malicious', 'space', 'inside', 'code'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1055 | Process Injection | WRRF: 0.062500
+2. T1151 | Space after Filename | WRRF: 0.054386
+3. T1127 | Trusted Developer Utilities | WRRF: 0.052222
+4. T1080 | Taint Shared Content | WRRF: 0.045963
+5. T1109 | Component Firmware | WRRF: 0.045372
+Expected technique rank: 1
+
+Query: the operator retrieved a second-stage tool from an external server and copied it onto the infected endpoint
+Category Type: incident_report_language
+Technique: Remote File Copy
+Query terms: {'endpoint', 'operator', 'copy', 'onto', 'second', 'tool', 'external', 'retrieve', 'server', 'infected', 'from', 'stage'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1105 | Remote File Copy | WRRF: 0.062500
+2. T1108 | Redundant Access | WRRF: 0.054342
+3. T1066 | Indicator Removal from Tools | WRRF: 0.047579
+4. T1091 | Replication Through Removable Media | WRRF: 0.046667
+5. T1102 | Web Service | WRRF: 0.038793
+Expected technique rank: 1
+
+Query: modify Windows registry entries to change host settings
+Category Type: paraphrased_behavior
+Technique: Modify Registry
+Query terms: {'change', 'setting', 'windows', 'entry', 'host', 'modify', 'registry'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1112 | Modify Registry | WRRF: 0.061029
+2. T1031 | Modify Existing Service | WRRF: 0.056347
+3. T1058 | Service Registry Permissions Weakness | WRRF: 0.051515
+4. T1042 | Change Default File Association | WRRF: 0.051087
+5. T1060 | Registry Run Keys / Start Folder | WRRF: 0.050000
+Expected technique rank: 1
+
+Query: decode an encoded payload before running it
+Category Type: technical_description
+Technique: Deobfuscate/Decode Files or Information
+Query terms: {'run', 'decode', 'payload', 'before', 'encode'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1140 | Deobfuscate/Decode Files or Information | WRRF: 0.062500
+2. T1132 | Data Encoding | WRRF: 0.056863
+3. T1027 | Obfuscated Files or Information | WRRF: 0.053476
+4. T1022 | Data Encrypted | WRRF: 0.047391
+5. T1041 | Exfiltration Over Command and Control Channel | WRRF: 0.046222
+Expected technique rank: 1
+
+Query: log in with stolen legitimate credentials to access a remote host
+Category Type: multi_concept
+Technique: Valid Accounts
+Query terms: {'credential', 'remote', 'legitimate', 'log', 'host', 'steal', 'access'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1078 | Valid Accounts | WRRF: 0.062500
+2. T1021 | Remote Services | WRRF: 0.056347
+3. T1003 | Credential Dumping | WRRF: 0.050627
+4. T1076 | Remote Desktop Protocol | WRRF: 0.050000
+5. T1108 | Redundant Access | WRRF: 0.043273
+Expected technique rank: 1
+
+Query: a script created a scheduled task to launch the payload at recurring intervals
+Category Type: incident_report_language
+Technique: Scheduled Task
+Query terms: {'recur', 'script', 'launch', 'schedule', 'task', 'create', 'payload', 'interval'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1053 | Scheduled Task | WRRF: 0.062500
+2. T1168 | Local Job Scheduling | WRRF: 0.056347
+3. T1029 | Scheduled Transfer | WRRF: 0.055108
+4. T1064 | Scripting | WRRF: 0.050794
+5. T1163 | Rc.common | WRRF: 0.050000
+Expected technique rank: 1
+
+Query: Trigger a local kernel vulnerability to elevate execution privileges from a standard user to SYSTEM.
+Category Type: technical_description
+Technique: Exploitation of Vulnerability
+Query terms: {'kernel', 'elevate', 'vulnerability', 'execution', 'standard', 'system', 'from', 'local', 'privilege', 'user', 'trigger'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1068 | Exploitation of Vulnerability | WRRF: 0.062500
+2. T1141 | Input Prompt | WRRF: 0.051294
+3. T1055 | Process Injection | WRRF: 0.050794
+4. T1152 | Launchctl | WRRF: 0.042903
+5. T1134 | Access Token Manipulation | WRRF: 0.040373
+Expected technique rank: 1
+
+Query: Circumvent Windows User Account Control prompts using an auto-elevating binary to gain administrative rights silently.
+Category Type: technical_description
+Technique: Bypass User Account Control
+Query terms: {'prompt', 'elevate', 'administrative', 'use', 'account', 'gain', 'silently', 'windows', 'circumvent', 'auto', 'control', 'right', 'binary', 'user'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1088 | Bypass User Account Control | WRRF: 0.062500
+2. T1141 | Input Prompt | WRRF: 0.055556
+3. T1015 | Accessibility Features | WRRF: 0.045135
+4. T1044 | File System Permissions Weakness | WRRF: 0.044286
+5. T1178 | SID-History Injection | WRRF: 0.043182
+Expected technique rank: 1
+
+Query: Spawn a legitimate Windows process in a suspended state, unmap its memory, and replace it with malicious executable code.
+Category Type: technical_description
+Technique: Process Hollowing
+Query terms: {'state', 'legitimate', 'windows', 'malicious', 'executable', 'replace', 'code', 'spawn', 'process', 'suspend', 'memory', 'unmap'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1093 | Process Hollowing | WRRF: 0.062500
+2. T1055 | Process Injection | WRRF: 0.053529
+3. T1181 | Extra Window Memory Injection | WRRF: 0.050725
+4. T1138 | Application Shimming | WRRF: 0.047059
+5. T1103 | AppInit DLLs | WRRF: 0.042087
+Expected technique rank: 1
+
+Query: Erase dropped payloads and temporary staging files from disk after execution to hinder forensic recovery.
+Category Type: paraphrased_behavior
+Technique: File Deletion
+Query terms: {'temporary', 'staging', 'execution', 'erase', 'disk', 'forensic', 'hinder', 'recovery', 'from', 'file', 'after', 'payload', 'drop'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1107 | File Deletion | WRRF: 0.059722
+2. T1070 | Indicator Removal on Host | WRRF: 0.054342
+3. T1025 | Data from Removable Media | WRRF: 0.053571
+4. T1151 | Space after Filename | WRRF: 0.051053
+5. T1183 | Image File Execution Options Injection | WRRF: 0.042182
+Expected technique rank: 1
+
+Query: Wipe bash history files and terminal logs so administrators cannot review previously entered shell commands.
+Category Type: paraphrased_behavior
+Technique: Clear Command History
+Query terms: {'review', 'enter', 'wipe', 'terminal', 'shell', 'command', 'log', 'bash', 'previously', 'file', 'history', 'administrator'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1146 | Clear Command History | WRRF: 0.061029
+2. T1139 | Bash History | WRRF: 0.060294
+3. T1148 | HISTCONTROL | WRRF: 0.055556
+4. T1156 | .bash_profile and .bashrc | WRRF: 0.052632
+5. T1169 | Sudo | WRRF: 0.041472
+Expected technique rank: 1
+
+Query: Search configuration scripts, browser profiles, and plaintext documents on disk for hardcoded usernames and passwords.
+Category Type: abstract_behavior
+Technique: Credentials in Files
+Query terms: {'profile', 'configuration', 'disk', 'password', 'username', 'script', 'document', 'browser', 'search', 'plaintext', 'hardcode'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1081 | Credentials in Files | WRRF: 0.062500
+2. T1083 | File and Directory Discovery | WRRF: 0.049087
+3. T1139 | Bash History | WRRF: 0.042657
+4. T1012 | Query Registry | WRRF: 0.039098
+5. T1037 | Logon Scripts | WRRF: 0.033333
+Expected technique rank: 1
+
+Query: Authenticate to remote Windows systems using captured NTLM password hashes without knowing the plaintext password.
+Category Type: technical_description
+Technique: Pass the Hash
+Query terms: {'authenticate', 'remote', 'use', 'system', 'password', 'without', 'windows', 'ntlm', 'capture', 'plaintext', 'hash', 'know'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1075 | Pass the Hash | WRRF: 0.062500
+2. T1101 | Security Support Provider | WRRF: 0.053476
+3. T1184 | SSH Hijacking | WRRF: 0.047222
+4. T1174 | Password Filter DLL | WRRF: 0.044912
+5. T1187 | Forced Authentication | WRRF: 0.044571
+Expected technique rank: 1
+
+Query: Inject stolen Kerberos ticket-granting tickets into a session to access domain resources without re-authenticating.
+Category Type: multi_concept
+Technique: Pass the Ticket
+Query terms: {'resource', 'kerberos', 'inject', 'without', 'domain', 'session', 're', 'authenticating', 'grant', 'ticket', 'into', 'steal', 'access'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1097 | Pass the Ticket | WRRF: 0.062500
+2. T1078 | Valid Accounts | WRRF: 0.056863
+3. T1068 | Exploitation of Vulnerability | WRRF: 0.056347
+4. T1136 | Create Account | WRRF: 0.043182
+5. T1098 | Account Manipulation | WRRF: 0.042690
+Expected technique rank: 1
+
+Query: Respond to broadcast name resolution requests on a local subnet to spoof a legitimate host and capture authentication hashes.
+Category Type: abstract_behavior
+Technique: LLMNR/NBT-NS Poisoning
+Query terms: {'request', 'broadcast', 'subnet', 'legitimate', 'capture', 'authentication', 'spoof', 'host', 'hash', 'resolution', 'name', 'respond', 'local'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1171 | LLMNR/NBT-NS Poisoning | WRRF: 0.062500
+2. T1036 | Masquerading | WRRF: 0.047619
+3. T1087 | Account Discovery | WRRF: 0.043805
+4. T1172 | Domain Fronting | WRRF: 0.042903
+5. T1046 | Network Service Scanning | WRRF: 0.041667
+Expected technique rank: 1
+
+Query: Lateral movement was observed as operators mounted hidden ADMIN$ and C$ network shares across domain workstations.
+Category Type: incident_report_language
+Technique: Windows Admin Shares
+Query terms: {'share', 'hidden', 'workstation', 'operator', 'mount', 'observe', 'admin$', 'domain', 'movement', 'c$', 'network', 'across', 'lateral'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1018 | Remote System Discovery | WRRF: 0.058824
+2. T1077 | Windows Admin Shares | WRRF: 0.056548
+3. T1092 | Communication Through Removable Media | WRRF: 0.051515
+4. T1172 | Domain Fronting | WRRF: 0.040176
+5. T1091 | Replication Through Removable Media | WRRF: 0.036912
+Expected technique rank: 2
+
+Query: Operators executed commands remotely over WinRM using valid administrative credentials on port 5985.
+Category Type: incident_report_language
+Technique: Windows Remote Management
+Query terms: {'credential', 'administrative', 'operator', 'use', '5985', 'execute', 'command', 'winrm', 'valid', 'remotely', 'over', 'port'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1028 | Windows Remote Management | WRRF: 0.056548
+2. T1078 | Valid Accounts | WRRF: 0.050000
+3. T1021 | Remote Services | WRRF: 0.047059
+4. T1065 | Uncommonly Used Port | WRRF: 0.046222
+5. T1047 | Windows Management Instrumentation | WRRF: 0.042690
+Expected technique rank: 1
+
+Query: Monitor system clipboard buffers to capture passwords or sensitive text copied by the user.
+Category Type: paraphrased_behavior
+Technique: Clipboard Data
+Query terms: {'buffer', 'copy', 'password', 'sensitive', 'system', 'text', 'capture', 'clipboard', 'monitor', 'user'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1115 | Clipboard Data | WRRF: 0.062500
+2. T1056 | Input Capture | WRRF: 0.053333
+3. T1123 | Audio Capture | WRRF: 0.051053
+4. T1113 | Screen Capture | WRRF: 0.049087
+5. T1013 | Port Monitors | WRRF: 0.044048
+Expected technique rank: 1
+
+Query: Access local Outlook PST archives or Exchange mailboxes to extract sensitive corporate correspondence.
+Category Type: paraphrased_behavior
+Technique: Email Collection
+Query terms: {'correspondence', 'mailbox', 'corporate', 'sensitive', 'outlook', 'pst', 'exchange', 'archive', 'extract', 'local', 'access'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1005 | Data from Local System | WRRF: 0.056863
+2. T1114 | Email Collection | WRRF: 0.055294
+3. T1025 | Data from Removable Media | WRRF: 0.048970
+4. T1087 | Account Discovery | WRRF: 0.048929
+5. T1039 | Data from Network Shared Drive | WRRF: 0.045385
+Expected technique rank: 2
+
+Query: Automatically copy sensitive files whenever a USB thumb drive or external storage device is plugged into the host.
+Category Type: abstract_behavior
+Technique: Data from Removable Media
+Query terms: {'thumb', 'device', 'plug', 'copy', 'sensitive', 'usb', 'storage', 'drive', 'external', 'into', 'whenever', 'host', 'file', 'automatically'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1025 | Data from Removable Media | WRRF: 0.061029
+2. T1039 | Data from Network Shared Drive | WRRF: 0.057516
+3. T1052 | Exfiltration Over Physical Medium | WRRF: 0.055000
+4. T1105 | Remote File Copy | WRRF: 0.054386
+5. T1091 | Replication Through Removable Media | WRRF: 0.050627
+Expected technique rank: 1
+
+Query: Convert stolen data into Base64 format before transmission to blend in with standard text-based network traffic.
+Category Type: abstract_behavior
+Technique: Data Encoding
+Query terms: {'before', 'transmission', 'blend', 'standard', 'traffic', 'text', 'format', 'into', 'steal', 'network', 'convert', 'base64', 'base', 'datum'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1022 | Data Encrypted | WRRF: 0.058553
+2. T1132 | Data Encoding | WRRF: 0.058333
+3. T1002 | Data Compressed | WRRF: 0.047415
+4. T1091 | Replication Through Removable Media | WRRF: 0.041579
+5. T1074 | Data Staged | WRRF: 0.041000
+Expected technique rank: 2
+
+Query: Encrypt staged archives using AES before exfiltrating them so network inspection tools cannot inspect the contents.
+Category Type: multi_concept
+Technique: Data Encrypted
+Query terms: {'use', 'stag', 'tool', 'inspect', 'aes', 'inspection', 'encrypt', 'archive', 'network', 'exfiltrate', 'before', 'content'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1022 | Data Encrypted | WRRF: 0.062500
+2. T1074 | Data Staged | WRRF: 0.058824
+3. T1027 | Obfuscated Files or Information | WRRF: 0.048970
+4. T1009 | Binary Padding | WRRF: 0.047273
+5. T1020 | Automated Exfiltration | WRRF: 0.041667
+Expected technique rank: 1
+
+Query: APT28 exfiltrated compressed archive files over an unauthorized FTP session rather than the primary C2 channel.
+Category Type: incident_report_language
+Technique: Exfiltration Over Alternative Protocol
+Query terms: {'compressed', 'ftp', 'channel', 'primary', 'session', 'c2', 'apt28', 'rather', 'archive', 'file', 'exfiltrate', 'over', 'unauthorized'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1022 | Data Encrypted | WRRF: 0.056347
+2. T1002 | Data Compressed | WRRF: 0.051293
+3. T1065 | Uncommonly Used Port | WRRF: 0.049761
+4. T1105 | Remote File Copy | WRRF: 0.048529
+5. T1030 | Data Transfer Size Limits | WRRF: 0.046667
+Expected technique rank: 12
+
+Query: Register a malicious DLL inside Windows Winlogon registry keys so it executes whenever a user logs on or off.
+Category Type: technical_description
+Technique: Winlogon Helper DLL
+Query terms: {'execute', 'key', 'malicious', 'windows', 'inside', 'log', 'register', 'whenever', 'dll', 'winlogon', 'user', 'registry'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1004 | Winlogon Helper DLL | WRRF: 0.062500
+2. T1060 | Registry Run Keys / Start Folder | WRRF: 0.058824
+3. T1103 | AppInit DLLs | WRRF: 0.051053
+4. T1073 | DLL Side-Loading | WRRF: 0.048718
+5. T1101 | Security Support Provider | WRRF: 0.047273
+Expected technique rank: 1
+
+Query: Record ambient sound or voice conversations through a compromised laptop's built-in microphone.
+Category Type: paraphrased_behavior
+Technique: Audio Capture
+Query terms: {'build', 'through', 'record', 'ambient', 'microphone', 'compromise', 'laptop', 'voice', 'conversation', 'sound'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1123 | Audio Capture | WRRF: 0.062500
+2. T1025 | Data from Removable Media | WRRF: 0.049761
+3. T1092 | Communication Through Removable Media | WRRF: 0.047529
+4. T1113 | Screen Capture | WRRF: 0.044815
+5. T1125 | Video Capture | WRRF: 0.035294
+Expected technique rank: 1
+
+Query: Incident responders found that the threat actor altered the binary path of an existing Windows service to launch their backdoor.
+Category Type: incident_report_language
+Technique: Modify Existing Service
+Query terms: {'service', 'responder', 'windows', 'find', 'exist', 'launch', 'actor', 'path', 'threat', 'alter', 'backdoor', 'binary', 'incident'}
+
+BM25F + BGE Model Pipeline (Weighted RRF) — Top 5:
+1. T1035 | Service Execution | WRRF: 0.061029
+2. T1031 | Modify Existing Service | WRRF: 0.054386
+3. T1050 | New Service | WRRF: 0.044664
+4. T1151 | Space after Filename | WRRF: 0.044000
+5. T1106 | Execution through API | WRRF: 0.042754
+Expected technique rank: 2
+
+==================================================
+DEVELOPMENT RESULTS
+==================================================
+Overall: {'top_1': 0.6, 'top_5': 0.925, 'mrr': 0.7306060606060604, 'query_count': 40}
+By Category: {'abstract_behavior': {'top_1': 0.5555555555555556, 'top_5': 1.0, 'mrr': 0.7222222222222221, 'query_count': 9}, 'incident_report_language': {'top_1': 0.0, 'top_5': 0.5, 'mrr': 0.29545454545454547, 'query_count': 2}, 'multi_concept': {'top_1': 0.0, 'top_5': 0.5, 'mrr': 0.20238095238095238, 'query_count': 2}, 'paraphrased_behavior': {'top_1': 0.7142857142857143, 'top_5': 1.0, 'mrr': 0.8119047619047619, 'query_count': 14}, 'technical_description': {'top_1': 0.6923076923076923, 'top_5': 0.9230769230769231, 'mrr': 0.797069597069597, 'query_count': 13}}
+Macro Category: {'top_1': 0.3924297924297924, 'top_5': 0.7846153846153847, 'mrr': 0.5658064158064157}
+
+==================================================
+VALIDATION RESULTS
+==================================================
+Overall: {'top_1': 0.8, 'top_5': 0.9666666666666667, 'mrr': 0.8777777777777778, 'query_count': 30}
+By Category: {'abstract_behavior': {'top_1': 0.6, 'top_5': 1.0, 'mrr': 0.75, 'query_count': 5}, 'incident_report_language': {'top_1': 0.5, 'top_5': 0.8333333333333334, 'mrr': 0.6805555555555557, 'query_count': 6}, 'multi_concept': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 3}, 'paraphrased_behavior': {'top_1': 0.875, 'top_5': 1.0, 'mrr': 0.9375, 'query_count': 8}, 'technical_description': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 8}}
+Macro Category: {'top_1': 0.795, 'top_5': 0.9666666666666668, 'mrr': 0.8736111111111111}
+
+Total Benchmark Runtime: 2.79 seconds
+Total Benchmark Runtime: 0.05 minutes

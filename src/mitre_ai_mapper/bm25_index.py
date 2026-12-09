@@ -4,9 +4,36 @@ from collections import Counter
 from mitre_ai_mapper.models import Technique
 from mitre_ai_mapper.tfidf import tokenize
 
-DEFAULT_FIELD_WEIGHTS = {"name": 3.0, "description": 1.0}
-DEFAULT_B_VALUES = {"name": 0.75, "description": 0.75}
+DEFAULT_FIELD_WEIGHTS = {
+    "name": 3.0,
+    "description": 1.0,
+    "tactics": 1.0,
+    "platforms": 1.0,
+    "data_sources": 1.0,
+}
+
+DEFAULT_B_VALUES = {
+    "name": 0.75,
+    "description": 0.75,
+    "tactics": 0.75,
+    "platforms": 0.75,
+    "data_sources": 0.75,
+}
+
 DEFAULT_K1 = 1.5
+
+DEFAULT_FIELDS = ("name", "description")
+
+def _get_field_text(technique: Technique, field: str) -> str:
+    value = getattr(technique, field)
+
+    if field == 'description':
+        value = value.split(chr(10))[0]
+
+    if isinstance(value, list):
+        return " ".join(value)
+
+    return value
 
 
 def _length_normalized_tf(
@@ -23,34 +50,32 @@ def _length_normalized_tf(
     denominator = 1 - b + (b * (field_length / average_length))
 
     return (weight * term_frequency) / denominator
-
-
 class BM25FIndex:
-    """
-    BM25F index over technique names and descriptions.
-
-    Everything that depends only on the corpus (tokenization, IDF, average
-    field lengths and each technique's weighted term frequencies) is computed
-    once in __init__. A search then tokenizes only the query.
-
-    Produces the same results as search_techniques_bm25f, which re-does all
-    of that work on every query.
-    """
-
     def __init__(
         self,
         techniques: list[Technique],
+        fields: tuple[str, ...] = DEFAULT_FIELDS,
         field_weights: dict[str, float] | None = None,
         b_values: dict[str, float] | None = None,
         k1: float = DEFAULT_K1,
     ):
         self.techniques = techniques
-        self.field_weights = field_weights or DEFAULT_FIELD_WEIGHTS
-        self.b_values = b_values or DEFAULT_B_VALUES
+        self.fields = fields
+
+        self.field_weights = {
+            field: (field_weights or DEFAULT_FIELD_WEIGHTS).get(field, 1.0)
+            for field in fields
+        }
+
+        self.b_values = {
+            field: (b_values or DEFAULT_B_VALUES).get(field, 0.75)
+            for field in fields
+        }
+
         self.k1 = k1
 
         self.idf_scores: dict[str, float] = {}
-        self.average_lengths: dict[str, float] = {"name": 0.0, "description": 0.0}
+        self.average_lengths = {field: 0.0 for field in fields}
 
         # term -> [(technique position, weighted term frequency), ...]
         self.postings: dict[str, list[tuple[int, float]]] = {}
@@ -63,56 +88,71 @@ class BM25FIndex:
         if total_docs == 0:
             return
 
-        # IDF is computed over name + description as one string, matching
-        # search_techniques_bm25f
-        document_frequencies: Counter[str] = Counter()
+        # Tokenize each selected field once.
+        field_tokens = {
+            field: [
+                tokenize(_get_field_text(technique, field))
+                for technique in self.techniques
+            ]
+            for field in self.fields
+        }
 
-        for technique in self.techniques:
-            combined = f"{technique.name} {technique.description}"
-            document_frequencies.update(set(tokenize(combined)))
+        # Calculate document frequency across all selected fields.
+        document_frequencies = Counter()
+
+        for position in range(total_docs):
+            document_terms = set()
+
+            for field in self.fields:
+                document_terms.update(field_tokens[field][position])
+
+            document_frequencies.update(document_terms)
 
         self.idf_scores = {
-            term: math.log(1 + ((total_docs - df + 0.5) / (df + 0.5)))
+            term: math.log(
+                1 + ((total_docs - df + 0.5) / (df + 0.5))
+            )
             for term, df in document_frequencies.items()
         }
 
-        # Each field is tokenized once
-        name_tokens = [tokenize(technique.name) for technique in self.techniques]
-        description_tokens = [
-            tokenize(technique.description) for technique in self.techniques
-        ]
-
+        # Calculate average length independently for each field.
         self.average_lengths = {
-            "name": sum(len(tokens) for tokens in name_tokens) / total_docs,
-            "description": sum(len(tokens) for tokens in description_tokens)
-            / total_docs,
+            field: (
+                sum(len(tokens) for tokens in field_tokens[field])
+                / total_docs
+            )
+            for field in self.fields
         }
 
-        for position, (name, description) in enumerate(
-            zip(name_tokens, description_tokens)
-        ):
-            name_frequencies = Counter(name)
-            description_frequencies = Counter(description)
+        # Build weighted postings.
+        for position in range(total_docs):
+            field_frequencies = {
+                field: Counter(field_tokens[field][position])
+                for field in self.fields
+            }
 
-            for term in set(name_frequencies) | set(description_frequencies):
-                name_part = _length_normalized_tf(
-                    name_frequencies.get(term, 0),
-                    len(name),
-                    self.average_lengths["name"],
-                    self.field_weights["name"],
-                    self.b_values["name"],
-                )
+            document_terms = set()
 
-                description_part = _length_normalized_tf(
-                    description_frequencies.get(term, 0),
-                    len(description),
-                    self.average_lengths["description"],
-                    self.field_weights["description"],
-                    self.b_values["description"],
-                )
+            for frequencies in field_frequencies.values():
+                document_terms.update(frequencies)
+
+            for term in document_terms:
+                weighted_tf = 0.0
+
+                for field in self.fields:
+                    tokens = field_tokens[field][position]
+                    frequencies = field_frequencies[field]
+
+                    weighted_tf += _length_normalized_tf(
+                        frequencies.get(term, 0),
+                        len(tokens),
+                        self.average_lengths[field],
+                        self.field_weights[field],
+                        self.b_values[field],
+                    )
 
                 self.postings.setdefault(term, []).append(
-                    (position, name_part + description_part)
+                    (position, weighted_tf)
                 )
 
     def score(self, query: str) -> list[float]:

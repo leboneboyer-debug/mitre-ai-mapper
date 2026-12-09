@@ -43,7 +43,14 @@ from mitre_ai_mapper.queries.retrieval_queries import ALL_QUERIES
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
 
-bm25_index = BM25FIndex(techniques)
+bm25_index = BM25FIndex(
+    techniques, 
+    fields=(
+        "name", 
+        "description", 
+        "tactics", 
+        "platforms", 
+        "data_sources"))
 
 bge_retriever = EmbeddingRetreiver()
 bge_retriever.index_techniques(techniques)
