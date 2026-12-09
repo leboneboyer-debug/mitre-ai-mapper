@@ -48,8 +48,7 @@ bm25_index = BM25FIndex(
     fields=(
         "name", 
         "description", 
-        "tactics", 
-        "platforms", 
+        "tactics",  
         "data_sources"))
 
 bge_retriever = EmbeddingRetreiver()
