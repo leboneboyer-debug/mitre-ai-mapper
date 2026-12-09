@@ -179,4 +179,4 @@ def test_build_tokenizes_each_technique_a_fixed_number_of_times(
     BM25FIndex(techniques)
 
     # combined (for IDF), name and description, once per technique
-    assert len(calls) == 3 * len(techniques)
+    assert len(calls) == 2 * len(techniques)

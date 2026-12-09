@@ -1,5 +1,6 @@
 import time
 import argparse
+from pathlib import Path
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -13,8 +14,6 @@ def parse_args():
     )
 
     return parser.parse_args()
-
-from mitre_ai_mapper.reranker import TechniqueReranker
 
 from mitre_ai_mapper.loader import load_attack_data, parse_techniques
 
@@ -42,6 +41,10 @@ from mitre_ai_mapper.embeddings import EmbeddingRetreiver
 from mitre_ai_mapper.eval import evaluate_results
 from mitre_ai_mapper.queries.retrieval_queries import ALL_QUERIES
 
+
+from mitre_ai_mapper.reranker import TechniqueReranker
+from mitre_ai_mapper.reranker_cache import RerankCache
+
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
 
@@ -57,14 +60,35 @@ bm25_index = BM25FIndex(
         "data_sources"))
 
 # BGE Retreiever
+
+print(f"\n{'=' * 50}")
+print(f"LOADING DENSE EMBEDDING MODEL")
+print(f"{'=' * 50}")
 bge_retriever = EmbeddingRetreiver()
 bge_retriever.index_techniques(techniques)
 
 print("\n")
 
+# Persistent Storage For Cross-Encoder Reranker (stores)
+# stores (query, technique) pairs and re-calls their scores
+# reducing inference time
+cache = RerankCache(
+    Path("../data/cache/rerank_scores.db")
+)
+
 # Cross Encoding Reranker
 # Reranks the results of the BM25f + BGE Pipeline
-reranker = TechniqueReranker(device="cpu")
+
+print(f"\n{'=' * 50}")
+print(f"LOADING CROSS-ENCODER RERANKER")
+print(f"{'=' * 50}")
+reranker = TechniqueReranker(
+    model_name="BAAI/bge-reranker-base",
+    device="cpu",
+    max_length=512,
+    cache=cache
+)
+
 
 documents = [f"{technique.name} {technique.description}" for technique in techniques]
 
