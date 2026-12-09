@@ -1,4 +1,4 @@
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import SentenceTransformer, CrossEncoder
 import numpy as np 
 
 # Specific BGE model we are using
@@ -72,5 +72,11 @@ class EmbeddingRetreiver:
             (self.techniques[i], float(scores[i]))
             for i in ranked_indices
         ]
+
+# ==================================================================
+# CROSS-ENCODER RERANKER
+# ==================================================================
+
+
 
 

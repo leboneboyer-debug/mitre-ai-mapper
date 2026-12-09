@@ -14,6 +14,8 @@ def parse_args():
 
     return parser.parse_args()
 
+from mitre_ai_mapper.reranker import TechniqueReranker
+
 from mitre_ai_mapper.loader import load_attack_data, parse_techniques
 
 from mitre_ai_mapper.search import (
@@ -43,6 +45,9 @@ from mitre_ai_mapper.queries.retrieval_queries import ALL_QUERIES
 data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
 techniques = parse_techniques(data)
 
+start_time = time.perf_counter()
+
+# BM25 Index Class with Metedata Fields
 bm25_index = BM25FIndex(
     techniques, 
     fields=(
@@ -51,8 +56,15 @@ bm25_index = BM25FIndex(
         "tactics",  
         "data_sources"))
 
+# BGE Retreiever
 bge_retriever = EmbeddingRetreiver()
 bge_retriever.index_techniques(techniques)
+
+print("\n")
+
+# Cross Encoding Reranker
+# Reranks the results of the BM25f + BGE Pipeline
+reranker = TechniqueReranker(device="cpu")
 
 documents = [f"{technique.name} {technique.description}" for technique in techniques]
 
@@ -71,7 +83,6 @@ if args.include_test:
         if item["split"] == "test"
     ]
 
-start_time = time.perf_counter()
 all_results = {}
 
 for item in queries:
@@ -88,7 +99,19 @@ for item in queries:
         continue
     
     weighted_hybrid_bge_results = search_techniques_weighted_hybrid_indexed(bm25_index, query, bge_retriever)
-    all_results[query] = weighted_hybrid_bge_results
+    
+    # Re-ranking the results using a cross-encoder reranker
+    reranked_results = reranker.rerank(
+        query,
+        weighted_hybrid_bge_results[:10],
+        top_n=5
+    )
+
+    # Store results in a format compatible with evaluate_results()
+    all_results[query] = [
+        (result["technique"], result["rerank_score"])
+        for result in reranked_results
+    ]
 
     if split_name != "test":
         print(f"\nQuery: {query}")
@@ -97,22 +120,29 @@ for item in queries:
 
         query_terms = set(tokenize(query))
         print(f"Query terms: {query_terms}")
-    
-        print("\nBM25F + BGE Model Pipeline (Weighted RRF) — Top 5:")
 
-        for rank, (technique, score) in enumerate(weighted_hybrid_bge_results[:5], start=1):
-            print(f"{rank}. {technique.id} | {technique.name} | WRRF: {score:.6f}")
+        print("\nBM25F + BGE + Cross-Encoder — Top 5:")
 
-        weighted_bge_expected_rank = next(
+        for rank, result in enumerate(reranked_results, start=1):
+            result_technique = result["technique"]
+
+            print(
+                f"{rank}. {result_technique.id} | "
+                f"{result_technique.name} | "
+                f"Original WRRF: {result['wrrf_score']:.6f} | "
+                f"Reranked Score: {result['rerank_score']:.6f}"
+            )
+
+        expected_rank = next(
             (
                 rank
-                for rank, (result, score) in enumerate(weighted_hybrid_bge_results, start=1)
-                if result.id == technique_id
+                for rank, result in enumerate(reranked_results, start=1)
+                if result["technique"].id == technique_id
             ),
             None,
         )
 
-        print(f"Expected technique rank: {weighted_bge_expected_rank}")
+        print(f"Expected technique rank: {expected_rank}")
 
 splits_to_evaluate = ["development", "validation"]
 
