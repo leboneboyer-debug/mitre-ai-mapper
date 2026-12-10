@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 20, in <module>
+    from mitre_ai_mapper.search import (
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/search.py", line 24, in <module>
+    from mitre_ai_mapper.fusion import (
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/fusion.py", line 2, in <module>
+    from mitre_ai_mapper.reranker import TechniqueReranker
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/reranker.py", line 4, in <module>
+    from mitre_ai_mapper.reranker_cache import RerankCache
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/reranker_cache.py", line 79
+    model_name: str,
+    ^^^^^^^^^^^^^^^
+SyntaxError: non-default argument follows default argument

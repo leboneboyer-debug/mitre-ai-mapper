@@ -39,7 +39,7 @@ from mitre_ai_mapper.bm25_index import BM25FIndex
 from mitre_ai_mapper.ngrams import generate_ngrams, calculate_ngram_similarity
 from mitre_ai_mapper.fusion import conditional_rerank
 from mitre_ai_mapper.embeddings import EmbeddingRetreiver
-from mitre_ai_mapper.eval import evaluate_results
+from mitre_ai_mapper.eval import evaluate_results, compare_top1_predictions
 from mitre_ai_mapper.queries.retrieval_queries import ALL_QUERIES
 
 
@@ -90,6 +90,9 @@ reranker = TechniqueReranker(
     cache=cache
 )
 
+# Measuring diagnostics where WRRF is wronb, but CE reranker is right and vice versa
+diagnostics = []
+
 # Reset reranker statistics
 reranker.reset_stats()
 
@@ -135,8 +138,17 @@ for item in queries:
         query,
         weighted_hybrid_bge_results,
         reranker=reranker,
-        top_n=10
+        top_n=10,
+        category=category_type
     )
+
+    comaparison = compare_top1_predictions(
+        expected_technique_id=technique_id,
+        wrrf_results=weighted_hybrid_bge_results,
+        conditional_results=conditional_results
+    )
+
+    diagnostics.append(comaparison)
 
     if reranker_intervened:
         reranker_changes += 1
@@ -156,7 +168,7 @@ for item in queries:
 
         print("\nBM25F + BGE + Cross-Encoder — Top 5:")
 
-        for rank, (result_technique, score) in enumerate(conditional_results, start=1):
+        for rank, (result_technique, score) in enumerate(conditional_results[:5], start=1):
             print(
                 f"{rank}. {result_technique.id} | "
                 f"{result_technique.name} | "
@@ -217,6 +229,34 @@ end_time = time.perf_counter()
 
 total_time = end_time - start_time
 
+corrections = sum(
+    result["outcome"] == "correction"
+    for result in diagnostics
+)
+
+regressions = sum(
+    result["outcome"] == "regression"
+    for result in diagnostics
+)
+
+unchanged_correct = sum(
+    result["outcome"] == "unchanged_correct"
+    for result in diagnostics
+)
+
+unchanged_errors = sum(
+    result["outcome"] == "unchanged_error"
+    for result in diagnostics
+)
+
+no_predictions = sum(
+    result["outcome"] == "no_prediction"
+    for result in diagnostics
+)
+
+net_improvement = corrections - regressions
+interventions = corrections + regressions
+
 rerank_stats = reranker.get_stats()
 
 print("\n--- Reranker Statistics ---")
@@ -232,10 +272,27 @@ print(
     f"{rerank_stats['inference_time']:.2f} seconds"
 )
 
-print("\n--- Conditional Reranking ---")
+print("\nCONDITIONAL RERANKING DIAGNOSTICS")
+print("=" * 50)
 
 print(f"Conditional Agrements:       {reranker_agreements}")
 print(f"Conditional Changes:         {reranker_changes}")
+print(f"Corrections:        {corrections}")
+print(f"Regressions:        {regressions}")
+print(f"Unchanged correct:  {unchanged_correct}")
+print(f"Unchanged errors:   {unchanged_errors}")
+print(f"No predictions:     {no_predictions}")
 
+if interventions:
+    correction_rate = corrections / interventions
+    regression_rate = regressions / interventions
+
+    print(f"Correction rate: {correction_rate:.2%}")
+    print(f"Regression rate: {regression_rate:.2%}")
+
+print(f"\nNet improvement:    {net_improvement:+d}")
+
+print("\nBenchmakr Runtime")
+print("=" * 50)
 print(f"\nTotal Benchmark Runtime: {total_time:.2f} seconds")
 print(f"Total Benchmark Runtime: {total_time / 60:.2f} minutes")
