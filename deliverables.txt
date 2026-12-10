@@ -1,0 +1,32 @@
+Deliverable Report 
+
+December 10th 2026:
+
+Achieved:
+
+Today, I focused on recovering both overall and per-query diagonstics
+on the performance of running the cross-encoder reranker against the 
+hybrid pipeline. I also added a category section to the databases to 
+see which specific query the cross-encoder reranker struggles on.
+
+Goal for Tommorow:
+
+I will test high-confidence CE override with WRRF rank protection.
+Ensuring that the score calculated the CE is only used when the probability
+of the technique being in the top-1 is greater than or equal than 50%.
+
+I will also attempt to used a normalized fused score between the hybrid 
+pipeline and the CE reranker using RRF to combine their scores and use
+them to rank the technique.
+
+After implementing these two techniques, I want to aim for:
+* 75%-85% for Recall@1 (or higher)
+* 95-100% for Recall@5 
+* 85%-95% for MRR
+
+If these two methods don't return the desired results, I will either try
+and stronger reranker or just drop it and look for another methods
+
+December 11th 2026:
+
+
