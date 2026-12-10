@@ -21,6 +21,7 @@ class RerankCache:
                 CREATE TABLE IF NOT EXISTS rerank_scores (
                     query TEXT NOT NULL,
                     technique_id TEXT NOT NULL,
+                    category TEXT NOT NULL,
                     model_name TEXT NOT NULL,
                     text_hash TEXT NOT NULL,
                     score REAL NOT NULL,
@@ -44,6 +45,7 @@ class RerankCache:
         self,
         query: str,
         technique_id: str,
+        category: str,
         model_name: str,
         candidate_text: str
     ) -> float | None:
@@ -56,11 +58,13 @@ class RerankCache:
                 FROM rerank_scores
                 WHERE query = ?
                   AND technique_id = ?
+                  AND category = ?
                   AND model_name = ?
                   AND text_hash = ?
             """, (
                 query,
                 technique_id,
+                category,
                 model_name,
                 text_hash
             )).fetchone()
@@ -71,6 +75,7 @@ class RerankCache:
         self,
         query: str,
         technique_id: str,
+        category: str,
         model_name: str,
         candidate_text: str,
         score: float
@@ -82,14 +87,16 @@ class RerankCache:
                 INSERT OR REPLACE INTO rerank_scores (
                     query,
                     technique_id,
+                    category,
                     model_name,
                     text_hash,
                     score
                 )
-                VALUES (?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?)
             """, (
                 query,
                 technique_id,
+                category,
                 model_name,
                 text_hash,
                 float(score)

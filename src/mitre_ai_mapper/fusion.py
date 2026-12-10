@@ -88,7 +88,8 @@ def conditional_rerank(
     query: str,
     wrrf_results: list,
     reranker: TechniqueReranker,
-    top_n: int = 10
+    top_n: int = 20,
+    category: str | None = None
 ) -> tuple[list, bool]:
 
         if not wrrf_results:
@@ -98,7 +99,8 @@ def conditional_rerank(
         ce_results = reranker.rerank(
             query=query,
             candidates=wrrf_results[:top_n],
-            top_n=top_n
+            top_n=top_n,
+            category=category
         )
 
         if not ce_results:

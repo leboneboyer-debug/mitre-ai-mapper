@@ -22,7 +22,6 @@ class TechniqueReranker:
             device=device
         )
 
-
         self.reset_stats()
 
     def reset_stats(self):
@@ -48,7 +47,8 @@ class TechniqueReranker:
         self,
         query: str,
         candidates: list,
-        top_n: int = 5
+        top_n: int = 5,
+        category: str | None = None
     ) -> list:
         if not candidates:
             return []
@@ -68,6 +68,7 @@ class TechniqueReranker:
                 cached_score = self.cache.get_score(
                     query=query,
                     technique_id=technique.id,
+                    category=category,
                     model_name=self.model_name,
                     candidate_text=candidate_text
                 )
@@ -114,6 +115,7 @@ class TechniqueReranker:
                     self.cache.store_score(
                         query=query,
                         technique_id=technique.id,
+                        category=category,
                         model_name=self.model_name,
                         candidate_text=candidate_text,
                         score=score

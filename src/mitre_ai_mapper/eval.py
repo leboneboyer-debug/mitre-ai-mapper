@@ -129,5 +129,41 @@ def evaluate_retrieval(
 }
 
 
+def compare_top1_predictions(
+    expected_technique_id: str,
+    wrrf_results: list,
+    conditional_results: list
+) -> dict:
+    wrrf_top1_id = (
+        wrrf_results[0][0].id if wrrf_results else None
+    )
+
+    conditional_top1_id = (
+        conditional_results[0][0].id if conditional_results else None
+    )
+
+    wrrf_correct = wrrf_top1_id == expected_technique_id
+    conditional_correct = conditional_top1_id == expected_technique_id
+
+    if not wrrf_results or not conditional_results:
+        outcome = "no_prediction"
+    elif not wrrf_correct and conditional_correct:
+        outcome = "correction"
+    elif wrrf_correct and not conditional_correct:
+        outcome = "regression"
+    elif wrrf_correct and conditional_correct:
+        outcome = "unchanged_correct"
+    else:
+        outcome = "unchanged_error"
+
+    return {
+        "expected_id": expected_technique_id,
+        "wrrf_top1_id": wrrf_top1_id,
+        "conditional_top1_id": conditional_top1_id,
+        "wrrf_correct": wrrf_correct,
+        "conditional_correct": conditional_correct,
+        "outcome": outcome
+    }
+
 
 
