@@ -1,0 +1,31 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 124/199 [00:00<00:00, 1231.85it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1559.66it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:02<00:13,  2.78s/it]Batches:  33%|███▎      | 2/6 [00:04<00:08,  2.19s/it]Batches:  50%|█████     | 3/6 [00:05<00:05,  1.77s/it]Batches:  67%|██████▋   | 4/6 [00:06<00:02,  1.40s/it]Batches:  83%|████████▎ | 5/6 [00:07<00:01,  1.20s/it]Batches: 100%|██████████| 6/6 [00:07<00:00,  1.07it/s]Batches: 100%|██████████| 6/6 [00:07<00:00,  1.32s/it]
+
+
+
+==================================================
+LOADING CROSS-ENCODER RERANKER
+==================================================
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2120.51it/s]
+
+Query: extract passwords from memory
+Category Type: paraphrased_behavior
+Technique: Credential Dumping
+Query terms: {'extract', 'password', 'from', 'memory'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1167 | Securityd Memory | Score: 0.062500
+2. T1174 | Password Filter DLL | Score: 0.055294
+3. T1003 | Credential Dumping | Score: 0.054386
+4. T1110 | Brute Force | Score: 0.049761
+5. T1025 | Data from Removable Media | Score: 0.049616
+Expected technique rank: 3
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 204, in <module>
+    "category": query_category,
+NameError: name 'query_category' is not defined

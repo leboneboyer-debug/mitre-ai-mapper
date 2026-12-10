@@ -7,7 +7,6 @@ from mitre_ai_mapper.helpers import STOPWORDS
 
 nlp = spacy.load("en_core_web_sm", disable=["parser", "ner"])
 
-
 # Tokenize words in a stirng, removing attached punctuation
 def tokenize(text: str) -> list[str]:
     doc = nlp(text)

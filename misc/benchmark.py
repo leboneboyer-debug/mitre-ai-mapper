@@ -92,6 +92,7 @@ reranker = TechniqueReranker(
 
 # Measuring diagnostics where WRRF is wronb, but CE reranker is right and vice versa
 diagnostics = []
+intervention_diagnostics = []
 
 # Reset reranker statistics
 reranker.reset_stats()
@@ -147,6 +148,69 @@ for item in queries:
         wrrf_results=weighted_hybrid_bge_results,
         conditional_results=conditional_results
     )
+
+    # Capture original and final top-1 predictions
+    wrrf_top1 = weighted_hybrid_bge_results[0][0] if weighted_hybrid_bge_results else None
+    conditional_top1 = (
+        conditional_results[0][0] if conditional_results else None
+    )
+
+    if reranker_intervened:
+
+        wrrf_correct = (
+            wrrf_top1 is not None
+            and wrrf_top1.id == technique_id
+        )
+
+        conditional_correct = (
+            conditional_top1 is not None
+            and conditional_top1.id == technique_id
+        )
+
+        if not wrrf_correct and conditional_correct:
+            outcome = "CORRECTION"
+
+        elif wrrf_correct and not conditional_correct:
+            outcome = "REGRESSION"
+
+        else:
+            outcome = "STILL_WRONG"
+
+        # Find expected technique's rank in both rankings
+        wrrf_expected_rank = next(
+            (
+                rank
+                for rank, (technique, _) in enumerate(
+                    weighted_hybrid_bge_results, start=1
+                )
+                if technique.id == technique_id
+            ),
+            None
+        )
+
+        conditional_expected_rank = next(
+            (
+                rank
+                for rank, (technique, _) in enumerate(
+                    conditional_results, start=1
+                )
+                if technique.id == technique_id
+            ),
+            None
+        )
+
+        intervention_diagnostics.append({
+            "query": query,
+            "category": category_type,
+            "expected_id": technique_id,
+            "wrrf_top1": wrrf_top1.id if wrrf_top1 else None,
+            "conditional_top1": (
+                conditional_top1.id if conditional_top1 else None
+            ),
+            "wrrf_expected_rank": wrrf_expected_rank,
+            "conditional_expected_rank": conditional_expected_rank,
+            "outcome": outcome
+        })
 
     diagnostics.append(comaparison)
 
@@ -292,7 +356,31 @@ if interventions:
 
 print(f"\nNet improvement:    {net_improvement:+d}")
 
-print("\nBenchmakr Runtime")
+print("\n" + "=" * 80)
+print("PER-QUERY CONDITIONAL RERANKING DIAGNOSTICS")
+print("=" * 80)
+
+for i, result in enumerate(intervention_diagnostics, start=1):
+
+    print(f"\nIntervention {i}")
+    print("-" * 60)
+
+    print(f"Query: {result['query']}")
+    print(f"Category: {result['category']}")
+
+    print(f"Expected Technique: {result['expected_id']}")
+    print(f"WRRF Top-1: {result['wrrf_top1']}")
+    print(f"CE Top-1: {result['conditional_top1']}")
+
+    print(
+        f"Expected Rank: "
+        f"{result['wrrf_expected_rank']} -> "
+        f"{result['conditional_expected_rank']}"
+    )
+
+    print(f"Outcome: {result['outcome']}")
+
+print("\nBenchmark Runtime")
 print("=" * 50)
 print(f"\nTotal Benchmark Runtime: {total_time:.2f} seconds")
 print(f"Total Benchmark Runtime: {total_time / 60:.2f} minutes")

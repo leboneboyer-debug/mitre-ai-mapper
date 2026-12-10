@@ -1,7 +1,6 @@
 from mitre_ai_mapper.models import Technique
 from mitre_ai_mapper.reranker import TechniqueReranker
 
-
 # Combines multiple ranked lists into a single ranked list using Reciprocal Rank Fusion.
 def reciprocal_rank_fusion(
     ranked_lists: list[list[Technique]],

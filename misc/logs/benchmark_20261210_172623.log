@@ -1,0 +1,18 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 126/199 [00:00<00:00, 1246.50it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1282.84it/s]
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:03<00:16,  3.34s/it]Batches:  33%|███▎      | 2/6 [00:04<00:09,  2.33s/it]Batches:  50%|█████     | 3/6 [00:06<00:05,  1.85s/it]Batches:  67%|██████▋   | 4/6 [00:07<00:02,  1.45s/it]Batches:  83%|████████▎ | 5/6 [00:07<00:01,  1.19s/it]Batches: 100%|██████████| 6/6 [00:08<00:00,  1.07it/s]Batches: 100%|██████████| 6/6 [00:08<00:00,  1.37s/it]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+
+==================================================
+LOADING CROSS-ENCODER RERANKER
+==================================================
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 87/201 [00:00<00:00, 859.30it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 1297.42it/s]
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 153, in <module>
+    wrrf_top1 = wrrf_results[0][0] if wrrf_results else None
+NameError: name 'wrrf_results' is not defined. Did you mean: 'all_results'?
