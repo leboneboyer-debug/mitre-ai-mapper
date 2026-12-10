@@ -1,0 +1,18 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 71/199 [00:00<00:00, 706.90it/s]Loading weights:  80%|███████▉  | 159/199 [00:00<00:00, 798.91it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 955.24it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:03<00:19,  3.84s/it]Batches:  33%|███▎      | 2/6 [00:05<00:10,  2.73s/it]Batches:  50%|█████     | 3/6 [00:07<00:06,  2.13s/it]Batches:  67%|██████▋   | 4/6 [00:08<00:03,  1.70s/it]Batches:  83%|████████▎ | 5/6 [00:09<00:01,  1.37s/it]Batches: 100%|██████████| 6/6 [00:09<00:00,  1.06s/it]Batches: 100%|██████████| 6/6 [00:09<00:00,  1.58s/it]
+
+
+
+==================================================
+LOADING CROSS-ENCODER RERANKER
+==================================================
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 77/201 [00:00<00:00, 768.97it/s]Loading weights:  77%|███████▋  | 154/201 [00:00<00:00, 764.08it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 987.71it/s]
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 133, in <module>
+    conditional_results, reranker_intervened = conditional_rerank(
+NameError: name 'conditional_rerank' is not defined

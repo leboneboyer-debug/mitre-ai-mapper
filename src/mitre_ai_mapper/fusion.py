@@ -1,4 +1,5 @@
 from mitre_ai_mapper.models import Technique
+from mitre_ai_mapper.reranker import TechniqueReranker
 
 
 # Combines multiple ranked lists into a single ranked list using Reciprocal Rank Fusion.
@@ -82,3 +83,38 @@ def weighted_reciprocal_rank_fusion(
     )
 
     return [(techniques_by_id[tech_id], score) for tech_id, score in sorted_items]
+
+def conditional_rerank(
+    query: str,
+    wrrf_results: list,
+    reranker: TechniqueReranker,
+    top_n: int = 10
+) -> tuple[list, bool]:
+
+        if not wrrf_results:
+            return [], False
+
+        # Run the cross-encoder against the WRRF candidates.
+        ce_results = reranker.rerank(
+            query=query,
+            candidates=wrrf_results[:top_n],
+            top_n=top_n
+        )
+
+        if not ce_results:
+            return wrrf_results, False
+
+        wrrf_top_id = wrrf_results[0][0].id
+        ce_top_id = ce_results[0]["technique"].id
+
+        # Agreement: preserve the original WRRF ranking.
+        if wrrf_top_id == ce_top_id:
+            return wrrf_results, False
+
+        # Disagreement: use the cross-encoder ranking.
+        conditional_results = [
+            (result["technique"], result["rerank_score"])
+            for result in ce_results
+        ]
+
+        return conditional_results, True

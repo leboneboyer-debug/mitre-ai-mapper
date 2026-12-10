@@ -1,0 +1,20 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 124/199 [00:00<00:00, 1228.10it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1854.01it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:02<00:14,  2.96s/it]Batches:  33%|███▎      | 2/6 [00:04<00:08,  2.22s/it]Batches:  50%|█████     | 3/6 [00:05<00:05,  1.81s/it]Batches:  67%|██████▋   | 4/6 [00:06<00:02,  1.43s/it]Batches:  83%|████████▎ | 5/6 [00:07<00:01,  1.19s/it]Batches: 100%|██████████| 6/6 [00:08<00:00,  1.06it/s]Batches: 100%|██████████| 6/6 [00:08<00:00,  1.34s/it]
+
+
+
+==================================================
+LOADING CROSS-ENCODER RERANKER
+==================================================
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 125/201 [00:00<00:00, 1248.96it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 1700.70it/s]
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 147, in <module>
+    all_results[query] = [
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 148, in <listcomp>
+    (result["technique"], result["rerank_score"])
+TypeError: tuple indices must be integers or slices, not str

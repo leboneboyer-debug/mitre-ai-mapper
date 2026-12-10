@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 20, in <module>
+    from mitre_ai_mapper.search import (
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/search.py", line 24, in <module>
+    from mitre_ai_mapper.fusion import (
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/fusion.py", line 89, in <module>
+    reranker: TechniqueReranker,
+NameError: name 'TechniqueReranker' is not defined

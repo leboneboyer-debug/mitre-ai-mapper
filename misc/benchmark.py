@@ -37,6 +37,7 @@ from mitre_ai_mapper.tfidf import (
 
 from mitre_ai_mapper.bm25_index import BM25FIndex
 from mitre_ai_mapper.ngrams import generate_ngrams, calculate_ngram_similarity
+from mitre_ai_mapper.fusion import conditional_rerank
 from mitre_ai_mapper.embeddings import EmbeddingRetreiver
 from mitre_ai_mapper.eval import evaluate_results
 from mitre_ai_mapper.queries.retrieval_queries import ALL_QUERIES
@@ -111,6 +112,9 @@ if args.include_test:
 
 all_results = {}
 
+reranker_changes = 0
+reranker_agreements = 0
+
 for item in queries:
     query = item["query"]
     technique_id = item["expected"]
@@ -127,17 +131,20 @@ for item in queries:
     weighted_hybrid_bge_results = search_techniques_weighted_hybrid_indexed(bm25_index, query, bge_retriever)
     
     # Re-ranking the results using a cross-encoder reranker
-    reranked_results = reranker.rerank(
+    conditional_results, reranker_intervened = conditional_rerank(
         query,
-        weighted_hybrid_bge_results[:10],
-        top_n=5
+        weighted_hybrid_bge_results,
+        reranker=reranker,
+        top_n=10
     )
 
+    if reranker_intervened:
+        reranker_changes += 1
+    else:
+        reranker_agreements += 1
+
     # Store results in a format compatible with evaluate_results()
-    all_results[query] = [
-        (result["technique"], result["rerank_score"])
-        for result in reranked_results
-    ]
+    all_results[query] = conditional_results
 
     if split_name != "test":
         print(f"\nQuery: {query}")
@@ -149,21 +156,18 @@ for item in queries:
 
         print("\nBM25F + BGE + Cross-Encoder — Top 5:")
 
-        for rank, result in enumerate(reranked_results, start=1):
-            result_technique = result["technique"]
-
+        for rank, (result_technique, score) in enumerate(conditional_results, start=1):
             print(
                 f"{rank}. {result_technique.id} | "
                 f"{result_technique.name} | "
-                f"Original WRRF: {result['wrrf_score']:.6f} | "
-                f"Reranked Score: {result['rerank_score']:.6f}"
+                f"Score: {score:.6f}"
             )
 
         expected_rank = next(
             (
                 rank
-                for rank, result in enumerate(reranked_results, start=1)
-                if result["technique"].id == technique_id
+                for rank, (result_technique, _) in enumerate(conditional_results, start=1)
+                if result_technique.id == technique_id
             ),
             None,
         )
@@ -227,6 +231,11 @@ print(
     f"Inference Time:   "
     f"{rerank_stats['inference_time']:.2f} seconds"
 )
+
+print("\n--- Conditional Reranking ---")
+
+print(f"Conditional Agrements:       {reranker_agreements}")
+print(f"Conditional Changes:         {reranker_changes}")
 
 print(f"\nTotal Benchmark Runtime: {total_time:.2f} seconds")
 print(f"Total Benchmark Runtime: {total_time / 60:.2f} minutes")
