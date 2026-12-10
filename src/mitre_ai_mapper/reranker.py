@@ -2,6 +2,7 @@
 from sentence_transformers import CrossEncoder
 
 from mitre_ai_mapper.reranker_cache import RerankCache
+import time 
 
 
 class TechniqueReranker:
@@ -20,6 +21,21 @@ class TechniqueReranker:
             max_length=max_length,
             device=device
         )
+
+
+        self.reset_stats()
+
+    def reset_stats(self):
+        self.stats = {
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "inference_count": 0,
+            "inference_calls": 0,
+            "inference_time": 0.0
+        }
+
+    def get_stats(self):
+        return self.stats.copy()
 
     @staticmethod
     def _build_candidate_text(technique) -> str:
@@ -57,18 +73,30 @@ class TechniqueReranker:
                 )
 
             if cached_score is not None:
+                self.stats["cache_hits"] += 1
                 rerank_scores[i] = cached_score
 
             else:
+                self.stats["cache_misses"] += 1
                 missing_indices.append(i)
                 missing_pairs.append((query, candidate_text))
 
         # 2. Run inference only on candidates missing from the cache.
         if missing_pairs:
+
+            start_time = time.perf_counter()
+
             new_scores = self.model.predict(
                 missing_pairs,
                 show_progress_bar=False
             )
+
+            self.stats["inference_time"] += (
+                time.perf_counter() - start_time
+            )
+
+            self.stats["inference_calls"] += 1
+            self.stats["inference_count"] += len(missing_pairs)
 
             # 3. Save newly calculated scores.
             for index, score in zip(missing_indices, new_scores):

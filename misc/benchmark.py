@@ -89,6 +89,8 @@ reranker = TechniqueReranker(
     cache=cache
 )
 
+# Reset reranker statistics
+reranker.reset_stats()
 
 documents = [f"{technique.name} {technique.description}" for technique in techniques]
 
@@ -210,6 +212,21 @@ for split_name in splits_to_evaluate:
 end_time = time.perf_counter()
 
 total_time = end_time - start_time
+
+rerank_stats = reranker.get_stats()
+
+print("\n--- Reranker Statistics ---")
+
+print(f"Cache Hits:       {rerank_stats['cache_hits']}")
+print(f"Cache Misses:     {rerank_stats['cache_misses']}")
+
+print(f"Inference Count:  {rerank_stats['inference_count']}")
+print(f"Inference Calls:  {rerank_stats['inference_calls']}")
+
+print(
+    f"Inference Time:   "
+    f"{rerank_stats['inference_time']:.2f} seconds"
+)
 
 print(f"\nTotal Benchmark Runtime: {total_time:.2f} seconds")
 print(f"Total Benchmark Runtime: {total_time / 60:.2f} minutes")

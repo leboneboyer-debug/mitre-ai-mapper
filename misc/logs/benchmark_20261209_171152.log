@@ -1,0 +1,948 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 170/199 [00:00<00:00, 1698.71it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1965.16it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:03<00:15,  3.06s/it]Batches:  33%|███▎      | 2/6 [00:04<00:09,  2.37s/it]Batches:  50%|█████     | 3/6 [00:06<00:06,  2.13s/it]Batches:  67%|██████▋   | 4/6 [00:07<00:03,  1.72s/it]Batches:  83%|████████▎ | 5/6 [00:08<00:01,  1.47s/it]Batches: 100%|██████████| 6/6 [00:09<00:00,  1.16s/it]Batches: 100%|██████████| 6/6 [00:09<00:00,  1.58s/it]
+
+
+
+==================================================
+LOADING CROSS-ENCODER RERANKER
+==================================================
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2135.34it/s]
+
+Query: extract passwords from memory
+Category Type: paraphrased_behavior
+Technique: Credential Dumping
+Query terms: {'memory', 'from', 'password', 'extract'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1167 | Securityd Memory | Original WRRF: 0.062500 | Reranked Score: 0.053571
+2. T1025 | Data from Removable Media | Original WRRF: 0.049616 | Reranked Score: 0.021744
+3. T1146 | Clear Command History | Original WRRF: 0.037793 | Reranked Score: 0.013255
+4. T1110 | Brute Force | Original WRRF: 0.049761 | Reranked Score: 0.012842
+5. T1075 | Pass the Hash | Original WRRF: 0.045385 | Reranked Score: 0.006547
+Expected technique rank: None
+
+Query: retrieve Windows credentials
+Category Type: technical_description
+Technique: Credential Dumping
+Query terms: {'credential', 'retrieve', 'windows'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1081 | Credentials in Files | Original WRRF: 0.051053 | Reranked Score: 0.492217
+2. T1003 | Credential Dumping | Original WRRF: 0.055556 | Reranked Score: 0.191912
+3. T1078 | Valid Accounts | Original WRRF: 0.047619 | Reranked Score: 0.116658
+4. T1134 | Access Token Manipulation | Original WRRF: 0.028598 | Reranked Score: 0.024331
+5. T1101 | Security Support Provider | Original WRRF: 0.044385 | Reranked Score: 0.016347
+Expected technique rank: 2
+
+Query: dump authentication secrets
+Category Type: paraphrased_behavior
+Technique: Credential Dumping
+Query terms: {'authentication', 'dump', 'secret'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1003 | Credential Dumping | Original WRRF: 0.037500 | Reranked Score: 0.547381
+2. T1110 | Brute Force | Original WRRF: 0.043182 | Reranked Score: 0.001976
+3. T1167 | Securityd Memory | Original WRRF: 0.030000 | Reranked Score: 0.001205
+4. T1075 | Pass the Hash | Original WRRF: 0.054386 | Reranked Score: 0.000665
+5. T1184 | SSH Hijacking | Original WRRF: 0.042754 | Reranked Score: 0.000320
+Expected technique rank: 1
+
+Query: enumerate user accounts
+Category Type: paraphrased_behavior
+Technique: Account Discovery
+Query terms: {'user', 'enumerate', 'account'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1083 | File and Directory Discovery | Original WRRF: 0.050000 | Reranked Score: 0.054272
+2. T1088 | Bypass User Account Control | Original WRRF: 0.053529 | Reranked Score: 0.036287
+3. T1147 | Hidden Users | Original WRRF: 0.059722 | Reranked Score: 0.005441
+4. T1087 | Account Discovery | Original WRRF: 0.051961 | Reranked Score: 0.002183
+5. T1033 | System Owner/User Discovery | Original WRRF: 0.037082 | Reranked Score: 0.001170
+Expected technique rank: 4
+
+Query: identify accounts on a system
+Category Type: abstract_behavior
+Technique: Account Discovery
+Query terms: {'identify', 'system', 'account'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1178 | SID-History Injection | Original WRRF: 0.055000 | Reranked Score: 0.718124
+2. T1087 | Account Discovery | Original WRRF: 0.058553 | Reranked Score: 0.115225
+3. T1136 | Create Account | Original WRRF: 0.049495 | Reranked Score: 0.032809
+4. T1078 | Valid Accounts | Original WRRF: 0.045135 | Reranked Score: 0.027387
+5. T1003 | Credential Dumping | Original WRRF: 0.039385 | Reranked Score: 0.014091
+Expected technique rank: 2
+
+Query: list domain users
+Category Type: technical_description
+Technique: Account Discovery
+Query terms: {'list', 'user', 'domain'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1087 | Account Discovery | Original WRRF: 0.056548 | Reranked Score: 0.096954
+2. T1159 | Launch Agent | Original WRRF: 0.050802 | Reranked Score: 0.016555
+3. T1172 | Domain Fronting | Original WRRF: 0.053571 | Reranked Score: 0.005776
+4. T1069 | Permission Groups Discovery | Original WRRF: 0.051515 | Reranked Score: 0.003469
+5. T1136 | Create Account | Original WRRF: 0.045865 | Reranked Score: 0.002000
+Expected technique rank: 1
+
+Query: enumerate running processes
+Category Type: paraphrased_behavior
+Technique: Process Discovery
+Query terms: {'enumerate', 'process', 'running'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1057 | Process Discovery | Original WRRF: 0.061029 | Reranked Score: 0.059632
+2. T1134 | Access Token Manipulation | Original WRRF: 0.053801 | Reranked Score: 0.035003
+3. T1055 | Process Injection | Original WRRF: 0.046087 | Reranked Score: 0.015370
+4. T1103 | AppInit DLLs | Original WRRF: 0.043182 | Reranked Score: 0.014929
+5. T1083 | File and Directory Discovery | Original WRRF: 0.058333 | Reranked Score: 0.012327
+Expected technique rank: 1
+
+Query: identify active processes
+Category Type: abstract_behavior
+Technique: Process Discovery
+Query terms: {'active', 'identify', 'process'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1057 | Process Discovery | Original WRRF: 0.056548 | Reranked Score: 0.021893
+2. T1084 | Windows Management Instrumentation Event Subscription | Original WRRF: 0.030000 | Reranked Score: 0.017425
+3. T1134 | Access Token Manipulation | Original WRRF: 0.041071 | Reranked Score: 0.009870
+4. T1093 | Process Hollowing | Original WRRF: 0.046053 | Reranked Score: 0.001977
+5. T1055 | Process Injection | Original WRRF: 0.051579 | Reranked Score: 0.001376
+Expected technique rank: 1
+
+Query: list processes executing on a host
+Category Type: technical_description
+Technique: Process Discovery
+Query terms: {'list', 'process', 'host', 'execute'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1070 | Indicator Removal on Host | Original WRRF: 0.054386 | Reranked Score: 0.062368
+2. T1046 | Network Service Scanning | Original WRRF: 0.036500 | Reranked Score: 0.040138
+3. T1055 | Process Injection | Original WRRF: 0.042702 | Reranked Score: 0.033530
+4. T1084 | Windows Management Instrumentation Event Subscription | Original WRRF: 0.035023 | Reranked Score: 0.031406
+5. T1035 | Service Execution | Original WRRF: 0.044518 | Reranked Score: 0.021986
+Expected technique rank: None
+
+Query: determine operating system version
+Category Type: technical_description
+Technique: System Information Discovery
+Query terms: {'version', 'operating', 'determine', 'system'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1082 | System Information Discovery | Original WRRF: 0.062500 | Reranked Score: 0.276391
+2. T1165 | Startup Items | Original WRRF: 0.050794 | Reranked Score: 0.043872
+3. T1007 | System Service Discovery | Original WRRF: 0.048148 | Reranked Score: 0.029046
+4. T1016 | System Network Configuration Discovery | Original WRRF: 0.043273 | Reranked Score: 0.028543
+5. T1050 | New Service | Original WRRF: 0.036897 | Reranked Score: 0.020210
+Expected technique rank: 1
+
+Query: gather host system information
+Category Type: abstract_behavior
+Technique: System Information Discovery
+Query terms: {'gather', 'information', 'system', 'host'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1012 | Query Registry | Original WRRF: 0.049000 | Reranked Score: 0.395177
+2. T1016 | System Network Configuration Discovery | Original WRRF: 0.050794 | Reranked Score: 0.365472
+3. T1120 | Peripheral Device Discovery | Original WRRF: 0.049616 | Reranked Score: 0.033411
+4. T1082 | System Information Discovery | Original WRRF: 0.051786 | Reranked Score: 0.016248
+5. T1046 | Network Service Scanning | Original WRRF: 0.049761 | Reranked Score: 0.005142
+Expected technique rank: 4
+
+Query: identify hardware configuration
+Category Type: technical_description
+Technique: System Information Discovery
+Query terms: {'configuration', 'identify', 'hardware'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1016 | System Network Configuration Discovery | Original WRRF: 0.058553 | Reranked Score: 0.030157
+2. T1082 | System Information Discovery | Original WRRF: 0.056863 | Reranked Score: 0.010661
+3. T1063 | Security Software Discovery | Original WRRF: 0.039815 | Reranked Score: 0.008337
+4. T1012 | Query Registry | Original WRRF: 0.046320 | Reranked Score: 0.003302
+5. T1033 | System Owner/User Discovery | Original WRRF: 0.030000 | Reranked Score: 0.002943
+Expected technique rank: 2
+
+Query: enumerate files and folders
+Category Type: paraphrased_behavior
+Technique: File and Directory Discovery
+Query terms: {'file', 'enumerate', 'folder'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1083 | File and Directory Discovery | Original WRRF: 0.062500 | Reranked Score: 0.964990
+2. T1135 | Network Share Discovery | Original WRRF: 0.053801 | Reranked Score: 0.046996
+3. T1158 | Hidden Files and Directories | Original WRRF: 0.040902 | Reranked Score: 0.021558
+4. T1150 | Plist Modification | Original WRRF: 0.044818 | Reranked Score: 0.016356
+5. T1006 | File System Logical Offsets | Original WRRF: 0.049333 | Reranked Score: 0.012898
+Expected technique rank: 1
+
+Query: search directories on a compromised host
+Category Type: abstract_behavior
+Technique: File and Directory Discovery
+Query terms: {'compromise', 'search', 'host', 'directory'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1083 | File and Directory Discovery | Original WRRF: 0.062500 | Reranked Score: 0.050918
+2. T1070 | Indicator Removal on Host | Original WRRF: 0.058824 | Reranked Score: 0.016083
+3. T1049 | System Network Connections Discovery | Original WRRF: 0.042087 | Reranked Score: 0.002166
+4. T1046 | Network Service Scanning | Original WRRF: 0.042105 | Reranked Score: 0.000711
+5. T1051 | Shared Webroot | Original WRRF: 0.037874 | Reranked Score: 0.000603
+Expected technique rank: 1
+
+Query: locate files on the filesystem
+Category Type: technical_description
+Technique: File and Directory Discovery
+Query terms: {'locate', 'filesystem', 'file'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1158 | Hidden Files and Directories | Original WRRF: 0.043333 | Reranked Score: 0.823521
+2. T1083 | File and Directory Discovery | Original WRRF: 0.053500 | Reranked Score: 0.456054
+3. T1081 | Credentials in Files | Original WRRF: 0.045455 | Reranked Score: 0.168755
+4. T1150 | Plist Modification | Original WRRF: 0.057516 | Reranked Score: 0.161765
+5. T1050 | New Service | Original WRRF: 0.029000 | Reranked Score: 0.152990
+Expected technique rank: 2
+
+Query: guess account passwords
+Category Type: paraphrased_behavior
+Technique: Brute Force
+Query terms: {'guess', 'password', 'account'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1110 | Brute Force | Original WRRF: 0.058824 | Reranked Score: 0.023455
+2. T1003 | Credential Dumping | Original WRRF: 0.045000 | Reranked Score: 0.014080
+3. T1078 | Valid Accounts | Original WRRF: 0.047579 | Reranked Score: 0.003325
+4. T1147 | Hidden Users | Original WRRF: 0.044286 | Reranked Score: 0.001463
+5. T1174 | Password Filter DLL | Original WRRF: 0.058333 | Reranked Score: 0.000990
+Expected technique rank: 1
+
+Query: attempt repeated password logins
+Category Type: abstract_behavior
+Technique: Brute Force
+Query terms: {'repeat', 'login', 'attempt', 'password'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1110 | Brute Force | Original WRRF: 0.061029 | Reranked Score: 0.068978
+2. T1162 | Login Item | Original WRRF: 0.053801 | Reranked Score: 0.006882
+3. T1021 | Remote Services | Original WRRF: 0.033333 | Reranked Score: 0.005966
+4. T1078 | Valid Accounts | Original WRRF: 0.028571 | Reranked Score: 0.002384
+5. T1075 | Pass the Hash | Original WRRF: 0.043182 | Reranked Score: 0.002278
+Expected technique rank: 1
+
+Query: try different password combinations against an account
+Category Type: paraphrased_behavior
+Technique: Brute Force
+Query terms: {'combination', 'account', 'different', 'against', 'try', 'password'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1110 | Brute Force | Original WRRF: 0.061029 | Reranked Score: 0.164453
+2. T1174 | Password Filter DLL | Original WRRF: 0.025000 | Reranked Score: 0.021910
+3. T1108 | Redundant Access | Original WRRF: 0.041111 | Reranked Score: 0.011755
+4. T1111 | Two-Factor Authentication Interception | Original WRRF: 0.036364 | Reranked Score: 0.008248
+5. T1078 | Valid Accounts | Original WRRF: 0.045865 | Reranked Score: 0.005219
+Expected technique rank: 1
+
+Query: execute commands through a shell
+Category Type: paraphrased_behavior
+Technique: Command-Line Interface
+Query terms: {'shell', 'through', 'command', 'execute'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1153 | Source | Original WRRF: 0.059722 | Reranked Score: 0.933341
+2. T1163 | Rc.common | Original WRRF: 0.042088 | Reranked Score: 0.749940
+3. T1100 | Web Shell | Original WRRF: 0.058824 | Reranked Score: 0.745786
+4. T1086 | PowerShell | Original WRRF: 0.038528 | Reranked Score: 0.707568
+5. T1154 | Trap | Original WRRF: 0.052632 | Reranked Score: 0.668882
+Expected technique rank: None
+
+Query: run commands from a command line interface
+Category Type: technical_description
+Technique: Command-Line Interface
+Query terms: {'run', 'command', 'interface', 'line', 'from'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1059 | Command-Line Interface | Original WRRF: 0.062500 | Reranked Score: 0.993467
+2. T1086 | PowerShell | Original WRRF: 0.055108 | Reranked Score: 0.790035
+3. T1152 | Launchctl | Original WRRF: 0.054342 | Reranked Score: 0.464887
+4. T1163 | Rc.common | Original WRRF: 0.029477 | Reranked Score: 0.112886
+5. T1153 | Source | Original WRRF: 0.051515 | Reranked Score: 0.037674
+Expected technique rank: 1
+
+Query: use a command interpreter to execute commands
+Category Type: abstract_behavior
+Technique: Command-Line Interface
+Query terms: {'execute', 'interpreter', 'command', 'use'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1154 | Trap | Original WRRF: 0.057516 | Reranked Score: 0.012064
+2. T1059 | Command-Line Interface | Original WRRF: 0.051293 | Reranked Score: 0.011314
+3. T1035 | Service Execution | Original WRRF: 0.048970 | Reranked Score: 0.010627
+4. T1152 | Launchctl | Original WRRF: 0.042754 | Reranked Score: 0.008540
+5. T1086 | PowerShell | Original WRRF: 0.036119 | Reranked Score: 0.005135
+Expected technique rank: 2
+
+Query: send collected data over command and control
+Category Type: paraphrased_behavior
+Technique: Exfiltration Over Command and Control Channel
+Query terms: {'over', 'collect', 'datum', 'send', 'command', 'control'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1041 | Exfiltration Over Command and Control Channel | Original WRRF: 0.055682 | Reranked Score: 0.977453
+2. T1048 | Exfiltration Over Alternative Protocol | Original WRRF: 0.055108 | Reranked Score: 0.959577
+3. T1011 | Exfiltration Over Other Network Medium | Original WRRF: 0.048309 | Reranked Score: 0.517668
+4. T1001 | Data Obfuscation | Original WRRF: 0.048197 | Reranked Score: 0.403431
+5. T1132 | Data Encoding | Original WRRF: 0.049333 | Reranked Score: 0.161032
+Expected technique rank: 1
+
+Query: transfer stolen files through a C2 channel
+Category Type: multi_concept
+Technique: Exfiltration Over Command and Control Channel
+Query terms: {'c2', 'file', 'steal', 'transfer', 'channel', 'through'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1001 | Data Obfuscation | Original WRRF: 0.052885 | Reranked Score: 0.069136
+2. T1079 | Multilayer Encryption | Original WRRF: 0.048148 | Reranked Score: 0.008459
+3. T1132 | Data Encoding | Original WRRF: 0.037529 | Reranked Score: 0.005228
+4. T1065 | Uncommonly Used Port | Original WRRF: 0.051961 | Reranked Score: 0.004621
+5. T1105 | Remote File Copy | Original WRRF: 0.052632 | Reranked Score: 0.002089
+Expected technique rank: None
+
+Query: exfiltrate data using an established command and control connection
+Category Type: technical_description
+Technique: Exfiltration Over Command and Control Channel
+Query terms: {'use', 'establish', 'datum', 'connection', 'command', 'control', 'exfiltrate'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1041 | Exfiltration Over Command and Control Channel | Original WRRF: 0.051293 | Reranked Score: 0.991835
+2. T1048 | Exfiltration Over Alternative Protocol | Original WRRF: 0.041497 | Reranked Score: 0.973782
+3. T1011 | Exfiltration Over Other Network Medium | Original WRRF: 0.055108 | Reranked Score: 0.963116
+4. T1022 | Data Encrypted | Original WRRF: 0.052273 | Reranked Score: 0.293240
+5. T1020 | Automated Exfiltration | Original WRRF: 0.057516 | Reranked Score: 0.102873
+Expected technique rank: 1
+
+Query: scan hosts for open network services
+Category Type: paraphrased_behavior
+Technique: Network Service Scanning
+Query terms: {'open', 'host', 'service', 'scan', 'network'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1046 | Network Service Scanning | Original WRRF: 0.062500 | Reranked Score: 0.649821
+2. T1013 | Port Monitors | Original WRRF: 0.029333 | Reranked Score: 0.014713
+3. T1171 | LLMNR/NBT-NS Poisoning | Original WRRF: 0.055556 | Reranked Score: 0.001414
+4. T1172 | Domain Fronting | Original WRRF: 0.037903 | Reranked Score: 0.001030
+5. T1007 | System Service Discovery | Original WRRF: 0.045294 | Reranked Score: 0.000651
+Expected technique rank: 1
+
+Query: identify listening services on remote systems
+Category Type: technical_description
+Technique: Network Service Scanning
+Query terms: {'listening', 'service', 'remote', 'system', 'identify'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1046 | Network Service Scanning | Original WRRF: 0.057516 | Reranked Score: 0.010727
+2. T1028 | Windows Remote Management | Original WRRF: 0.047140 | Reranked Score: 0.008564
+3. T1076 | Remote Desktop Protocol | Original WRRF: 0.042088 | Reranked Score: 0.007180
+4. T1018 | Remote System Discovery | Original WRRF: 0.047619 | Reranked Score: 0.004829
+5. T1021 | Remote Services | Original WRRF: 0.050627 | Reranked Score: 0.004450
+Expected technique rank: 1
+
+Query: probe a network to find running services
+Category Type: paraphrased_behavior
+Technique: Network Service Scanning
+Query terms: {'service', 'probe', 'find', 'run', 'network'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1046 | Network Service Scanning | Original WRRF: 0.060294 | Reranked Score: 0.163200
+2. T1007 | System Service Discovery | Original WRRF: 0.050403 | Reranked Score: 0.022340
+3. T1050 | New Service | Original WRRF: 0.045385 | Reranked Score: 0.005796
+4. T1057 | Process Discovery | Original WRRF: 0.050000 | Reranked Score: 0.003607
+5. T1049 | System Network Connections Discovery | Original WRRF: 0.038596 | Reranked Score: 0.002572
+Expected technique rank: 1
+
+Query: access systems through remote services
+Category Type: abstract_behavior
+Technique: Remote Services
+Query terms: {'service', 'remote', 'through', 'system', 'access'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1133 | External Remote Services | Original WRRF: 0.062500 | Reranked Score: 0.989733
+2. T1076 | Remote Desktop Protocol | Original WRRF: 0.048148 | Reranked Score: 0.879567
+3. T1018 | Remote System Discovery | Original WRRF: 0.045372 | Reranked Score: 0.689622
+4. T1028 | Windows Remote Management | Original WRRF: 0.044269 | Reranked Score: 0.257030
+5. T1016 | System Network Configuration Discovery | Original WRRF: 0.045000 | Reranked Score: 0.195828
+Expected technique rank: None
+
+Query: use SSH as a remote service to access another system
+Category Type: multi_concept
+Technique: Remote Services
+Query terms: {'use', 'service', 'another', 'remote', 'system', 'access', 'ssh'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1184 | SSH Hijacking | Original WRRF: 0.062500 | Reranked Score: 0.996897
+2. T1021 | Remote Services | Original WRRF: 0.056863 | Reranked Score: 0.753453
+3. T1018 | Remote System Discovery | Original WRRF: 0.045238 | Reranked Score: 0.141337
+4. T1133 | External Remote Services | Original WRRF: 0.057516 | Reranked Score: 0.054442
+5. T1187 | Forced Authentication | Original WRRF: 0.034091 | Reranked Score: 0.045657
+Expected technique rank: 2
+
+Query: use RDP to connect to another computer
+Category Type: technical_description
+Technique: Remote Desktop Protocol
+Query terms: {'use', 'computer', 'another', 'connect', 'rdp'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1076 | Remote Desktop Protocol | Original WRRF: 0.056548 | Reranked Score: 0.412797
+2. T1187 | Forced Authentication | Original WRRF: 0.036500 | Reranked Score: 0.185301
+3. T1105 | Remote File Copy | Original WRRF: 0.055294 | Reranked Score: 0.009862
+4. T1018 | Remote System Discovery | Original WRRF: 0.034087 | Reranked Score: 0.007153
+5. T1133 | External Remote Services | Original WRRF: 0.050725 | Reranked Score: 0.004053
+Expected technique rank: 1
+
+Query: Execute a VBScript or Python payload on the target host to automate post-exploitation actions.
+Category Type: paraphrased_behavior
+Technique: Scripting
+Query terms: {'host', 'exploitation', 'payload', 'action', 'execute', 'post', 'vbscript', 'target', 'automate', 'python'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1064 | Scripting | Original WRRF: 0.053333 | Reranked Score: 0.016381
+2. T1035 | Service Execution | Original WRRF: 0.041355 | Reranked Score: 0.004276
+3. T1061 | Graphical User Interface | Original WRRF: 0.036897 | Reranked Score: 0.003123
+4. T1100 | Web Shell | Original WRRF: 0.038208 | Reranked Score: 0.001165
+5. T1106 | Execution through API | Original WRRF: 0.037928 | Reranked Score: 0.000780
+Expected technique rank: 1
+
+Query: Run encoded commands directly in memory using Windows PowerShell to download and launch stage-two payloads.
+Category Type: technical_description
+Technique: PowerShell
+Query terms: {'use', 'launch', 'directly', 'windows', 'payload', 'download', 'run', 'powershell', 'stage', 'command', 'memory', 'encode', 'two'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1086 | PowerShell | Original WRRF: 0.062500 | Reranked Score: 0.051037
+2. T1153 | Source | Original WRRF: 0.047391 | Reranked Score: 0.029456
+3. T1152 | Launchctl | Original WRRF: 0.052381 | Reranked Score: 0.009298
+4. T1132 | Data Encoding | Original WRRF: 0.046964 | Reranked Score: 0.004508
+5. T1035 | Service Execution | Original WRRF: 0.032337 | Reranked Score: 0.000446
+Expected technique rank: 1
+
+Query: Abuse Windows Management Instrumentation to spawn processes and query system state across local or remote endpoints.
+Category Type: technical_description
+Technique: Windows Management Instrumentation
+Query terms: {'management', 'abuse', 'instrumentation', 'process', 'spawn', 'windows', 'remote', 'query', 'system', 'state', 'endpoint', 'across', 'local'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1047 | Windows Management Instrumentation | Original WRRF: 0.062500 | Reranked Score: 0.393846
+2. T1084 | Windows Management Instrumentation Event Subscription | Original WRRF: 0.058824 | Reranked Score: 0.006713
+3. T1028 | Windows Remote Management | Original WRRF: 0.055556 | Reranked Score: 0.004733
+4. T1033 | System Owner/User Discovery | Original WRRF: 0.033361 | Reranked Score: 0.000548
+5. T1012 | Query Registry | Original WRRF: 0.046053 | Reranked Score: 0.000337
+Expected technique rank: 1
+
+Query: Inspect Windows registry hives to gather configuration details about installed software and security settings.
+Category Type: paraphrased_behavior
+Technique: Query Registry
+Query terms: {'setting', 'gather', 'software', 'hive', 'configuration', 'windows', 'registry', 'security', 'inspect', 'instal', 'detail'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1012 | Query Registry | Original WRRF: 0.062500 | Reranked Score: 0.779940
+2. T1112 | Modify Registry | Original WRRF: 0.050000 | Reranked Score: 0.317073
+3. T1050 | New Service | Original WRRF: 0.041472 | Reranked Score: 0.123742
+4. T1031 | Modify Existing Service | Original WRRF: 0.044664 | Reranked Score: 0.107256
+5. T1058 | Service Registry Permissions Weakness | Original WRRF: 0.054342 | Reranked Score: 0.045157
+Expected technique rank: 1
+
+Query: Enumerate background daemons and system services running on a compromised machine.
+Category Type: abstract_behavior
+Technique: System Service Discovery
+Query terms: {'machine', 'service', 'compromise', 'run', 'enumerate', 'system', 'background', 'daemon'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1007 | System Service Discovery | Original WRRF: 0.052315 | Reranked Score: 0.012815
+2. T1050 | New Service | Original WRRF: 0.053529 | Reranked Score: 0.009228
+3. T1046 | Network Service Scanning | Original WRRF: 0.052381 | Reranked Score: 0.003069
+4. T1160 | Launch Daemon | Original WRRF: 0.050000 | Reranked Score: 0.002714
+5. T1162 | Login Item | Original WRRF: 0.032163 | Reranked Score: 0.001533
+Expected technique rank: 1
+
+Query: Determine the currently logged-in user account and primary owner of an infected workstation.
+Category Type: paraphrased_behavior
+Technique: System Owner/User Discovery
+Query terms: {'owner', 'account', 'currently', 'log', 'determine', 'infected', 'user', 'workstation', 'primary'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1134 | Access Token Manipulation | Original WRRF: 0.050109 | Reranked Score: 0.044220
+2. T1088 | Bypass User Account Control | Original WRRF: 0.047529 | Reranked Score: 0.004468
+3. T1147 | Hidden Users | Original WRRF: 0.050794 | Reranked Score: 0.004455
+4. T1060 | Registry Run Keys / Start Folder | Original WRRF: 0.047391 | Reranked Score: 0.003104
+5. T1162 | Login Item | Original WRRF: 0.041579 | Reranked Score: 0.001721
+Expected technique rank: None
+
+Query: Register a new background service on Windows so a malicious binary executes automatically at startup.
+Category Type: technical_description
+Technique: New Service
+Query terms: {'malicious', 'new', 'windows', 'binary', 'service', 'execute', 'startup', 'register', 'automatically', 'background'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1044 | File System Permissions Weakness | Original WRRF: 0.049495 | Reranked Score: 0.118379
+2. T1050 | New Service | Original WRRF: 0.062500 | Reranked Score: 0.054157
+3. T1035 | Service Execution | Original WRRF: 0.058824 | Reranked Score: 0.037392
+4. T1149 | LC_MAIN Hijacking | Original WRRF: 0.045963 | Reranked Score: 0.010618
+5. T1085 | Rundll32 | Original WRRF: 0.046667 | Reranked Score: 0.010527
+Expected technique rank: 2
+
+Query: Place a malicious dynamic library in a folder searched before the legitimate system path so a trusted program loads it.
+Category Type: abstract_behavior
+Technique: DLL Search Order Hijacking
+Query terms: {'malicious', 'before', 'legitimate', 'load', 'folder', 'trust', 'dynamic', 'library', 'program', 'path', 'system', 'place', 'search'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1157 | Dylib Hijacking | Original WRRF: 0.060294 | Reranked Score: 0.109894
+2. T1103 | AppInit DLLs | Original WRRF: 0.053333 | Reranked Score: 0.054106
+3. T1073 | DLL Side-Loading | Original WRRF: 0.047619 | Reranked Score: 0.021315
+4. T1161 | LC_LOAD_DYLIB Addition | Original WRRF: 0.038793 | Reranked Score: 0.007419
+5. T1182 | AppCert DLLs | Original WRRF: 0.042657 | Reranked Score: 0.002820
+Expected technique rank: None
+
+Query: During the intrusion, FIN7 deployed a custom script that continuously swept local drives for financial spreadsheets.
+Category Type: incident_report_language
+Technique: Automated Collection
+Query terms: {'during', 'drive', 'financial', 'deploy', 'script', 'sweep', 'custom', 'fin7', 'spreadsheet', 'local', 'continuously', 'intrusion'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1020 | Automated Exfiltration | Original WRRF: 0.042365 | Reranked Score: 0.000314
+2. T1061 | Graphical User Interface | Original WRRF: 0.035526 | Reranked Score: 0.000250
+3. T1037 | Logon Scripts | Original WRRF: 0.027273 | Reranked Score: 0.000221
+4. T1074 | Data Staged | Original WRRF: 0.030000 | Reranked Score: 0.000170
+5. T1064 | Scripting | Original WRRF: 0.054167 | Reranked Score: 0.000152
+Expected technique rank: None
+
+Query: The threat actor aggregated harvested archive files inside C:\ProgramData\Temp prior to external transfer.
+Category Type: incident_report_language
+Technique: Data Staged
+Query terms: {'archive', 'file', 'c:\\programdata\\temp', 'prior', 'transfer', 'inside', 'threat', 'external', 'aggregate', 'actor', 'harvest'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1002 | Data Compressed | Original WRRF: 0.046237 | Reranked Score: 0.005844
+2. T1074 | Data Staged | Original WRRF: 0.056548 | Reranked Score: 0.005757
+3. T1022 | Data Encrypted | Original WRRF: 0.060294 | Reranked Score: 0.001083
+4. T1030 | Data Transfer Size Limits | Original WRRF: 0.047529 | Reranked Score: 0.000756
+5. T1025 | Data from Removable Media | Original WRRF: 0.043478 | Reranked Score: 0.000504
+Expected technique rank: 2
+
+Query: inspect a machine's IP configuration and network interfaces
+Category Type: technical_description
+Technique: System Network Configuration Discovery
+Query terms: {'machine', 'ip', 'configuration', 'inspect', 'interface', 'network'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1016 | System Network Configuration Discovery | Original WRRF: 0.061029 | Reranked Score: 0.362684
+2. T1040 | Network Sniffing | Original WRRF: 0.052632 | Reranked Score: 0.034514
+3. T1049 | System Network Connections Discovery | Original WRRF: 0.037082 | Reranked Score: 0.003041
+4. T1019 | System Firmware | Original WRRF: 0.038286 | Reranked Score: 0.002669
+5. T1077 | Windows Admin Shares | Original WRRF: 0.032984 | Reranked Score: 0.002126
+Expected technique rank: 1
+
+Query: enumerate network connections on the compromised host
+Category Type: paraphrased_behavior
+Technique: System Network Connections Discovery
+Query terms: {'host', 'compromise', 'connection', 'enumerate', 'network'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1049 | System Network Connections Discovery | Original WRRF: 0.061029 | Reranked Score: 0.377117
+2. T1092 | Communication Through Removable Media | Original WRRF: 0.049624 | Reranked Score: 0.098920
+3. T1083 | File and Directory Discovery | Original WRRF: 0.058333 | Reranked Score: 0.049856
+4. T1070 | Indicator Removal on Host | Original WRRF: 0.049761 | Reranked Score: 0.013683
+5. T1078 | Valid Accounts | Original WRRF: 0.036898 | Reranked Score: 0.013476
+Expected technique rank: 1
+
+Query: discover other systems present on the network
+Category Type: abstract_behavior
+Technique: Remote System Discovery
+Query terms: {'present', 'discover', 'system', 'network'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1018 | Remote System Discovery | Original WRRF: 0.047619 | Reranked Score: 0.972427
+2. T1016 | System Network Configuration Discovery | Original WRRF: 0.050679 | Reranked Score: 0.970698
+3. T1049 | System Network Connections Discovery | Original WRRF: 0.055682 | Reranked Score: 0.931537
+4. T1135 | Network Share Discovery | Original WRRF: 0.048246 | Reranked Score: 0.855950
+5. T1057 | Process Discovery | Original WRRF: 0.041111 | Reranked Score: 0.505300
+Expected technique rank: 1
+
+Query: compressing or encrypting an executable to change its file signature
+Category Type: paraphrased_behavior
+Technique: Software Packing
+Query terms: {'compress', 'encrypt', 'file', 'signature', 'change', 'executable'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1045 | Software Packing | Original WRRF: 0.062500 | Reranked Score: 0.998819
+2. T1027 | Obfuscated Files or Information | Original WRRF: 0.046753 | Reranked Score: 0.192439
+3. T1009 | Binary Padding | Original WRRF: 0.055556 | Reranked Score: 0.018363
+4. T1151 | Space after Filename | Original WRRF: 0.043939 | Reranked Score: 0.015409
+5. T1022 | Data Encrypted | Original WRRF: 0.050627 | Reranked Score: 0.011042
+Expected technique rank: 1
+
+Query: execute malicious code inside the address space of a legitimate process
+Category Type: technical_description
+Technique: Process Injection
+Query terms: {'malicious', 'legitimate', 'space', 'process', 'execute', 'inside', 'address', 'code'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1055 | Process Injection | Original WRRF: 0.062500 | Reranked Score: 0.989257
+2. T1127 | Trusted Developer Utilities | Original WRRF: 0.053529 | Reranked Score: 0.689171
+3. T1080 | Taint Shared Content | Original WRRF: 0.046753 | Reranked Score: 0.006723
+4. T1149 | LC_MAIN Hijacking | Original WRRF: 0.034598 | Reranked Score: 0.005850
+5. T1109 | Component Firmware | Original WRRF: 0.045865 | Reranked Score: 0.004474
+Expected technique rank: 1
+
+Query: the operator retrieved a second-stage tool from an external server and copied it onto the infected endpoint
+Category Type: incident_report_language
+Technique: Remote File Copy
+Query terms: {'retrieve', 'operator', 'stage', 'infected', 'onto', 'external', 'server', 'endpoint', 'copy', 'from', 'second', 'tool'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1105 | Remote File Copy | Original WRRF: 0.062500 | Reranked Score: 0.025227
+2. T1068 | Exploitation of Vulnerability | Original WRRF: 0.030000 | Reranked Score: 0.012963
+3. T1108 | Redundant Access | Original WRRF: 0.054342 | Reranked Score: 0.003218
+4. T1091 | Replication Through Removable Media | Original WRRF: 0.046667 | Reranked Score: 0.001123
+5. T1017 | Application Deployment Software | Original WRRF: 0.035606 | Reranked Score: 0.000958
+Expected technique rank: 1
+
+Query: modify Windows registry entries to change host settings
+Category Type: paraphrased_behavior
+Technique: Modify Registry
+Query terms: {'setting', 'entry', 'host', 'windows', 'registry', 'change', 'modify'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1031 | Modify Existing Service | Original WRRF: 0.055294 | Reranked Score: 0.262034
+2. T1112 | Modify Registry | Original WRRF: 0.059722 | Reranked Score: 0.190949
+3. T1058 | Service Registry Permissions Weakness | Original WRRF: 0.050725 | Reranked Score: 0.171196
+4. T1042 | Change Default File Association | Original WRRF: 0.049616 | Reranked Score: 0.067531
+5. T1013 | Port Monitors | Original WRRF: 0.037500 | Reranked Score: 0.053851
+Expected technique rank: 2
+
+Query: decode an encoded payload before running it
+Category Type: technical_description
+Technique: Deobfuscate/Decode Files or Information
+Query terms: {'decode', 'before', 'payload', 'run', 'encode'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1140 | Deobfuscate/Decode Files or Information | Original WRRF: 0.062500 | Reranked Score: 0.003596
+2. T1027 | Obfuscated Files or Information | Original WRRF: 0.053476 | Reranked Score: 0.001125
+3. T1132 | Data Encoding | Original WRRF: 0.056863 | Reranked Score: 0.001055
+4. T1001 | Data Obfuscation | Original WRRF: 0.045238 | Reranked Score: 0.000788
+5. T1161 | LC_LOAD_DYLIB Addition | Original WRRF: 0.027273 | Reranked Score: 0.000342
+Expected technique rank: 1
+
+Query: log in with stolen legitimate credentials to access a remote host
+Category Type: multi_concept
+Technique: Valid Accounts
+Query terms: {'legitimate', 'host', 'steal', 'remote', 'log', 'access', 'credential'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1078 | Valid Accounts | Original WRRF: 0.062500 | Reranked Score: 0.779516
+2. T1081 | Credentials in Files | Original WRRF: 0.046053 | Reranked Score: 0.007764
+3. T1108 | Redundant Access | Original WRRF: 0.040606 | Reranked Score: 0.004815
+4. T1046 | Network Service Scanning | Original WRRF: 0.037516 | Reranked Score: 0.002959
+5. T1003 | Credential Dumping | Original WRRF: 0.053801 | Reranked Score: 0.002000
+Expected technique rank: 1
+
+Query: a script created a scheduled task to launch the payload at recurring intervals
+Category Type: incident_report_language
+Technique: Scheduled Task
+Query terms: {'launch', 'payload', 'schedule', 'script', 'recur', 'task', 'interval', 'create'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1084 | Windows Management Instrumentation Event Subscription | Original WRRF: 0.031692 | Reranked Score: 0.012279
+2. T1152 | Launchctl | Original WRRF: 0.050000 | Reranked Score: 0.007546
+3. T1163 | Rc.common | Original WRRF: 0.050000 | Reranked Score: 0.005945
+4. T1160 | Launch Daemon | Original WRRF: 0.043182 | Reranked Score: 0.002928
+5. T1053 | Scheduled Task | Original WRRF: 0.062500 | Reranked Score: 0.001419
+Expected technique rank: 5
+
+Query: Trigger a local kernel vulnerability to elevate execution privileges from a standard user to SYSTEM.
+Category Type: technical_description
+Technique: Exploitation of Vulnerability
+Query terms: {'elevate', 'execution', 'privilege', 'standard', 'from', 'vulnerability', 'trigger', 'system', 'user', 'kernel', 'local'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1068 | Exploitation of Vulnerability | Original WRRF: 0.062500 | Reranked Score: 0.026345
+2. T1134 | Access Token Manipulation | Original WRRF: 0.041472 | Reranked Score: 0.008714
+3. T1141 | Input Prompt | Original WRRF: 0.049087 | Reranked Score: 0.007548
+4. T1152 | Launchctl | Original WRRF: 0.046000 | Reranked Score: 0.004902
+5. T1055 | Process Injection | Original WRRF: 0.050794 | Reranked Score: 0.002998
+Expected technique rank: 1
+
+Query: Circumvent Windows User Account Control prompts using an auto-elevating binary to gain administrative rights silently.
+Category Type: technical_description
+Technique: Bypass User Account Control
+Query terms: {'elevate', 'circumvent', 'prompt', 'account', 'use', 'right', 'windows', 'binary', 'gain', 'auto', 'administrative', 'silently', 'control', 'user'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1088 | Bypass User Account Control | Original WRRF: 0.062500 | Reranked Score: 0.420652
+2. T1141 | Input Prompt | Original WRRF: 0.055556 | Reranked Score: 0.002354
+3. T1044 | File System Permissions Weakness | Original WRRF: 0.039756 | Reranked Score: 0.000565
+4. T1033 | System Owner/User Discovery | Original WRRF: 0.034729 | Reranked Score: 0.000433
+5. T1134 | Access Token Manipulation | Original WRRF: 0.040700 | Reranked Score: 0.000244
+Expected technique rank: 1
+
+Query: Spawn a legitimate Windows process in a suspended state, unmap its memory, and replace it with malicious executable code.
+Category Type: technical_description
+Technique: Process Hollowing
+Query terms: {'malicious', 'legitimate', 'unmap', 'process', 'replace', 'spawn', 'suspend', 'windows', 'code', 'state', 'memory', 'executable'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1093 | Process Hollowing | Original WRRF: 0.062500 | Reranked Score: 0.992323
+2. T1055 | Process Injection | Original WRRF: 0.050000 | Reranked Score: 0.074961
+3. T1085 | Rundll32 | Original WRRF: 0.035979 | Reranked Score: 0.002288
+4. T1103 | AppInit DLLs | Original WRRF: 0.038990 | Reranked Score: 0.002012
+5. T1181 | Extra Window Memory Injection | Original WRRF: 0.050725 | Reranked Score: 0.000701
+Expected technique rank: 1
+
+Query: Erase dropped payloads and temporary staging files from disk after execution to hinder forensic recovery.
+Category Type: paraphrased_behavior
+Technique: File Deletion
+Query terms: {'execution', 'after', 'hinder', 'recovery', 'file', 'payload', 'forensic', 'temporary', 'staging', 'disk', 'from', 'erase', 'drop'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1070 | Indicator Removal on Host | Original WRRF: 0.054342 | Reranked Score: 0.006978
+2. T1107 | File Deletion | Original WRRF: 0.058553 | Reranked Score: 0.003041
+3. T1025 | Data from Removable Media | Original WRRF: 0.053571 | Reranked Score: 0.002720
+4. T1091 | Replication Through Removable Media | Original WRRF: 0.029040 | Reranked Score: 0.000508
+5. T1074 | Data Staged | Original WRRF: 0.035789 | Reranked Score: 0.000271
+Expected technique rank: 2
+
+Query: Wipe bash history files and terminal logs so administrators cannot review previously entered shell commands.
+Category Type: paraphrased_behavior
+Technique: Clear Command History
+Query terms: {'bash', 'administrator', 'review', 'previously', 'shell', 'file', 'enter', 'wipe', 'log', 'terminal', 'history', 'command'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1139 | Bash History | Original WRRF: 0.060294 | Reranked Score: 0.504236
+2. T1146 | Clear Command History | Original WRRF: 0.061029 | Reranked Score: 0.233748
+3. T1148 | HISTCONTROL | Original WRRF: 0.053333 | Reranked Score: 0.198991
+4. T1156 | .bash_profile and .bashrc | Original WRRF: 0.049761 | Reranked Score: 0.008023
+5. T1169 | Sudo | Original WRRF: 0.038990 | Reranked Score: 0.002021
+Expected technique rank: 2
+
+Query: Search configuration scripts, browser profiles, and plaintext documents on disk for hardcoded usernames and passwords.
+Category Type: abstract_behavior
+Technique: Credentials in Files
+Query terms: {'document', 'browser', 'profile', 'configuration', 'username', 'script', 'password', 'disk', 'hardcode', 'search', 'plaintext'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1081 | Credentials in Files | Original WRRF: 0.062500 | Reranked Score: 0.020677
+2. T1139 | Bash History | Original WRRF: 0.042657 | Reranked Score: 0.018262
+3. T1012 | Query Registry | Original WRRF: 0.039098 | Reranked Score: 0.005654
+4. T1033 | System Owner/User Discovery | Original WRRF: 0.031579 | Reranked Score: 0.003661
+5. T1037 | Logon Scripts | Original WRRF: 0.033333 | Reranked Score: 0.002415
+Expected technique rank: 1
+
+Query: Authenticate to remote Windows systems using captured NTLM password hashes without knowing the plaintext password.
+Category Type: technical_description
+Technique: Pass the Hash
+Query terms: {'capture', 'authenticate', 'without', 'use', 'windows', 'remote', 'system', 'ntlm', 'hash', 'know', 'password', 'plaintext'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1075 | Pass the Hash | Original WRRF: 0.062500 | Reranked Score: 0.976947
+2. T1187 | Forced Authentication | Original WRRF: 0.043956 | Reranked Score: 0.110057
+3. T1101 | Security Support Provider | Original WRRF: 0.054342 | Reranked Score: 0.013843
+4. T1167 | Securityd Memory | Original WRRF: 0.043478 | Reranked Score: 0.009535
+5. T1184 | SSH Hijacking | Original WRRF: 0.047222 | Reranked Score: 0.004081
+Expected technique rank: 1
+
+Query: Inject stolen Kerberos ticket-granting tickets into a session to access domain resources without re-authenticating.
+Category Type: multi_concept
+Technique: Pass the Ticket
+Query terms: {'grant', 'into', 'authenticating', 'domain', 'without', 'steal', 'session', 'resource', 'ticket', 'kerberos', 're', 'access', 'inject'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1097 | Pass the Ticket | Original WRRF: 0.062500 | Reranked Score: 0.147453
+2. T1068 | Exploitation of Vulnerability | Original WRRF: 0.056347 | Reranked Score: 0.106348
+3. T1098 | Account Manipulation | Original WRRF: 0.044079 | Reranked Score: 0.000529
+4. T1136 | Create Account | Original WRRF: 0.041000 | Reranked Score: 0.000437
+5. T1078 | Valid Accounts | Original WRRF: 0.056863 | Reranked Score: 0.000234
+Expected technique rank: 1
+
+Query: Respond to broadcast name resolution requests on a local subnet to spoof a legitimate host and capture authentication hashes.
+Category Type: abstract_behavior
+Technique: LLMNR/NBT-NS Poisoning
+Query terms: {'request', 'legitimate', 'capture', 'host', 'broadcast', 'subnet', 'authentication', 'respond', 'hash', 'resolution', 'name', 'local', 'spoof'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1171 | LLMNR/NBT-NS Poisoning | Original WRRF: 0.062500 | Reranked Score: 0.009199
+2. T1187 | Forced Authentication | Original WRRF: 0.033779 | Reranked Score: 0.002666
+3. T1036 | Masquerading | Original WRRF: 0.047619 | Reranked Score: 0.000598
+4. T1172 | Domain Fronting | Original WRRF: 0.044286 | Reranked Score: 0.000205
+5. T1021 | Remote Services | Original WRRF: 0.031061 | Reranked Score: 0.000043
+Expected technique rank: 1
+
+Query: Lateral movement was observed as operators mounted hidden ADMIN$ and C$ network shares across domain workstations.
+Category Type: incident_report_language
+Technique: Windows Admin Shares
+Query terms: {'share', 'c$', 'domain', 'admin$', 'mount', 'operator', 'workstation', 'observe', 'movement', 'lateral', 'across', 'hidden', 'network'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1077 | Windows Admin Shares | Original WRRF: 0.061029 | Reranked Score: 0.537254
+2. T1092 | Communication Through Removable Media | Original WRRF: 0.044762 | Reranked Score: 0.080241
+3. T1018 | Remote System Discovery | Original WRRF: 0.050109 | Reranked Score: 0.007776
+4. T1172 | Domain Fronting | Original WRRF: 0.039773 | Reranked Score: 0.000242
+5. T1108 | Redundant Access | Original WRRF: 0.029970 | Reranked Score: 0.000150
+Expected technique rank: 1
+
+Query: Operators executed commands remotely over WinRM using valid administrative credentials on port 5985.
+Category Type: incident_report_language
+Technique: Windows Remote Management
+Query terms: {'port', 'over', 'use', 'remotely', 'operator', 'execute', 'valid', 'administrative', 'command', 'winrm', '5985', 'credential'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1028 | Windows Remote Management | Original WRRF: 0.056548 | Reranked Score: 0.330848
+2. T1076 | Remote Desktop Protocol | Original WRRF: 0.030000 | Reranked Score: 0.000429
+3. T1133 | External Remote Services | Original WRRF: 0.033243 | Reranked Score: 0.000395
+4. T1168 | Local Job Scheduling | Original WRRF: 0.037082 | Reranked Score: 0.000390
+5. T1021 | Remote Services | Original WRRF: 0.046723 | Reranked Score: 0.000381
+Expected technique rank: 1
+
+Query: Monitor system clipboard buffers to capture passwords or sensitive text copied by the user.
+Category Type: paraphrased_behavior
+Technique: Clipboard Data
+Query terms: {'text', 'capture', 'sensitive', 'clipboard', 'monitor', 'user', 'system', 'buffer', 'copy', 'password'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1115 | Clipboard Data | Original WRRF: 0.062500 | Reranked Score: 0.045005
+2. T1025 | Data from Removable Media | Original WRRF: 0.042088 | Reranked Score: 0.006488
+3. T1180 | Screensaver | Original WRRF: 0.034338 | Reranked Score: 0.005071
+4. T1005 | Data from Local System | Original WRRF: 0.040667 | Reranked Score: 0.003667
+5. T1123 | Audio Capture | Original WRRF: 0.051053 | Reranked Score: 0.003600
+Expected technique rank: 1
+
+Query: Access local Outlook PST archives or Exchange mailboxes to extract sensitive corporate correspondence.
+Category Type: paraphrased_behavior
+Technique: Email Collection
+Query terms: {'pst', 'sensitive', 'archive', 'outlook', 'extract', 'correspondence', 'corporate', 'access', 'exchange', 'mailbox', 'local'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1005 | Data from Local System | Original WRRF: 0.056863 | Reranked Score: 0.015038
+2. T1114 | Email Collection | Original WRRF: 0.056347 | Reranked Score: 0.006692
+3. T1025 | Data from Removable Media | Original WRRF: 0.047579 | Reranked Score: 0.001387
+4. T1039 | Data from Network Shared Drive | Original WRRF: 0.045385 | Reranked Score: 0.000889
+5. T1173 | Dynamic Data Exchange | Original WRRF: 0.025000 | Reranked Score: 0.000229
+Expected technique rank: 2
+
+Query: Automatically copy sensitive files whenever a USB thumb drive or external storage device is plugged into the host.
+Category Type: abstract_behavior
+Technique: Data from Removable Media
+Query terms: {'device', 'into', 'sensitive', 'drive', 'plug', 'host', 'file', 'external', 'whenever', 'storage', 'copy', 'automatically', 'usb', 'thumb'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1020 | Automated Exfiltration | Original WRRF: 0.038990 | Reranked Score: 0.171236
+2. T1025 | Data from Removable Media | Original WRRF: 0.061029 | Reranked Score: 0.063522
+3. T1119 | Automated Collection | Original WRRF: 0.041391 | Reranked Score: 0.055833
+4. T1039 | Data from Network Shared Drive | Original WRRF: 0.057516 | Reranked Score: 0.027239
+5. T1052 | Exfiltration Over Physical Medium | Original WRRF: 0.055000 | Reranked Score: 0.012447
+Expected technique rank: 2
+
+Query: Convert stolen data into Base64 format before transmission to blend in with standard text-based network traffic.
+Category Type: abstract_behavior
+Technique: Data Encoding
+Query terms: {'base64', 'into', 'before', 'transmission', 'traffic', 'standard', 'steal', 'blend', 'base', 'datum', 'convert', 'text', 'format', 'network'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1132 | Data Encoding | Original WRRF: 0.058333 | Reranked Score: 0.008068
+2. T1002 | Data Compressed | Original WRRF: 0.046723 | Reranked Score: 0.000520
+3. T1022 | Data Encrypted | Original WRRF: 0.057500 | Reranked Score: 0.000503
+4. T1091 | Replication Through Removable Media | Original WRRF: 0.040090 | Reranked Score: 0.000450
+5. T1105 | Remote File Copy | Original WRRF: 0.033360 | Reranked Score: 0.000235
+Expected technique rank: 1
+
+Query: Encrypt staged archives using AES before exfiltrating them so network inspection tools cannot inspect the contents.
+Category Type: multi_concept
+Technique: Data Encrypted
+Query terms: {'exfiltrate', 'before', 'aes', 'use', 'archive', 'encrypt', 'network', 'content', 'inspect', 'inspection', 'tool', 'stag'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1022 | Data Encrypted | Original WRRF: 0.062500 | Reranked Score: 0.734358
+2. T1074 | Data Staged | Original WRRF: 0.058824 | Reranked Score: 0.237968
+3. T1027 | Obfuscated Files or Information | Original WRRF: 0.051579 | Reranked Score: 0.013629
+4. T1020 | Automated Exfiltration | Original WRRF: 0.043182 | Reranked Score: 0.009219
+5. T1002 | Data Compressed | Original WRRF: 0.037879 | Reranked Score: 0.007183
+Expected technique rank: 1
+
+Query: APT28 exfiltrated compressed archive files over an unauthorized FTP session rather than the primary C2 channel.
+Category Type: incident_report_language
+Technique: Exfiltration Over Alternative Protocol
+Query terms: {'c2', 'over', 'compressed', 'apt28', 'unauthorized', 'archive', 'file', 'session', 'channel', 'ftp', 'primary', 'rather', 'exfiltrate'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1002 | Data Compressed | Original WRRF: 0.054167 | Reranked Score: 0.054396
+2. T1132 | Data Encoding | Original WRRF: 0.036898 | Reranked Score: 0.020738
+3. T1001 | Data Obfuscation | Original WRRF: 0.041905 | Reranked Score: 0.016150
+4. T1065 | Uncommonly Used Port | Original WRRF: 0.049761 | Reranked Score: 0.008138
+5. T1030 | Data Transfer Size Limits | Original WRRF: 0.043793 | Reranked Score: 0.003449
+Expected technique rank: None
+
+Query: Register a malicious DLL inside Windows Winlogon registry keys so it executes whenever a user logs on or off.
+Category Type: technical_description
+Technique: Winlogon Helper DLL
+Query terms: {'malicious', 'windows', 'registry', 'execute', 'inside', 'winlogon', 'key', 'user', 'log', 'dll', 'whenever', 'register'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1004 | Winlogon Helper DLL | Original WRRF: 0.062500 | Reranked Score: 0.899040
+2. T1060 | Registry Run Keys / Start Folder | Original WRRF: 0.058824 | Reranked Score: 0.653943
+3. T1103 | AppInit DLLs | Original WRRF: 0.052222 | Reranked Score: 0.292142
+4. T1101 | Security Support Provider | Original WRRF: 0.048325 | Reranked Score: 0.106992
+5. T1037 | Logon Scripts | Original WRRF: 0.024000 | Reranked Score: 0.015352
+Expected technique rank: 1
+
+Query: Record ambient sound or voice conversations through a compromised laptop's built-in microphone.
+Category Type: paraphrased_behavior
+Technique: Audio Capture
+Query terms: {'build', 'ambient', 'laptop', 'record', 'voice', 'compromise', 'through', 'sound', 'microphone', 'conversation'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1123 | Audio Capture | Original WRRF: 0.062500 | Reranked Score: 0.056477
+2. T1092 | Communication Through Removable Media | Original WRRF: 0.047529 | Reranked Score: 0.011014
+3. T1025 | Data from Removable Media | Original WRRF: 0.049761 | Reranked Score: 0.005867
+4. T1120 | Peripheral Device Discovery | Original WRRF: 0.026087 | Reranked Score: 0.000691
+5. T1125 | Video Capture | Original WRRF: 0.035294 | Reranked Score: 0.000580
+Expected technique rank: 1
+
+Query: Incident responders found that the threat actor altered the binary path of an existing Windows service to launch their backdoor.
+Category Type: incident_report_language
+Technique: Modify Existing Service
+Query terms: {'alter', 'launch', 'responder', 'binary', 'windows', 'service', 'find', 'path', 'backdoor', 'threat', 'incident', 'actor', 'exist'}
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1035 | Service Execution | Original WRRF: 0.061029 | Reranked Score: 0.020377
+2. T1015 | Accessibility Features | Original WRRF: 0.025000 | Reranked Score: 0.005327
+3. T1031 | Modify Existing Service | Original WRRF: 0.054386 | Reranked Score: 0.002415
+4. T1151 | Space after Filename | Original WRRF: 0.041391 | Reranked Score: 0.000889
+5. T1050 | New Service | Original WRRF: 0.045455 | Reranked Score: 0.000391
+Expected technique rank: 3
+
+==================================================
+DEVELOPMENT RESULTS
+==================================================
+Overall: {'top_1': 0.55, 'top_5': 0.8, 'mrr': 0.6625, 'query_count': 40}
+By Category: {'abstract_behavior': {'top_1': 0.4444444444444444, 'top_5': 0.7777777777777778, 'mrr': 0.5833333333333334, 'query_count': 9}, 'incident_report_language': {'top_1': 0.0, 'top_5': 0.5, 'mrr': 0.25, 'query_count': 2}, 'multi_concept': {'top_1': 0.0, 'top_5': 0.5, 'mrr': 0.25, 'query_count': 2}, 'paraphrased_behavior': {'top_1': 0.7142857142857143, 'top_5': 0.7857142857142857, 'mrr': 0.7321428571428571, 'query_count': 14}, 'technical_description': {'top_1': 0.6153846153846154, 'top_5': 0.9230769230769231, 'mrr': 0.7692307692307693, 'query_count': 13}}
+Macro Category: {'top_1': 0.3548229548229548, 'top_5': 0.6973137973137973, 'mrr': 0.516941391941392}
+
+==================================================
+VALIDATION RESULTS
+==================================================
+Overall: {'top_1': 0.7333333333333333, 'top_5': 0.9666666666666667, 'mrr': 0.8344444444444444, 'query_count': 30}
+By Category: {'abstract_behavior': {'top_1': 0.8, 'top_5': 1.0, 'mrr': 0.9, 'query_count': 5}, 'incident_report_language': {'top_1': 0.5, 'top_5': 0.8333333333333334, 'mrr': 0.5888888888888889, 'query_count': 6}, 'multi_concept': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 3}, 'paraphrased_behavior': {'top_1': 0.5, 'top_5': 1.0, 'mrr': 0.75, 'query_count': 8}, 'technical_description': {'top_1': 1.0, 'top_5': 1.0, 'mrr': 1.0, 'query_count': 8}}
+Macro Category: {'top_1': 0.76, 'top_5': 0.9666666666666668, 'mrr': 0.8477777777777777}
+
+--- Reranker Statistics ---
+Cache Hits:       700
+Cache Misses:     0
+Inference Count:  0
+Inference Calls:  0
+Inference Time:   0.00 seconds
+
+Total Benchmark Runtime: 19.49 seconds
+Total Benchmark Runtime: 0.32 minutes

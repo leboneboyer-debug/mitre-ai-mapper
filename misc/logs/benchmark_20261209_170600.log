@@ -1,0 +1,20 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 159/199 [00:00<00:00, 1589.45it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1960.35it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/6 [00:00<?, ?it/s]Batches:  17%|█▋        | 1/6 [00:03<00:18,  3.74s/it]Batches:  33%|███▎      | 2/6 [00:05<00:10,  2.73s/it]Batches:  50%|█████     | 3/6 [00:07<00:06,  2.11s/it]Batches:  67%|██████▋   | 4/6 [00:08<00:03,  1.62s/it]Batches:  83%|████████▎ | 5/6 [00:08<00:01,  1.30s/it]Batches: 100%|██████████| 6/6 [00:09<00:00,  1.01s/it]Batches: 100%|██████████| 6/6 [00:09<00:00,  1.53s/it]
+
+
+
+==================================================
+LOADING CROSS-ENCODER RERANKER
+==================================================
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 86/201 [00:00<00:00, 853.94it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 1199.17it/s]
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 130, in <module>
+    reranked_results = reranker.rerank(
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/reranker.py", line 86, in rerank
+    start_time = time.perf_counter()
+NameError: name 'time' is not defined
