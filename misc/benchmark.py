@@ -90,7 +90,7 @@ reranker = TechniqueReranker(
     cache=cache
 )
 
-# Measuring diagnostics where WRRF is wronb, but CE reranker is right and vice versa
+# Measuring diagnostics where WRRF is wrong, but CE reranker is right and vice versa
 diagnostics = []
 intervention_diagnostics = []
 
@@ -115,6 +115,7 @@ if args.include_test:
     ]
 
 all_results = {}
+hybrid_results = {}
 
 reranker_changes = 0
 reranker_agreements = 0
@@ -221,6 +222,7 @@ for item in queries:
 
     # Store results in a format compatible with evaluate_results()
     all_results[query] = conditional_results
+    hybrid_results[query] = weighted_hybrid_bge_results
 
     if split_name != "test":
         print(f"\nQuery: {query}")
@@ -229,6 +231,26 @@ for item in queries:
 
         query_terms = set(tokenize(query))
         print(f"Query terms: {query_terms}")
+
+        print("\nBM25F + BGE — Top 10:")
+
+        for rank, (result_technique, score) in enumerate(weighted_hybrid_bge_results[:10], start=1):
+            print(
+                f"{rank}. {result_technique.id} | "
+                f"{result_technique.name} | "
+                f"Score: {score:.6f}"
+            )
+
+        expected_rank1 = next(
+            (
+                rank
+                for rank, (result_technique, _) in enumerate(weighted_hybrid_bge_results, start=1)
+                if result_technique.id == technique_id
+            ),
+            None,
+        )
+
+        print(f"Expected technique rank: {expected_rank1}")
 
         print("\nBM25F + BGE + Cross-Encoder — Top 5:")
 
@@ -288,6 +310,19 @@ for split_name in splits_to_evaluate:
         print("Overall:", evaluation["overall"])
         print("By Category:", evaluation["by_category"])
         print("Macro Category:", evaluation["macro_category"])
+
+print("\nEXACT vs PARENT-LEVEL")
+for split_name in splits_to_evaluate:
+    items = [q for q in queries if q["split"] == split_name]
+    for label, results in (("hybrid", hybrid_results), ("reranked", all_results)):
+        for level, key in (("exact", lambda i: i), ("parent", lambda i: i.split(".")[0])):
+            hits = {1: 0, 5: 0, 10: 0}
+            for q in items:
+                found = [key(t.id) for t, _ in results.get(q["query"], [])[:10]]
+                for k in hits:
+                    hits[k] += key(q["expected"]) in found[:k]
+            print(f"{split_name:12} {label:9} {level:7}",
+                  "  ".join(f"top{k}={v / len(items):.1%}" for k, v in hits.items()))
 
 end_time = time.perf_counter()
 

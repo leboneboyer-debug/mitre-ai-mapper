@@ -41,13 +41,13 @@ class EmbeddingRetreiver:
     def index_techniques(self, techniques):
         self.techniques = techniques
 
-        text_a = [
-            build_embedding_text(technique)
+        text_d = [
+            build_embedding_text(technique, include_tactics=True, include_data_sources=True)
             for technique in techniques
         ]
 
         self.embeddings = self.model.encode(
-            text_a,
+            text_d,
             normalize_embeddings=True,
             convert_to_numpy=True,
             show_progress_bar=True

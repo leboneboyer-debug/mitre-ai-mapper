@@ -1,0 +1,14 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 74/199 [00:00<00:00, 738.22it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1034.73it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/home/ljb05/projects/mitre-ai-mapper/misc/benchmark.py", line 69, in <module>
+    bge_retriever.index_techniques(techniques)
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/embeddings.py", line 44, in index_techniques
+    text_d = [
+  File "/home/ljb05/projects/mitre-ai-mapper/src/mitre_ai_mapper/embeddings.py", line 45, in <listcomp>
+    build_embedding_text(technique, include_tactics, include_data_sources)
+NameError: name 'include_tactics' is not defined

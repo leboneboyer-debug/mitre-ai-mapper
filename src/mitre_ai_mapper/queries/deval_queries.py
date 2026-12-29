@@ -50,19 +50,19 @@ development_queries = [
     {"query": "use SSH as a remote service to access another system", "expected": "T1021", "category": "multi_concept", "split": "development"},
 
     # T1076 - Remote Desktop Protocol
-    {"query": "use RDP to connect to another computer", "expected": "T1076", "category": "technical_description", "split": "development"},
+    {"query": "use RDP to connect to another computer", "expected": "T1021.001", "category": "technical_description", "split": "development"},
 ]
 
 dev_additions = [
     {
         "query": "Execute a VBScript or Python payload on the target host to automate post-exploitation actions.",
-        "expected": "T1064",  # Scripting
+        "expected": "T1059",  # Scripting
         "category": "paraphrased_behavior",
         "split": "development",
     },
     {
         "query": "Run encoded commands directly in memory using Windows PowerShell to download and launch stage-two payloads.",
-        "expected": "T1086",  # PowerShell
+        "expected": "T1059.001",  # PowerShell
         "category": "technical_description",
         "split": "development",
     },
@@ -92,13 +92,13 @@ dev_additions = [
     },
     {
         "query": "Register a new background service on Windows so a malicious binary executes automatically at startup.",
-        "expected": "T1050",  # New Service
+        "expected": "T1543.003",  # New Service
         "category": "technical_description",
         "split": "development",
     },
     {
         "query": "Place a malicious dynamic library in a folder searched before the legitimate system path so a trusted program loads it.",
-        "expected": "T1038",  # DLL Search Order Hijacking
+        "expected": "T1574.001",  # DLL Search Order Hijacking
         "category": "abstract_behavior",
         "split": "development",
     },
@@ -141,7 +141,7 @@ validation_queries = [
     },
     {
         "query": "compressing or encrypting an executable to change its file signature",
-        "expected": "T1045",
+        "expected": "T1027.002",
         "category": "paraphrased_behavior",
         "split": "validation"
     },
@@ -192,61 +192,61 @@ validation_additions = [
     },
     {
         "query": "Circumvent Windows User Account Control prompts using an auto-elevating binary to gain administrative rights silently.",
-        "expected": "T1088",  # Bypass User Account Control
+        "expected": "T1548.002",  # Bypass User Account Control
         "category": "technical_description",
         "split": "validation",
     },
     {
         "query": "Spawn a legitimate Windows process in a suspended state, unmap its memory, and replace it with malicious executable code.",
-        "expected": "T1093",  # Process Hollowing
+        "expected": "T1055.012",  # Process Hollowing
         "category": "technical_description",
         "split": "validation",
     },
     {
         "query": "Erase dropped payloads and temporary staging files from disk after execution to hinder forensic recovery.",
-        "expected": "T1107",  # File Deletion
+        "expected": "T1070.004",  # File Deletion
         "category": "paraphrased_behavior",
         "split": "validation",
     },
     {
         "query": "Wipe bash history files and terminal logs so administrators cannot review previously entered shell commands.",
-        "expected": "T1146",  # Clear Command History
+        "expected": "T1070.003",  # Clear Command History
         "category": "paraphrased_behavior",
         "split": "validation",
     },
     {
         "query": "Search configuration scripts, browser profiles, and plaintext documents on disk for hardcoded usernames and passwords.",
-        "expected": "T1081",  # Credentials in Files
+        "expected": "T1552.001",  # Credentials in Files
         "category": "abstract_behavior",
         "split": "validation",
     },
     {
         "query": "Authenticate to remote Windows systems using captured NTLM password hashes without knowing the plaintext password.",
-        "expected": "T1075",  # Pass the Hash
+        "expected": "T1550.002",  # Pass the Hash
         "category": "technical_description",
         "split": "validation",
     },
     {
         "query": "Inject stolen Kerberos ticket-granting tickets into a session to access domain resources without re-authenticating.",
-        "expected": "T1097",  # Pass the Ticket
+        "expected": "T1550.003",  # Pass the Ticket
         "category": "multi_concept",
         "split": "validation",
     },
     {
         "query": "Respond to broadcast name resolution requests on a local subnet to spoof a legitimate host and capture authentication hashes.",
-        "expected": "T1171",  # LLMNR/NBT-NS Poisoning
+        "expected": "T1557.001",  # LLMNR/NBT-NS Poisoning
         "category": "abstract_behavior",
         "split": "validation",
     },
     {
         "query": "Lateral movement was observed as operators mounted hidden ADMIN$ and C$ network shares across domain workstations.",
-        "expected": "T1077",  # Windows Admin Shares
+        "expected": "T1021.002",  # Windows Admin Shares
         "category": "incident_report_language",
         "split": "validation",
     },
     {
         "query": "Operators executed commands remotely over WinRM using valid administrative credentials on port 5985.",
-        "expected": "T1028",  # Windows Remote Management
+        "expected": "T1021.006",  # Windows Remote Management
         "category": "incident_report_language",
         "split": "validation",
     },
@@ -276,7 +276,7 @@ validation_additions = [
     },
     {
         "query": "Encrypt staged archives using AES before exfiltrating them so network inspection tools cannot inspect the contents.",
-        "expected": "T1022",  # Data Encrypted
+        "expected": "T1560",  # Data Encrypted
         "category": "multi_concept",
         "split": "validation",
     },
@@ -288,7 +288,7 @@ validation_additions = [
     },
     {
         "query": "Register a malicious DLL inside Windows Winlogon registry keys so it executes whenever a user logs on or off.",
-        "expected": "T1004",  # Winlogon Helper DLL
+        "expected": "T1547.004",  # Winlogon Helper DLL
         "category": "technical_description",
         "split": "validation",
     },
@@ -300,7 +300,7 @@ validation_additions = [
     },
     {
         "query": "Incident responders found that the threat actor altered the binary path of an existing Windows service to launch their backdoor.",
-        "expected": "T1031",  # Modify Existing Service
+        "expected": "T1543.003",  # Modify Existing Service
         "category": "incident_report_language",
         "split": "validation",
     }

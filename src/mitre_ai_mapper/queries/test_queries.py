@@ -45,19 +45,19 @@ test_queries = [
     },
     {
         "query": "Configure the Linux shell history environment so that commands entered by an operator are not written to the user's command history file.",
-        "expected": "T1148",  # HISTCONTROL
+        "expected": "T1690",  # HISTCONTROL
         "category": "paraphrased_behavior",
         "split": "test",
     },
     {
         "query": "Compromise the firmware of a hardware component so malicious code can execute outside the operating system and survive normal disk reimaging.",
-        "expected": "T1109",  # Component Firmware
+        "expected": "T1542.002",  # Component Firmware
         "category": "technical_description",
         "split": "test",
     },
     {
         "query": "The intrusion used osascript to execute AppleScript commands that interacted with applications already running on compromised macOS workstations.",
-        "expected": "T1155",  # AppleScript
+        "expected": "T1059.002",  # AppleScript
         "category": "incident_report_language",
         "split": "test",
     },
@@ -66,7 +66,7 @@ test_queries = [
 test_additions = [
     {
     "query": "Install a custom Windows application compatibility shim database to intercept calls and redirect execution to a malicious DLL.",
-    "expected": "T1138",  # Application Shimming
+    "expected": "T1546.011",  # Application Shimming
     "category": "technical_description",
     "split": "test",
     },
@@ -84,37 +84,37 @@ test_additions = [
     },
     {
         "query": "After compromising the IIS server, the intrusion set dropped an ASPX script into the webroot to maintain remote command access.",
-        "expected": "T1100",  # Web Shell
+        "expected": "T1505.003",  # Web Shell
         "category": "incident_report_language",
         "split": "test",
     },
     {
         "query": "Bundle a legitimate signed executable alongside a trojanized DLL so launching the application loads the malicious library.",
-        "expected": "T1073",  # DLL Side-Loading
+        "expected": "T1574.001",  # DLL Side-Loading
         "category": "technical_description",
         "split": "test",
     },
     {
         "query": "Proxy execution of a remote SCT scriptlet using regsvr32.exe to bypass application whitelisting controls.",
-        "expected": "T1117",  # Regsvr32
+        "expected": "T1218.010",  # Regsvr32
         "category": "technical_description",
         "split": "test",
     },
     {
         "query": "Invoke an exported function inside a malicious DLL using the native Windows rundll32 utility.",
-        "expected": "T1085",  # Rundll32
+        "expected": "T1218.011",  # Rundll32
         "category": "paraphrased_behavior",
         "split": "test",
     },
     {
         "query": "Execute malicious VBScript or JScript embedded inside an HTML Application file via mshta.exe.",
-        "expected": "T1170",  # Mshta
+        "expected": "T1218.005",  # Mshta
         "category": "technical_description",
         "split": "test",
     },
     {
         "query": "Query running processes and installed programs to check whether endpoint detection or antivirus products are active.",
-        "expected": "T1063",  # Security Software Discovery
+        "expected": "T1518.001",  # Security Software Discovery
         "category": "abstract_behavior",
         "split": "test",
     },
@@ -126,13 +126,13 @@ test_additions = [
     },
     {
         "query": "Compress harvested documents into a password-protected ZIP archive to reduce file size before exfiltration.",
-        "expected": "T1002",  # Data Compressed
+        "expected": "T1560",  # Data Compressed
         "category": "paraphrased_behavior",
         "split": "test",
     },
     {
         "query": "Lazarus Group malware communicated with its controller using a proprietary binary protocol layered directly over raw TCP sockets.",
-        "expected": "T1094",  # Custom Command and Control Protocol
+        "expected": "T1095",  # Custom Command and Control Protocol
         "category": "incident_report_language",
         "split": "test",
     },
@@ -144,13 +144,13 @@ test_additions = [
     },
     {
         "query": "Route command traffic sequentially through a chain of compromised intermediate nodes to obscure the operator's origin IP.",
-        "expected": "T1188",  # Multi-hop Proxy
+        "expected": "T1090.003",  # Multi-hop Proxy
         "category": "abstract_behavior",
         "split": "test",
     },
     {
         "query": "Establish outbound command and control connections over non-standard high-numbered TCP ports such as 8443 or 4444.",
-        "expected": "T1065",  # Uncommonly Used Port
+        "expected": "T1571",  # Uncommonly Used Port
         "category": "paraphrased_behavior",
         "split": "test",
     },
@@ -168,7 +168,7 @@ test_additions = [
     },
     {
         "query": "Intercept API calls or operating system messages by registering a malicious callback function in the execution chain.",
-        "expected": "T1179",  # Hooking
+        "expected": "T1056.004",  # Hooking
         "category": "abstract_behavior",
         "split": "test",
     },
@@ -180,7 +180,7 @@ test_additions = [
     },
     {
         "query": "Incident responders found that the threat actor harvested ~/.ssh/id_rsa and PEM certificate files from developer laptops.",
-        "expected": "T1145",  # Private Keys
+        "expected": "T1552.004",  # Private Keys
         "category": "incident_report_language",
         "split": "test",
     },

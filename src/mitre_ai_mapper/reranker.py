@@ -37,11 +37,23 @@ class TechniqueReranker:
         return self.stats.copy()
 
     @staticmethod
-    def _build_candidate_text(technique) -> str:
-        return (
-            f"Technique: {technique.name}\n"
+    def _build_candidate_text(technique, include_tactics=False,
+                              include_platforms=False, include_data_sources=False) -> str:
+        parts = [
+            f"Technique: {technique.name}",
             f"Description: {technique.description.split(chr(10))[0]}"
-        )
+        ]
+
+        if include_tactics and technique.tactics:
+            parts.append(f"Tactics: {', '.join(technique.tactics)}")
+
+        if include_platforms and technique.platforms:
+            parts.append(f"Platforms: {', '.join(technique.platforms)}")
+
+        if include_data_sources and technique.data_sources:
+            parts.append(f"Data Sources: {', '.join(technique.data_sources)}")
+
+        return "\n\n".join(parts)
 
     def rerank(
         self,
@@ -60,7 +72,7 @@ class TechniqueReranker:
         # 1. Look up previously calculated scores.
         for i, (technique, _) in enumerate(candidates):
 
-            candidate_text = self._build_candidate_text(technique)
+            candidate_text = self._build_candidate_text(technique, include_tactics=True)
 
             cached_score = None
 
