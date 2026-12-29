@@ -13,3 +13,6 @@ class Technique:
     platforms: list[str] = field(default_factory=list)
     data_sources: list[str] = field(default_factory=list)
 
+    # How real groups and software have used the technique (ATT&CK "procedure examples")
+    procedures: list[str] = field(default_factory=list)
+

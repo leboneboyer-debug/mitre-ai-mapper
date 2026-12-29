@@ -54,6 +54,27 @@ def build_data_component_map(objects: list[dict]) -> dict[str, list[str]]:
     return {key: sorted(names) for key, names in components.items()}
 
 
+# Maps each technique's STIX id to its procedure examples: the descriptions on
+# "uses" relationships from groups, software and campaigns.
+def build_procedure_map(objects: list[dict]) -> dict[str, list[str]]:
+    procedures: dict[str, list[str]] = {}
+
+    for obj in objects:
+        if obj.get("type") != "relationship" or obj.get("relationship_type") != "uses":
+            continue
+
+        if obj.get("revoked") or obj.get("x_mitre_deprecated"):
+            continue
+
+        target = obj.get("target_ref", "")
+        text = clean_description(obj.get("description", ""))
+
+        if target.startswith("attack-pattern--") and text:
+            procedures.setdefault(target, []).append(text)
+
+    return procedures
+
+
 # Builds a Technique object from a MITRE ATT&CK dictionary, or returns None if required fields are missing.
 def parse_technique(obj: dict) -> Technique | None:
     reference = get_attack_reference(obj)
@@ -95,6 +116,7 @@ def parse_technique(obj: dict) -> Technique | None:
 def parse_techniques(data: dict) -> list[Technique]:
     objects = data["objects"]
     data_components = build_data_component_map(objects)
+    procedures = build_procedure_map(objects)
     techniques = []
 
     for obj in objects:
@@ -113,6 +135,8 @@ def parse_techniques(data: dict) -> list[Technique]:
 
         if components:
             technique = replace(technique, data_sources=components)
+
+        technique = replace(technique, procedures=procedures.get(obj.get("id"), []))
 
         techniques.append(technique)
 

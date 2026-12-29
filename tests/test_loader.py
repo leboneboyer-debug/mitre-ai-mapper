@@ -409,3 +409,16 @@ def test_description_is_cleaned():
     )
 
     assert parse_technique(obj).description == "Use LSASS via procdump."
+
+
+def test_parse_techniques_reads_procedure_examples():
+    data = {"objects": [
+        attack_pattern("attack-pattern--a", "T1003", "OS Credential Dumping"),
+        {"type": "relationship", "id": "r1", "relationship_type": "uses",
+         "source_ref": "malware--m", "target_ref": "attack-pattern--a",
+         "description": "[Example](https://attack.mitre.org/x) dumps credentials.(Citation: Report)"},
+        {"type": "relationship", "id": "r2", "relationship_type": "uses", "revoked": True,
+         "source_ref": "malware--m", "target_ref": "attack-pattern--a", "description": "Old."},
+    ]}
+
+    assert parse_techniques(data)[0].procedures == ["Example dumps credentials."]

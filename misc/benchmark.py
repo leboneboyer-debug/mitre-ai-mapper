@@ -58,7 +58,8 @@ bm25_index = BM25FIndex(
         "name", 
         "description", 
         "tactics",  
-        "data_sources"))
+        "data_sources",
+        "procedures"))
 
 # BGE Retreiever
 
