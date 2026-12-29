@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Downloaded by scripts/fetch_attack_data.py
+data/raw/enterprise-attack-20.2.json

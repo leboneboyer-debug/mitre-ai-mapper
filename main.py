@@ -13,7 +13,7 @@ from mitre_ai_mapper.tfidf import (
 
 
 def main():
-    data = load_attack_data("data/raw/enterprise-attack-1.0.json")
+    data = load_attack_data("data/raw/enterprise-attack-20.2.json")
     techniques = parse_techniques(data)
 
     query = input("Enter a technique ID or search term: ")

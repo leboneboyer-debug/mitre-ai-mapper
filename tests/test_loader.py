@@ -354,3 +354,58 @@ def test_parse_techniques_skips_invalid_objects():
 
     assert len(results) == 1
     assert results[0].id == "T1059"
+
+
+# Test Suite for ATT&CK v18+ parsing
+# ===================================
+
+
+def attack_pattern(stix_id, technique_id, name, **extra):
+    return {
+        "type": "attack-pattern",
+        "id": stix_id,
+        "name": name,
+        "external_references": [{"source_name": "mitre-attack", "external_id": technique_id}],
+        **extra,
+    }
+
+
+def test_parse_techniques_skips_revoked_and_deprecated():
+    data = {"objects": [
+        attack_pattern("a", "T1003", "OS Credential Dumping"),
+        attack_pattern("b", "T1075", "Pass the Hash", revoked=True),
+        attack_pattern("c", "T1064", "Scripting", x_mitre_deprecated=True),
+    ]}
+
+    assert [t.id for t in parse_techniques(data)] == ["T1003"]
+
+
+def test_parse_techniques_prefixes_parent_name():
+    data = {"objects": [
+        attack_pattern("b", "T1003.001", "LSASS Memory"),
+        attack_pattern("a", "T1003", "OS Credential Dumping"),
+    ]}
+
+    assert parse_techniques(data)[0].name == "OS Credential Dumping: LSASS Memory"
+
+
+def test_parse_techniques_reads_data_components():
+    data = {"objects": [
+        attack_pattern("a", "T1003", "OS Credential Dumping"),
+        {"type": "relationship", "id": "r", "relationship_type": "detects", "source_ref": "s", "target_ref": "a"},
+        {"type": "x-mitre-detection-strategy", "id": "s", "x_mitre_analytic_refs": ["n"]},
+        {"type": "x-mitre-analytic", "id": "n",
+         "x_mitre_log_source_references": [{"x_mitre_data_component_ref": "d"}]},
+        {"type": "x-mitre-data-component", "id": "d", "name": "Process Access"},
+    ]}
+
+    assert parse_techniques(data)[0].data_sources == ["Process Access"]
+
+
+def test_description_is_cleaned():
+    obj = attack_pattern(
+        "a", "T1003", "OS Credential Dumping",
+        description="Use [LSASS](https://attack.mitre.org/x) via <code>procdump</code>.(Citation: Example)",
+    )
+
+    assert parse_technique(obj).description == "Use LSASS via procdump."

@@ -46,7 +46,7 @@ from mitre_ai_mapper.queries.retrieval_queries import ALL_QUERIES
 from mitre_ai_mapper.reranker import TechniqueReranker
 from mitre_ai_mapper.reranker_cache import RerankCache
 
-data = load_attack_data("../data/raw/enterprise-attack-1.0.json")
+data = load_attack_data("../data/raw/enterprise-attack-20.2.json")
 techniques = parse_techniques(data)
 
 start_time = time.perf_counter()

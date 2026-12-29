@@ -1,4 +1,6 @@
 import json
+import re
+from dataclasses import replace
 from pathlib import Path
 
 from mitre_ai_mapper.models import Technique
@@ -19,6 +21,39 @@ def get_attack_reference(obj: dict) -> dict | None:
     return None
 
 
+# Removes citation markers, HTML code tags and markdown link URLs from ATT&CK descriptions.
+def clean_description(text: str) -> str:
+    text = re.sub(r"\(Citation:[^)]*\)", "", text)
+    text = re.sub(r"\[([^\]]+)\]\(https?://[^)]*\)", r"\1", text)
+    text = re.sub(r"</?code>", "", text)
+    return re.sub(r"[ \t]{2,}", " ", text).strip()
+
+
+# Maps each technique's STIX id to the data components that detect it.
+# ATT&CK v18+ records this as detection strategy -> analytic -> data component
+# instead of the old x_mitre_data_sources field.
+def build_data_component_map(objects: list[dict]) -> dict[str, list[str]]:
+    by_id = {obj["id"]: obj for obj in objects if "id" in obj}
+    components: dict[str, set[str]] = {}
+
+    for obj in objects:
+        if obj.get("type") != "relationship" or obj.get("relationship_type") != "detects":
+            continue
+
+        strategy = by_id.get(obj.get("source_ref"), {})
+
+        for analytic_ref in strategy.get("x_mitre_analytic_refs", []):
+            analytic = by_id.get(analytic_ref, {})
+
+            for source in analytic.get("x_mitre_log_source_references", []):
+                component = by_id.get(source.get("x_mitre_data_component_ref"), {})
+
+                if "name" in component:
+                    components.setdefault(obj["target_ref"], set()).add(component["name"])
+
+    return {key: sorted(names) for key, names in components.items()}
+
+
 # Builds a Technique object from a MITRE ATT&CK dictionary, or returns None if required fields are missing.
 def parse_technique(obj: dict) -> Technique | None:
     reference = get_attack_reference(obj)
@@ -28,7 +63,7 @@ def parse_technique(obj: dict) -> Technique | None:
 
     technique_id = reference.get("external_id")
     name = obj.get("name")
-    description = obj.get("description", "")
+    description = clean_description(obj.get("description", ""))
     url = reference.get("url", "")
 
     tactics = [
@@ -54,17 +89,39 @@ def parse_technique(obj: dict) -> Technique | None:
         data_sources)
 
 
-# Extracts and parses all valid "attack-pattern" objects from the loaded dataset into Technique instances.
+# Parses all current "attack-pattern" objects (techniques and sub-techniques) into Technique instances.
+# Revoked and deprecated objects are skipped. Sub-techniques are named "Parent: Child",
+# because names such as "DLL" or "Windows Service" are ambiguous on their own.
 def parse_techniques(data: dict) -> list[Technique]:
+    objects = data["objects"]
+    data_components = build_data_component_map(objects)
     techniques = []
 
-    for obj in data["objects"]:
+    for obj in objects:
         if obj.get("type") != "attack-pattern":
+            continue
+
+        if obj.get("revoked") or obj.get("x_mitre_deprecated"):
             continue
 
         technique = parse_technique(obj)
 
-        if technique is not None:
-            techniques.append(technique)
+        if technique is None:
+            continue
+
+        components = data_components.get(obj.get("id"))
+
+        if components:
+            technique = replace(technique, data_sources=components)
+
+        techniques.append(technique)
+
+    names = {technique.id: technique.name for technique in techniques}
+
+    for index, technique in enumerate(techniques):
+        parent_id, _, sub_id = technique.id.partition(".")
+
+        if sub_id and parent_id in names:
+            techniques[index] = replace(technique, name=f"{names[parent_id]}: {technique.name}")
 
     return techniques
