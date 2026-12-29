@@ -1,8 +1,6 @@
-from .deval_queries import (
+from .deval_queries_v2 import (
     development_queries,
-    dev_additions,
     validation_queries,
-    validation_additions
 )
 
 from .test_queries import (
@@ -11,7 +9,7 @@ from .test_queries import (
 )
 
 ALL_QUERIES = (
-    (development_queries + dev_additions)
-    + (validation_queries + validation_additions)
+    (development_queries)
+    + (validation_queries)
     + (test_queries + test_additions)
 )

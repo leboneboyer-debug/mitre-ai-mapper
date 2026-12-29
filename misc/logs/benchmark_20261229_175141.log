@@ -1,0 +1,2309 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 79/199 [00:00<00:00, 781.26it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1068.52it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/23 [00:00<?, ?it/s]Batches:   4%|▍         | 1/23 [00:04<01:34,  4.29s/it]Batches:   9%|▊         | 2/23 [00:06<01:07,  3.22s/it]Batches:  13%|█▎        | 3/23 [00:09<00:59,  2.99s/it]Batches:  17%|█▋        | 4/23 [00:11<00:51,  2.70s/it]Batches:  22%|██▏       | 5/23 [00:13<00:45,  2.54s/it]Batches:  26%|██▌       | 6/23 [00:15<00:39,  2.30s/it]Batches:  30%|███       | 7/23 [00:17<00:35,  2.19s/it]Batches:  35%|███▍      | 8/23 [00:19<00:29,  1.98s/it]Batches:  39%|███▉      | 9/23 [00:20<00:26,  1.89s/it]Batches:  43%|████▎     | 10/23 [00:22<00:23,  1.84s/it]Batches:  48%|████▊     | 11/23 [00:24<00:20,  1.73s/it]Batches:  52%|█████▏    | 12/23 [00:25<00:18,  1.72s/it]Batches:  57%|█████▋    | 13/23 [00:27<00:17,  1.72s/it]Batches:  61%|██████    | 14/23 [00:28<00:13,  1.55s/it]Batches:  65%|██████▌   | 15/23 [00:29<00:11,  1.42s/it]Batches:  70%|██████▉   | 16/23 [00:31<00:10,  1.52s/it]Batches:  74%|███████▍  | 17/23 [00:33<00:09,  1.56s/it]Batches:  78%|███████▊  | 18/23 [00:34<00:07,  1.55s/it]Batches:  83%|████████▎ | 19/23 [00:36<00:06,  1.50s/it]Batches:  87%|████████▋ | 20/23 [00:37<00:03,  1.32s/it]Batches:  91%|█████████▏| 21/23 [00:37<00:02,  1.14s/it]Batches:  96%|█████████▌| 22/23 [00:38<00:01,  1.01s/it]Batches: 100%|██████████| 23/23 [00:38<00:00,  1.68s/it]
+
+
+
+==================================================
+LOADING CROSS-ENCODER RERANKER
+==================================================
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  36%|███▋      | 73/201 [00:00<00:00, 712.50it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 1052.78it/s]
+
+Query: The intruder harvested stored sign-in secrets from the operating system after gaining admin rights.
+Category Type: paraphrased_behavior
+Technique: OS Credential Dumping
+Query terms: {'from', 'harvest', 'store', 'system', 'intruder', 'after', 'admin', 'right', 'operating', 'gain', 'secret', 'sign'}
+
+BM25F + BGE — Top 10:
+1. T1552 | Unsecured Credentials | Score: 0.048929
+2. T1555.004 | Credentials from Password Stores: Windows Credential Manager | Score: 0.045050
+3. T1555.005 | Credentials from Password Stores: Password Managers | Score: 0.043793
+4. T1555 | Credentials from Password Stores | Score: 0.042647
+5. T1003.001 | OS Credential Dumping: LSASS Memory | Score: 0.037892
+6. T1555.006 | Credentials from Password Stores: Cloud Secrets Management Stores | Score: 0.037483
+7. T1003.004 | OS Credential Dumping: LSA Secrets | Score: 0.036856
+8. T1553.006 | Subvert Trust Controls: Code Signing Policy Modification | Score: 0.035573
+9. T1556.005 | Modify Authentication Process: Reversible Encryption | Score: 0.035385
+10. T1003.002 | OS Credential Dumping: Security Account Manager | Score: 0.035364
+Expected technique rank: 11
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1555 | Credentials from Password Stores | Score: 0.008966
+2. T1003.004 | OS Credential Dumping: LSA Secrets | Score: 0.002998
+3. T1003.001 | OS Credential Dumping: LSASS Memory | Score: 0.002533
+4. T1556.005 | Modify Authentication Process: Reversible Encryption | Score: 0.001881
+5. T1552 | Unsecured Credentials | Score: 0.001438
+Expected technique rank: None
+
+Query: The attacker pulled together a roster of who has a login on the machine.
+Category Type: paraphrased_behavior
+Technique: Account Discovery
+Query terms: {'together', 'who', 'pull', 'attacker', 'machine', 'roster', 'login'}
+
+BM25F + BGE — Top 10:
+1. T1547.015 | Boot or Logon Autostart Execution: Login Items | Score: 0.041429
+2. T1110.004 | Brute Force: Credential Stuffing | Score: 0.040577
+3. T1056.003 | Input Capture: Web Portal Capture | Score: 0.039634
+4. T1589.001 | Gather Victim Identity Information: Credentials | Score: 0.035294
+5. T1033 | System Owner/User Discovery | Score: 0.034348
+6. T1134.001 | Access Token Manipulation: Token Impersonation/Theft | Score: 0.033333
+7. T1528 | Steal Application Access Token | Score: 0.032827
+8. T1098 | Account Manipulation | Score: 0.031579
+9. T1056.001 | Input Capture: Keylogging | Score: 0.031156
+10. T1078 | Valid Accounts | Score: 0.027675
+Expected technique rank: 83
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1033 | System Owner/User Discovery | Score: 0.045424
+2. T1056.001 | Input Capture: Keylogging | Score: 0.030404
+3. T1134.001 | Access Token Manipulation: Token Impersonation/Theft | Score: 0.016867
+4. T1078 | Valid Accounts | Score: 0.007877
+5. T1547.015 | Boot or Logon Autostart Execution: Login Items | Score: 0.003654
+Expected technique rank: None
+
+Query: They checked which programs were currently running on the victim computer.
+Category Type: paraphrased_behavior
+Technique: Process Discovery
+Query terms: {'which', 'program', 'victim', 'computer', 'run', 'check', 'currently'}
+
+BM25F + BGE — Top 10:
+1. T1497.001 | Virtualization/Sandbox Evasion: System Checks | Score: 0.047529
+2. T1574.008 | Hijack Execution Flow: Path Interception by Search Order Hijacking | Score: 0.040373
+3. T1594 | Search Victim-Owned Websites | Score: 0.039616
+4. T1592.002 | Gather Victim Host Information: Software | Score: 0.037129
+5. T1596 | Search Open Technical Databases | Score: 0.034777
+6. T1053.002 | Scheduled Task/Job: At | Score: 0.034314
+7. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.033824
+8. T1597.002 | Search Closed Sources: Purchase Technical Data | Score: 0.033129
+9. T1497.002 | Virtualization/Sandbox Evasion: User Activity Based Checks | Score: 0.032143
+10. T1593.003 | Search Open Websites/Domains: Code Repositories | Score: 0.031797
+Expected technique rank: 30
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1497.001 | Virtualization/Sandbox Evasion: System Checks | Score: 0.047529
+2. T1574.008 | Hijack Execution Flow: Path Interception by Search Order Hijacking | Score: 0.040373
+3. T1594 | Search Victim-Owned Websites | Score: 0.039616
+4. T1592.002 | Gather Victim Host Information: Software | Score: 0.037129
+5. T1596 | Search Open Technical Databases | Score: 0.034777
+Expected technique rank: 30
+
+Query: The malware noted the computer's operating system build and processor type before doing anything else.
+Category Type: paraphrased_behavior
+Technique: System Information Discovery
+Query terms: {'before', 'type', 'computer', 'malware', 'anything', 'operating', 'processor', 'note', 'system', 'build'}
+
+BM25F + BGE — Top 10:
+1. T1542 | Pre-OS Boot | Score: 0.043750
+2. T1082 | System Information Discovery | Score: 0.040485
+3. T1601.001 | Modify System Image: Patch System Image | Score: 0.040373
+4. T1587.001 | Develop Capabilities: Malware | Score: 0.040275
+5. T1574 | Hijack Execution Flow | Score: 0.038211
+6. T1564 | Hide Artifacts | Score: 0.036402
+7. T1542.003 | Pre-OS Boot: Bootkit | Score: 0.035687
+8. T1547.012 | Boot or Logon Autostart Execution: Print Processors | Score: 0.035529
+9. T1601 | Modify System Image | Score: 0.034598
+10. T1497.001 | Virtualization/Sandbox Evasion: System Checks | Score: 0.030952
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1542.003 | Pre-OS Boot: Bootkit | Score: 0.077467
+2. T1497.001 | Virtualization/Sandbox Evasion: System Checks | Score: 0.010005
+3. T1587.001 | Develop Capabilities: Malware | Score: 0.008111
+4. T1542 | Pre-OS Boot | Score: 0.006520
+5. T1082 | System Information Discovery | Score: 0.006288
+Expected technique rank: 5
+
+Query: The intruder browsed through folders looking to see what documents were stored there.
+Category Type: paraphrased_behavior
+Technique: File and Directory Discovery
+Query terms: {'document', 'what', 'store', 'intruder', 'through', 'browse', 'see', 'folder', 'look'}
+
+BM25F + BGE — Top 10:
+1. T1135 | Network Share Discovery | Score: 0.048325
+2. T1564.001 | Hide Artifacts: Hidden Files and Directories | Score: 0.045000
+3. T1552.003 | Unsecured Credentials: Shell History | Score: 0.044444
+4. T1027.006 | Obfuscated Files or Information: HTML Smuggling | Score: 0.041472
+5. T1039 | Data from Network Shared Drive | Score: 0.037500
+6. T1083 | File and Directory Discovery | Score: 0.035294
+7. T1552 | Unsecured Credentials | Score: 0.033604
+8. T1025 | Data from Removable Media | Score: 0.031579
+9. T1217 | Browser Information Discovery | Score: 0.030303
+10. T1530 | Data from Cloud Storage | Score: 0.028976
+Expected technique rank: 6
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1027.006 | Obfuscated Files or Information: HTML Smuggling | Score: 0.014929
+2. T1217 | Browser Information Discovery | Score: 0.013435
+3. T1564.001 | Hide Artifacts: Hidden Files and Directories | Score: 0.011445
+4. T1552 | Unsecured Credentials | Score: 0.008418
+5. T1039 | Data from Network Shared Drive | Score: 0.003929
+Expected technique rank: 9
+
+Query: They tried one common password against hundreds of different employees to avoid locking anyone out.
+Category Type: paraphrased_behavior
+Technique: Brute Force: Password Spraying
+Query terms: {'one', 'hundred', 'against', 'common', 'avoid', 'password', 'different', 'anyone', 'employee', 'lock', 'try'}
+
+BM25F + BGE — Top 10:
+1. T1110.003 | Brute Force: Password Spraying | Score: 0.062500
+2. T1110.001 | Brute Force: Password Guessing | Score: 0.052381
+3. T1201 | Password Policy Discovery | Score: 0.052101
+4. T1110 | Brute Force | Score: 0.050679
+5. T1111 | Multi-Factor Authentication Interception | Score: 0.037333
+6. T1555.005 | Credentials from Password Stores: Password Managers | Score: 0.034848
+7. T1110.004 | Brute Force: Credential Stuffing | Score: 0.033684
+8. T1555 | Credentials from Password Stores | Score: 0.032468
+9. T1110.002 | Brute Force: Password Cracking | Score: 0.032336
+10. T1480.002 | Execution Guardrails: Mutual Exclusion | Score: 0.032222
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1110.003 | Brute Force: Password Spraying | Score: 0.062500
+2. T1110.001 | Brute Force: Password Guessing | Score: 0.052381
+3. T1201 | Password Policy Discovery | Score: 0.052101
+4. T1110 | Brute Force | Score: 0.050679
+5. T1111 | Multi-Factor Authentication Interception | Score: 0.037333
+Expected technique rank: 1
+
+Query: The attacker knocked on many ports of nearby servers to see which ones answered.
+Category Type: paraphrased_behavior
+Technique: Network Service Discovery
+Query terms: {'one', 'server', 'which', 'attacker', 'port', 'knock', 'see', 'nearby', 'answer', 'many'}
+
+BM25F + BGE — Top 10:
+1. T1205.001 | Traffic Signaling: Port Knocking | Score: 0.060294
+2. T1568.003 | Dynamic Resolution: DNS Calculation | Score: 0.042222
+3. T1498.002 | Network Denial of Service: Reflection Amplification | Score: 0.039815
+4. T1590.002 | Gather Victim Network Information: DNS | Score: 0.039605
+5. T1499 | Endpoint Denial of Service | Score: 0.038462
+6. T1499.002 | Endpoint Denial of Service: Service Exhaustion Flood | Score: 0.036162
+7. T1596.001 | Search Open Technical Databases: DNS/Passive DNS | Score: 0.035177
+8. T1583.004 | Acquire Infrastructure: Server | Score: 0.033448
+9. T1205 | Traffic Signaling | Score: 0.033043
+10. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.032825
+Expected technique rank: 12
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1205.001 | Traffic Signaling: Port Knocking | Score: 0.060294
+2. T1568.003 | Dynamic Resolution: DNS Calculation | Score: 0.042222
+3. T1498.002 | Network Denial of Service: Reflection Amplification | Score: 0.039815
+4. T1590.002 | Gather Victim Network Information: DNS | Score: 0.039605
+5. T1499 | Endpoint Denial of Service | Score: 0.038462
+Expected technique rank: 12
+
+Query: The implant periodically took pictures of whatever the victim had on their display.
+Category Type: paraphrased_behavior
+Technique: Screen Capture
+Query terms: {'periodically', 'victim', 'implant', 'take', 'whatever', 'display', 'picture'}
+
+BM25F + BGE — Top 10:
+1. T1525 | Implant Internal Image | Score: 0.062500
+2. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.037072
+3. T1556.004 | Modify Authentication Process: Network Device Authentication | Score: 0.036573
+4. T1025 | Data from Removable Media | Score: 0.035294
+5. T1491.001 | Defacement: Internal Defacement | Score: 0.034820
+6. T1125 | Video Capture | Score: 0.033641
+7. T1113 | Screen Capture | Score: 0.033511
+8. T1491 | Defacement | Score: 0.030000
+9. T1589 | Gather Victim Identity Information | Score: 0.029263
+10. T1091 | Replication Through Removable Media | Score: 0.028965
+Expected technique rank: 7
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1525 | Implant Internal Image | Score: 0.062500
+2. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.037072
+3. T1556.004 | Modify Authentication Process: Network Device Authentication | Score: 0.036573
+4. T1025 | Data from Removable Media | Score: 0.035294
+5. T1491.001 | Defacement: Internal Defacement | Score: 0.034820
+Expected technique rank: 7
+
+Query: The crooks scrambled the company's documents and demanded payment for the key.
+Category Type: paraphrased_behavior
+Technique: Data Encrypted for Impact
+Query terms: {'document', 'demand', 'company', 'scramble', 'payment', 'key', 'crook'}
+
+BM25F + BGE — Top 10:
+1. T1657 | Financial Theft | Score: 0.062500
+2. T1683.001 | Generate Content: Written Content | Score: 0.043008
+3. T1187 | Forced Authentication | Score: 0.041844
+4. T1110.004 | Brute Force: Credential Stuffing | Score: 0.035294
+5. T1486 | Data Encrypted for Impact | Score: 0.033148
+6. T1056.001 | Input Capture: Keylogging | Score: 0.031942
+7. T1496.003 | Resource Hijacking: SMS Pumping | Score: 0.029433
+8. T1528 | Steal Application Access Token | Score: 0.028571
+9. T1195.001 | Supply Chain Compromise: Compromise Software Dependencies and Development Tools | Score: 0.027949
+10. T1555.001 | Credentials from Password Stores: Keychain | Score: 0.027918
+Expected technique rank: 5
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1486 | Data Encrypted for Impact | Score: 0.001278
+2. T1657 | Financial Theft | Score: 0.001143
+3. T1555.001 | Credentials from Password Stores: Keychain | Score: 0.000252
+4. T1683.001 | Generate Content: Written Content | Score: 0.000244
+5. T1056.001 | Input Capture: Keylogging | Score: 0.000199
+Expected technique rank: 1
+
+Query: Before extortion began, they removed the built-in backups so the victim could not roll the machine back.
+Category Type: paraphrased_behavior
+Technique: Inhibit System Recovery
+Query terms: {'before', 'extortion', 'victim', 'remove', 'begin', 'machine', 'backup', 'roll', 'back', 'build'}
+
+BM25F + BGE — Top 10:
+1. T1490 | Inhibit System Recovery | Score: 0.062500
+2. T1578.003 | Modify Cloud Compute Infrastructure: Delete Cloud Instance | Score: 0.053476
+3. T1657 | Financial Theft | Score: 0.052632
+4. T1578.004 | Modify Cloud Compute Infrastructure: Revert Cloud Instance | Score: 0.039091
+5. T1578.001 | Modify Cloud Compute Infrastructure: Create Snapshot | Score: 0.036856
+6. T1485 | Data Destruction | Score: 0.035714
+7. T1560 | Archive Collected Data | Score: 0.033333
+8. T1537 | Transfer Data to Cloud Account | Score: 0.031855
+9. T1048.002 | Exfiltration Over Alternative Protocol: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol | Score: 0.030368
+10. T1560.001 | Archive Collected Data: Archive via Utility | Score: 0.028922
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1490 | Inhibit System Recovery | Score: 0.062500
+2. T1578.003 | Modify Cloud Compute Infrastructure: Delete Cloud Instance | Score: 0.053476
+3. T1657 | Financial Theft | Score: 0.052632
+4. T1578.004 | Modify Cloud Compute Infrastructure: Revert Cloud Instance | Score: 0.039091
+5. T1578.001 | Modify Cloud Compute Infrastructure: Create Snapshot | Score: 0.036856
+Expected technique rank: 1
+
+Query: A staff member received a targeted email carrying a booby-trapped invoice as a file.
+Category Type: paraphrased_behavior
+Technique: Phishing: Spearphishing Attachment
+Query terms: {'trap', 'target', 'staff', 'email', 'receive', 'carry', 'file', 'booby', 'invoice', 'member'}
+
+BM25F + BGE — Top 10:
+1. T1564.008 | Hide Artifacts: Email Hiding Rules | Score: 0.054891
+2. T1667 | Email Bombing | Score: 0.051961
+3. T1114.003 | Email Collection: Email Forwarding Rule | Score: 0.049495
+4. T1114.001 | Email Collection: Local Email Collection | Score: 0.049333
+5. T1114 | Email Collection | Score: 0.044912
+6. T1684.002 | Social Engineering: Email Spoofing | Score: 0.044815
+7. T1586.002 | Compromise Accounts: Email Accounts | Score: 0.037903
+8. T1505.002 | Server Software Component: Transport Agent | Score: 0.037483
+9. T1137.005 | Office Application Startup: Outlook Rules | Score: 0.034725
+10. T1589.002 | Gather Victim Identity Information: Email Addresses | Score: 0.032222
+Expected technique rank: 11
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1586.002 | Compromise Accounts: Email Accounts | Score: 0.006951
+2. T1589.002 | Gather Victim Identity Information: Email Addresses | Score: 0.005550
+3. T1114 | Email Collection | Score: 0.005281
+4. T1114.003 | Email Collection: Email Forwarding Rule | Score: 0.005013
+5. T1505.002 | Server Software Component: Transport Agent | Score: 0.003070
+Expected technique rank: None
+
+Query: The malicious program was given the same name and location as a trusted Windows file.
+Category Type: paraphrased_behavior
+Technique: Masquerading: Match Legitimate Resource Name or Location
+Query terms: {'malicious', 'program', 'trust', 'file', 'location', 'give', 'windows', 'name'}
+
+BM25F + BGE — Top 10:
+1. T1036.005 | Masquerading: Match Legitimate Resource Name or Location | Score: 0.060294
+2. T1553.003 | Subvert Trust Controls: SIP and Trust Provider Hijacking | Score: 0.047024
+3. T1553 | Subvert Trust Controls | Score: 0.046667
+4. T1553.005 | Subvert Trust Controls: Mark-of-the-Web Bypass | Score: 0.044912
+5. T1027.012 | Obfuscated Files or Information: LNK Icon Smuggling | Score: 0.041497
+6. T1546.001 | Event Triggered Execution: Change Default File Association | Score: 0.039048
+7. T1574.008 | Hijack Execution Flow: Path Interception by Search Order Hijacking | Score: 0.036053
+8. T1036.004 | Masquerading: Masquerade Task or Service | Score: 0.034135
+9. T1543.003 | Create or Modify System Process: Windows Service | Score: 0.034091
+10. T1564.012 | Hide Artifacts: File/Path Exclusions | Score: 0.032782
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1546.001 | Event Triggered Execution: Change Default File Association | Score: 0.051621
+2. T1027.012 | Obfuscated Files or Information: LNK Icon Smuggling | Score: 0.020873
+3. T1553.003 | Subvert Trust Controls: SIP and Trust Provider Hijacking | Score: 0.016598
+4. T1574.008 | Hijack Execution Flow: Path Interception by Search Order Hijacking | Score: 0.014125
+5. T1543.003 | Create or Modify System Process: Windows Service | Score: 0.012584
+Expected technique rank: 9
+
+Query: The intruder emptied the Windows security and system records to remove traces of the break-in.
+Category Type: paraphrased_behavior
+Technique: Disable or Modify Tools: Clear Windows Event Logs
+Query terms: {'trace', 'empty', 'security', 'intruder', 'windows', 'remove', 'break', 'record', 'system'}
+
+BM25F + BGE — Top 10:
+1. T1070.004 | Indicator Removal: File Deletion | Score: 0.051293
+2. T1070.005 | Indicator Removal: Network Share Connection Removal | Score: 0.044355
+3. T1685.005 | Disable or Modify Tools: Clear Windows Event Logs | Score: 0.044219
+4. T1070.007 | Indicator Removal: Clear Network Connection History and Configurations | Score: 0.043077
+5. T1490 | Inhibit System Recovery | Score: 0.039583
+6. T1561.002 | Disk Wipe: Disk Structure Wipe | Score: 0.039422
+7. T1561 | Disk Wipe | Score: 0.038163
+8. T1531 | Account Access Removal | Score: 0.037500
+9. T1561.001 | Disk Wipe: Disk Content Wipe | Score: 0.036723
+10. T1685.001 | Disable or Modify Tools: Disable or Modify Windows Event Log | Score: 0.035573
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1070.004 | Indicator Removal: File Deletion | Score: 0.051293
+2. T1070.005 | Indicator Removal: Network Share Connection Removal | Score: 0.044355
+3. T1685.005 | Disable or Modify Tools: Clear Windows Event Logs | Score: 0.044219
+4. T1070.007 | Indicator Removal: Clear Network Connection History and Configurations | Score: 0.043077
+5. T1490 | Inhibit System Recovery | Score: 0.039583
+Expected technique rank: 3
+
+Query: The attacker typed instructions into a built-in interpreter to carry out tasks on the victim machine.
+Category Type: paraphrased_behavior
+Technique: Command and Scripting Interpreter
+Query terms: {'victim', 'type', 'attacker', 'into', 'interpreter', 'carry', 'instruction', 'task', 'machine', 'build'}
+
+BM25F + BGE — Top 10:
+1. T1674 | Input Injection | Score: 0.052315
+2. T1059.008 | Command and Scripting Interpreter: Network Device CLI | Score: 0.050794
+3. T1059.012 | Command and Scripting Interpreter: Hypervisor CLI | Score: 0.046964
+4. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.038898
+5. T1204.004 | User Execution: Malicious Copy and Paste | Score: 0.038587
+6. T1059.010 | Command and Scripting Interpreter: AutoHotKey & AutoIT | Score: 0.038333
+7. T1059 | Command and Scripting Interpreter | Score: 0.036667
+8. T1699 | Direct Prompt Injection | Score: 0.036015
+9. T1614.001 | System Location Discovery: System Language Discovery | Score: 0.034331
+10. T1592.002 | Gather Victim Host Information: Software | Score: 0.033390
+Expected technique rank: 7
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1674 | Input Injection | Score: 0.052315
+2. T1059.008 | Command and Scripting Interpreter: Network Device CLI | Score: 0.050794
+3. T1059.012 | Command and Scripting Interpreter: Hypervisor CLI | Score: 0.046964
+4. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.038898
+5. T1204.004 | User Execution: Malicious Copy and Paste | Score: 0.038587
+Expected technique rank: 7
+
+Query: procdump.exe was run with -ma against lsass.exe and the resulting .dmp file was saved to C:\Temp.
+Category Type: technical_description
+Technique: OS Credential Dumping: LSASS Memory
+Query terms: {'against', 'lsass.exe', 'file', 'run', '-ma', 'result', 'save', 'c:\\temp', 'dmp', 'procdump.exe'}
+
+BM25F + BGE — Top 10:
+1. T1003.007 | OS Credential Dumping: Proc Filesystem | Score: 0.054891
+2. T1003.001 | OS Credential Dumping: LSASS Memory | Score: 0.040385
+3. T1036.011 | Masquerading: Overwrite Process Arguments | Score: 0.036222
+4. T1218.011 | System Binary Proxy Execution: Rundll32 | Score: 0.034607
+5. T1027.004 | Obfuscated Files or Information: Compile After Delivery | Score: 0.033008
+6. T1037.004 | Boot or Logon Initialization Scripts: RC Scripts | Score: 0.032222
+7. T1560.002 | Archive Collected Data: Archive via Library | Score: 0.031429
+8. T1218.013 | System Binary Proxy Execution: Mavinject | Score: 0.030911
+9. T1055.009 | Process Injection: Proc Memory | Score: 0.030870
+10. T1647 | Plist File Modification | Score: 0.027407
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1003.001 | OS Credential Dumping: LSASS Memory | Score: 0.005084
+2. T1003.007 | OS Credential Dumping: Proc Filesystem | Score: 0.004332
+3. T1036.011 | Masquerading: Overwrite Process Arguments | Score: 0.001580
+4. T1055.009 | Process Injection: Proc Memory | Score: 0.000439
+5. T1560.002 | Archive Collected Data: Archive via Library | Score: 0.000179
+Expected technique rank: 1
+
+Query: The operator ran reg save on HKLM\SAM and HKLM\SYSTEM and copied both hive files off the server.
+Category Type: technical_description
+Technique: OS Credential Dumping: Security Account Manager
+Query terms: {'hklm\\system', 'server', 'copy', 'operator', 'file', 'hklm\\sam', 'run', 'hive', 'save', 'reg'}
+
+BM25F + BGE — Top 10:
+1. T1003.002 | OS Credential Dumping: Security Account Manager | Score: 0.053571
+2. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.044130
+3. T1574.010 | Hijack Execution Flow: Services File Permissions Weakness | Score: 0.039418
+4. T1561 | Disk Wipe | Score: 0.038385
+5. T1578.001 | Modify Cloud Compute Infrastructure: Create Snapshot | Score: 0.037333
+6. T1070.010 | Indicator Removal: Relocate Malware | Score: 0.037198
+7. T1490 | Inhibit System Recovery | Score: 0.034811
+8. T1218.009 | System Binary Proxy Execution: Regsvcs/Regasm | Score: 0.034729
+9. T1218.014 | System Binary Proxy Execution: MMC | Score: 0.033566
+10. T1197 | BITS Jobs | Score: 0.032094
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1003.002 | OS Credential Dumping: Security Account Manager | Score: 0.053571
+2. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.044130
+3. T1574.010 | Hijack Execution Flow: Services File Permissions Weakness | Score: 0.039418
+4. T1561 | Disk Wipe | Score: 0.038385
+5. T1578.001 | Modify Cloud Compute Infrastructure: Create Snapshot | Score: 0.037333
+Expected technique rank: 1
+
+Query: The command net user /domain was executed from a compromised workstation.
+Category Type: technical_description
+Technique: Account Discovery: Domain Account
+Query terms: {'/domain', 'execute', 'from', 'net', 'compromise', 'user', 'workstation', 'command'}
+
+BM25F + BGE — Top 10:
+1. T1574.014 | Hijack Execution Flow: AppDomainManager | Score: 0.054167
+2. T1202 | Indirect Command Execution | Score: 0.036296
+3. T1003.006 | OS Credential Dumping: DCSync | Score: 0.035957
+4. T1102.003 | Web Service: One-Way Communication | Score: 0.035027
+5. T1087.002 | Account Discovery: Domain Account | Score: 0.033955
+6. T1552.003 | Unsecured Credentials: Shell History | Score: 0.033810
+7. T1204 | User Execution | Score: 0.032418
+8. T1102.002 | Web Service: Bidirectional Communication | Score: 0.031156
+9. T1136.002 | Create Account: Domain Account | Score: 0.030673
+10. T1059.001 | Command and Scripting Interpreter: PowerShell | Score: 0.030515
+Expected technique rank: 5
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1136.002 | Create Account: Domain Account | Score: 0.061248
+2. T1102.002 | Web Service: Bidirectional Communication | Score: 0.051502
+3. T1102.003 | Web Service: One-Way Communication | Score: 0.044526
+4. T1552.003 | Unsecured Credentials: Shell History | Score: 0.005940
+5. T1574.014 | Hijack Execution Flow: AppDomainManager | Score: 0.003192
+Expected technique rank: 10
+
+Query: Username and password pairs leaked from an unrelated website were replayed against the VPN portal.
+Category Type: technical_description
+Technique: Brute Force: Credential Stuffing
+Query terms: {'from', 'pair', 'against', 'leak', 'username', 'password', 'vpn', 'replay', 'website', 'portal', 'unrelated'}
+
+BM25F + BGE — Top 10:
+1. T1056.003 | Input Capture: Web Portal Capture | Score: 0.061029
+2. T1110.004 | Brute Force: Credential Stuffing | Score: 0.060294
+3. T1552.008 | Unsecured Credentials: Chat Messages | Score: 0.043478
+4. T1555.003 | Credentials from Password Stores: Credentials from Web Browsers | Score: 0.041429
+5. T1550.001 | Use Alternate Authentication Material: Application Access Token | Score: 0.035948
+6. T1078 | Valid Accounts | Score: 0.035317
+7. T1556.007 | Modify Authentication Process: Hybrid Identity | Score: 0.034127
+8. T1539 | Steal Web Session Cookie | Score: 0.031273
+9. T1110.003 | Brute Force: Password Spraying | Score: 0.030769
+10. T1550.004 | Use Alternate Authentication Material: Web Session Cookie | Score: 0.030000
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1110.004 | Brute Force: Credential Stuffing | Score: 0.529626
+2. T1056.003 | Input Capture: Web Portal Capture | Score: 0.030725
+3. T1078 | Valid Accounts | Score: 0.007647
+4. T1555.003 | Credentials from Password Stores: Credentials from Web Browsers | Score: 0.004273
+5. T1556.007 | Modify Authentication Process: Hybrid Identity | Score: 0.002595
+Expected technique rank: 1
+
+Query: The operator opened mstsc.exe and connected to an internal server on TCP port 3389 with a stolen account.
+Category Type: technical_description
+Technique: Remote Services: Remote Desktop Protocol
+Query terms: {'server', 'connect', 'internal', 'mstsc.exe', 'account', 'operator', 'port', '3389', 'tcp', 'open', 'steal'}
+
+BM25F + BGE — Top 10:
+1. T1534 | Internal Spearphishing | Score: 0.042857
+2. T1110.004 | Brute Force: Credential Stuffing | Score: 0.042143
+3. T1649 | Steal or Forge Authentication Certificates | Score: 0.039302
+4. T1003.002 | OS Credential Dumping: Security Account Manager | Score: 0.039133
+5. T1657 | Financial Theft | Score: 0.037961
+6. T1505.002 | Server Software Component: Transport Agent | Score: 0.035194
+7. T1528 | Steal Application Access Token | Score: 0.035125
+8. T1218.007 | System Binary Proxy Execution: Msiexec | Score: 0.032666
+9. T1697 | Steal Application Specific Passwords | Score: 0.029561
+10. T1021.002 | Remote Services: SMB/Windows Admin Shares | Score: 0.028944
+Expected technique rank: 73
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1657 | Financial Theft | Score: 0.001711
+2. T1697 | Steal Application Specific Passwords | Score: 0.001297
+3. T1534 | Internal Spearphishing | Score: 0.001098
+4. T1649 | Steal or Forge Authentication Certificates | Score: 0.001005
+5. T1110.004 | Brute Force: Credential Stuffing | Score: 0.000731
+Expected technique rank: None
+
+Query: pwsh.exe was launched with -nop -w hidden -enc followed by a long Base64 string.
+Category Type: technical_description
+Technique: Command and Scripting Interpreter: PowerShell
+Query terms: {'string', 'hide', '-w', '-nop', '-enc', 'pwsh.exe', 'base64', 'follow', 'launch', 'long'}
+
+BM25F + BGE — Top 10:
+1. T1027.018 | Obfuscated Files or Information: Invisible Unicode | Score: 0.057500
+2. T1132.002 | Data Encoding: Non-Standard Encoding | Score: 0.045098
+3. T1546.007 | Event Triggered Execution: Netsh Helper DLL | Score: 0.035294
+4. T1027.015 | Obfuscated Files or Information: Compression | Score: 0.032000
+5. T1218.011 | System Binary Proxy Execution: Rundll32 | Score: 0.031579
+6. T1027.013 | Obfuscated Files or Information: Encrypted/Encoded File | Score: 0.030952
+7. T1027.008 | Obfuscated Files or Information: Stripped Payloads | Score: 0.030634
+8. T1027.004 | Obfuscated Files or Information: Compile After Delivery | Score: 0.030000
+9. T1564.014 | Hide Artifacts: Extended Attributes | Score: 0.029156
+10. T1132.001 | Data Encoding: Standard Encoding | Score: 0.028693
+Expected technique rank: 91
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1027.018 | Obfuscated Files or Information: Invisible Unicode | Score: 0.057500
+2. T1132.002 | Data Encoding: Non-Standard Encoding | Score: 0.045098
+3. T1546.007 | Event Triggered Execution: Netsh Helper DLL | Score: 0.035294
+4. T1027.015 | Obfuscated Files or Information: Compression | Score: 0.032000
+5. T1218.011 | System Binary Proxy Execution: Rundll32 | Score: 0.031579
+Expected technique rank: 91
+
+Query: schtasks /create /sc minute /mo 30 was used to run update.exe under the SYSTEM account.
+Category Type: technical_description
+Technique: Scheduled Task/Job: Scheduled Task
+Query terms: {'30', 'use', '/mo', 'account', '/sc', 'run', 'minute', 'update.exe', 'schtask', '/create', 'under', 'system'}
+
+BM25F + BGE — Top 10:
+1. T1053.005 | Scheduled Task/Job: Scheduled Task | Score: 0.062500
+2. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.049495
+3. T1543 | Create or Modify System Process | Score: 0.047059
+4. T1053.002 | Scheduled Task/Job: At | Score: 0.044958
+5. T1547 | Boot or Logon Autostart Execution | Score: 0.044144
+6. T1547.012 | Boot or Logon Autostart Execution: Print Processors | Score: 0.034689
+7. T1053.006 | Scheduled Task/Job: Systemd Timers | Score: 0.033448
+8. T1546.009 | Event Triggered Execution: AppCert DLLs | Score: 0.033333
+9. T1543.004 | Create or Modify System Process: Launch Daemon | Score: 0.032899
+10. T1053 | Scheduled Task/Job | Score: 0.032766
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1053.005 | Scheduled Task/Job: Scheduled Task | Score: 0.062500
+2. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.049495
+3. T1543 | Create or Modify System Process | Score: 0.047059
+4. T1053.002 | Scheduled Task/Job: At | Score: 0.044958
+5. T1547 | Boot or Logon Autostart Execution | Score: 0.044144
+Expected technique rank: 1
+
+Query: sc.exe create was used to point a new auto-start entry at a payload in ProgramData.
+Category Type: technical_description
+Technique: Create or Modify System Process: Windows Service
+Query terms: {'use', 'sc.exe', 'new', 'entry', 'create', 'point', 'payload', 'programdata', 'start', 'auto'}
+
+BM25F + BGE — Top 10:
+1. T1543 | Create or Modify System Process | Score: 0.057500
+2. T1543.003 | Create or Modify System Process: Windows Service | Score: 0.052222
+3. T1543.001 | Create or Modify System Process: Launch Agent | Score: 0.051961
+4. T1569.002 | System Services: Service Execution | Score: 0.045000
+5. T1543.002 | Create or Modify System Process: Systemd Service | Score: 0.044664
+6. T1547.009 | Boot or Logon Autostart Execution: Shortcut Modification | Score: 0.040881
+7. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.038333
+8. T1543.004 | Create or Modify System Process: Launch Daemon | Score: 0.037107
+9. T1574.011 | Hijack Execution Flow: Services Registry Permissions Weakness | Score: 0.031222
+10. T1546.012 | Event Triggered Execution: Image File Execution Options Injection | Score: 0.030666
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1569.002 | System Services: Service Execution | Score: 0.083153
+2. T1574.011 | Hijack Execution Flow: Services Registry Permissions Weakness | Score: 0.072969
+3. T1543 | Create or Modify System Process | Score: 0.000997
+4. T1543.001 | Create or Modify System Process: Launch Agent | Score: 0.000938
+5. T1547.009 | Boot or Logon Autostart Execution: Shortcut Modification | Score: 0.000927
+Expected technique rank: 9
+
+Query: A value referencing the implant was added under HKCU\Software\Microsoft\Windows\CurrentVersion\Run.
+Category Type: technical_description
+Technique: Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder
+Query terms: {'reference', 'hkcu\\software\\microsoft\\windows\\currentversion\\run', 'add', 'implant', 'value', 'under'}
+
+BM25F + BGE — Top 10:
+1. T1525 | Implant Internal Image | Score: 0.057500
+2. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.044355
+3. T1137.006 | Office Application Startup: Add-ins | Score: 0.038328
+4. T1546.010 | Event Triggered Execution: AppInit DLLs | Score: 0.037928
+5. T1547.014 | Boot or Logon Autostart Execution: Active Setup | Score: 0.036573
+6. T1574.011 | Hijack Execution Flow: Services Registry Permissions Weakness | Score: 0.036176
+7. T1134 | Access Token Manipulation | Score: 0.035568
+8. T1112 | Modify Registry | Score: 0.035294
+9. T1546.001 | Event Triggered Execution: Change Default File Association | Score: 0.033565
+10. T1601.002 | Modify System Image: Downgrade System Image | Score: 0.030000
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1546.010 | Event Triggered Execution: AppInit DLLs | Score: 0.001309
+2. T1525 | Implant Internal Image | Score: 0.000339
+3. T1134 | Access Token Manipulation | Score: 0.000275
+4. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.000232
+5. T1547.014 | Boot or Logon Autostart Execution: Active Setup | Score: 0.000123
+Expected technique rank: 4
+
+Query: wmic /node:FILESRV01 process call create was used to start a binary on the remote host.
+Category Type: technical_description
+Technique: Windows Management Instrumentation
+Query terms: {'use', 'remote', '/node', 'create', 'binary', 'call', 'filesrv01', 'start', 'host', 'process', 'wmic'}
+
+BM25F + BGE — Top 10:
+1. T1574.010 | Hijack Execution Flow: Services File Permissions Weakness | Score: 0.054167
+2. T1047 | Windows Management Instrumentation | Score: 0.048309
+3. T1543.003 | Create or Modify System Process: Windows Service | Score: 0.045372
+4. T1543 | Create or Modify System Process | Score: 0.042312
+5. T1218.014 | System Binary Proxy Execution: MMC | Score: 0.036932
+6. T1543.004 | Create or Modify System Process: Launch Daemon | Score: 0.035135
+7. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.034169
+8. T1543.002 | Create or Modify System Process: Systemd Service | Score: 0.032333
+9. T1559.003 | Inter-Process Communication: XPC Services | Score: 0.030840
+10. T1218.002 | System Binary Proxy Execution: Control Panel | Score: 0.030714
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1218.014 | System Binary Proxy Execution: MMC | Score: 0.003873
+2. T1574.010 | Hijack Execution Flow: Services File Permissions Weakness | Score: 0.003047
+3. T1218.002 | System Binary Proxy Execution: Control Panel | Score: 0.001751
+4. T1543 | Create or Modify System Process | Score: 0.000860
+5. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.000860
+Expected technique rank: 9
+
+Query: The Windows Installer utility was run with /q /i and a web address to fetch and install a remote package.
+Category Type: technical_description
+Technique: System Binary Proxy Execution: Msiexec
+Query terms: {'/q', 'windows', 'address', 'remote', 'installer', 'run', 'web', 'package', 'fetch', 'install', 'utility', '/i'}
+
+BM25F + BGE — Top 10:
+1. T1546.016 | Event Triggered Execution: Installer Packages | Score: 0.062500
+2. T1127.002 | Trusted Developer Utilities Proxy Execution: ClickOnce | Score: 0.053333
+3. T1218.007 | System Binary Proxy Execution: Msiexec | Score: 0.052101
+4. T1218.004 | System Binary Proxy Execution: InstallUtil | Score: 0.051961
+5. T1560.001 | Archive Collected Data: Archive via Utility | Score: 0.045299
+6. T1547.002 | Boot or Logon Autostart Execution: Authentication Package | Score: 0.044286
+7. T1218.003 | System Binary Proxy Execution: CMSTP | Score: 0.039048
+8. T1546.011 | Event Triggered Execution: Application Shimming | Score: 0.034689
+9. T1216.002 | System Script Proxy Execution: SyncAppvPublishingServer | Score: 0.032602
+10. T1059.001 | Command and Scripting Interpreter: PowerShell | Score: 0.031969
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1218.007 | System Binary Proxy Execution: Msiexec | Score: 0.105791
+2. T1546.016 | Event Triggered Execution: Installer Packages | Score: 0.002922
+3. T1218.004 | System Binary Proxy Execution: InstallUtil | Score: 0.000623
+4. T1127.002 | Trusted Developer Utilities Proxy Execution: ClickOnce | Score: 0.000458
+5. T1218.003 | System Binary Proxy Execution: CMSTP | Score: 0.000359
+Expected technique rank: 1
+
+Query: curl uploaded a ZIP file over plain FTP to a server unrelated to the implant's control channel.
+Category Type: technical_description
+Technique: Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol
+Query terms: {'server', 'ftp', 'control', 'file', 'implant', 'upload', 'plain', 'zip', 'over', 'curl', 'channel', 'unrelated'}
+
+BM25F + BGE — Top 10:
+1. T1525 | Implant Internal Image | Score: 0.054342
+2. T1048.001 | Exfiltration Over Alternative Protocol: Exfiltration Over Symmetric Encrypted Non-C2 Protocol | Score: 0.046222
+3. T1048.002 | Exfiltration Over Alternative Protocol: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol | Score: 0.045238
+4. T1560.002 | Archive Collected Data: Archive via Library | Score: 0.043952
+5. T1048 | Exfiltration Over Alternative Protocol | Score: 0.043750
+6. T1048.003 | Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol | Score: 0.043529
+7. T1567.001 | Exfiltration Over Web Service: Exfiltration to Code Repository | Score: 0.041765
+8. T1560.001 | Archive Collected Data: Archive via Utility | Score: 0.040468
+9. T1027.015 | Obfuscated Files or Information: Compression | Score: 0.038701
+10. T1612 | Build Image on Host | Score: 0.034645
+Expected technique rank: 6
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1048 | Exfiltration Over Alternative Protocol | Score: 0.018724
+2. T1048.003 | Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol | Score: 0.016452
+3. T1048.002 | Exfiltration Over Alternative Protocol: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol | Score: 0.015245
+4. T1048.001 | Exfiltration Over Alternative Protocol: Exfiltration Over Symmetric Encrypted Non-C2 Protocol | Score: 0.014389
+5. T1567.001 | Exfiltration Over Web Service: Exfiltration to Code Repository | Score: 0.002557
+Expected technique rank: 2
+
+Query: certutil -urlcache -split -f was used to pull an executable from an external host onto the endpoint.
+Category Type: technical_description
+Technique: Ingress Tool Transfer
+Query terms: {'from', 'use', '-split', 'pull', 'certutil', 'host', 'external', 'onto', 'executable', '-f', 'endpoint', '-urlcache'}
+
+BM25F + BGE — Top 10:
+1. T1218.004 | System Binary Proxy Execution: InstallUtil | Score: 0.038278
+2. T1218.011 | System Binary Proxy Execution: Rundll32 | Score: 0.036294
+3. T1218.012 | System Binary Proxy Execution: Verclsid | Score: 0.035354
+4. T1027.008 | Obfuscated Files or Information: Stripped Payloads | Score: 0.032653
+5. T1608.003 | Stage Capabilities: Install Digital Certificate | Score: 0.032325
+6. T1102.002 | Web Service: Bidirectional Communication | Score: 0.031767
+7. T1574.009 | Hijack Execution Flow: Path Interception by Unquoted Path | Score: 0.030897
+8. T1546.007 | Event Triggered Execution: Netsh Helper DLL | Score: 0.030681
+9. T1102 | Web Service | Score: 0.028511
+10. T1546.009 | Event Triggered Execution: AppCert DLLs | Score: 0.027882
+Expected technique rank: 15
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1218.004 | System Binary Proxy Execution: InstallUtil | Score: 0.038278
+2. T1218.011 | System Binary Proxy Execution: Rundll32 | Score: 0.036294
+3. T1218.012 | System Binary Proxy Execution: Verclsid | Score: 0.035354
+4. T1027.008 | Obfuscated Files or Information: Stripped Payloads | Score: 0.032653
+5. T1608.003 | Stage Capabilities: Install Digital Certificate | Score: 0.032325
+Expected technique rank: 15
+
+Query: The adversary repeatedly attempted to authenticate with candidate secrets until access was granted.
+Category Type: abstract_behavior
+Technique: Brute Force
+Query terms: {'candidate', 'attempt', 'access', 'authenticate', 'secret', 'repeatedly', 'until', 'adversary', 'grant'}
+
+BM25F + BGE — Top 10:
+1. T1187 | Forced Authentication | Score: 0.052885
+2. T1528 | Steal Application Access Token | Score: 0.051294
+3. T1110 | Brute Force | Score: 0.041111
+4. T1078 | Valid Accounts | Score: 0.038596
+5. T1556.001 | Modify Authentication Process: Domain Controller Authentication | Score: 0.037222
+6. T1606 | Forge Web Credentials | Score: 0.035417
+7. T1110.004 | Brute Force: Credential Stuffing | Score: 0.033878
+8. T1556.005 | Modify Authentication Process: Reversible Encryption | Score: 0.032828
+9. T1552.005 | Unsecured Credentials: Cloud Instance Metadata API | Score: 0.032500
+10. T1212 | Exploitation for Credential Access | Score: 0.031602
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1110 | Brute Force | Score: 0.042130
+2. T1078 | Valid Accounts | Score: 0.010624
+3. T1110.004 | Brute Force: Credential Stuffing | Score: 0.010201
+4. T1187 | Forced Authentication | Score: 0.006056
+5. T1556.005 | Modify Authentication Process: Reversible Encryption | Score: 0.004750
+Expected technique rank: 1
+
+Query: The intruder sought to learn which other machines could be reached from their foothold.
+Category Type: abstract_behavior
+Technique: Remote System Discovery
+Query terms: {'from', 'which', 'intruder', 'reach', 'machine', 'seek', 'learn', 'foothold'}
+
+BM25F + BGE — Top 10:
+1. T1650 | Acquire Access | Score: 0.062500
+2. T1673 | Virtual Machine Discovery | Score: 0.043700
+3. T1497 | Virtualization/Sandbox Evasion | Score: 0.043275
+4. T1110 | Brute Force | Score: 0.036181
+5. T1588.007 | Obtain Capabilities: Artificial Intelligence | Score: 0.033333
+6. T1005 | Data from Local System | Score: 0.032543
+7. T1120 | Peripheral Device Discovery | Score: 0.030000
+8. T1682 | Query Public AI Services | Score: 0.028571
+9. T1668 | Exclusive Control | Score: 0.028003
+10. T1497.002 | Virtualization/Sandbox Evasion: User Activity Based Checks | Score: 0.027500
+Expected technique rank: 32
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1673 | Virtual Machine Discovery | Score: 0.046301
+2. T1497 | Virtualization/Sandbox Evasion | Score: 0.028448
+3. T1497.002 | Virtualization/Sandbox Evasion: User Activity Based Checks | Score: 0.019927
+4. T1668 | Exclusive Control | Score: 0.004646
+5. T1682 | Query Public AI Services | Score: 0.003493
+Expected technique rank: None
+
+Query: The adversary wanted to understand how the victim host was addressed and routed.
+Category Type: abstract_behavior
+Technique: System Network Configuration Discovery
+Query terms: {'want', 'victim', 'rout', 'address', 'host', 'understand', 'adversary', 'how'}
+
+BM25F + BGE — Top 10:
+1. T1592 | Gather Victim Host Information | Score: 0.048311
+2. T1592.003 | Gather Victim Host Information: Firmware | Score: 0.045294
+3. T1590.005 | Gather Victim Network Information: IP Addresses | Score: 0.044355
+4. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.041497
+5. T1592.002 | Gather Victim Host Information: Software | Score: 0.041103
+6. T1590.001 | Gather Victim Network Information: Domain Properties | Score: 0.039683
+7. T1592.004 | Gather Victim Host Information: Client Configurations | Score: 0.036667
+8. T1589.002 | Gather Victim Identity Information: Email Addresses | Score: 0.033333
+9. T1590.002 | Gather Victim Network Information: DNS | Score: 0.031653
+10. T1557.003 | Adversary-in-the-Middle: DHCP Spoofing | Score: 0.031345
+Expected technique rank: 142
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1592 | Gather Victim Host Information | Score: 0.048311
+2. T1592.003 | Gather Victim Host Information: Firmware | Score: 0.045294
+3. T1590.005 | Gather Victim Network Information: IP Addresses | Score: 0.044355
+4. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.041497
+5. T1592.002 | Gather Victim Host Information: Software | Score: 0.041103
+Expected technique rank: 142
+
+Query: The attacker tried to establish who was operating the compromised computer.
+Category Type: abstract_behavior
+Technique: System Owner/User Discovery
+Query terms: {'establish', 'compromise', 'who', 'computer', 'attacker', 'operate', 'try'}
+
+BM25F + BGE — Top 10:
+1. T1608.007 | Stage Capabilities: AI Result Poisoning | Score: 0.039634
+2. T1049 | System Network Connections Discovery | Score: 0.039319
+3. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.037500
+4. T1574 | Hijack Execution Flow | Score: 0.036667
+5. T1552.003 | Unsecured Credentials: Shell History | Score: 0.036467
+6. T1574.008 | Hijack Execution Flow: Path Interception by Search Order Hijacking | Score: 0.033839
+7. T1033 | System Owner/User Discovery | Score: 0.032667
+8. T1204 | User Execution | Score: 0.028571
+9. T1027 | Obfuscated Files or Information | Score: 0.027273
+10. T1134 | Access Token Manipulation | Score: 0.027094
+Expected technique rank: 7
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1033 | System Owner/User Discovery | Score: 0.009694
+2. T1049 | System Network Connections Discovery | Score: 0.002738
+3. T1552.003 | Unsecured Credentials: Shell History | Score: 0.001675
+4. T1134 | Access Token Manipulation | Score: 0.001055
+5. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.000637
+Expected technique rank: 1
+
+Query: The adversary moved onward by signing in to a service that accepts inbound connections on another machine.
+Category Type: abstract_behavior
+Technique: Remote Services
+Query terms: {'move', 'another', 'inbound', 'service', 'machine', 'accept', 'adversary', 'connection', 'sign', 'onward'}
+
+BM25F + BGE — Top 10:
+1. T1563 | Remote Service Session Hijacking | Score: 0.060294
+2. T1210 | Exploitation of Remote Services | Score: 0.052315
+3. T1021 | Remote Services | Score: 0.051053
+4. T1133 | External Remote Services | Score: 0.045238
+5. T1570 | Lateral Tool Transfer | Score: 0.036074
+6. T1563.001 | Remote Service Session Hijacking: SSH Hijacking | Score: 0.035774
+7. T1021.007 | Remote Services: Cloud Services | Score: 0.034703
+8. T1557 | Adversary-in-the-Middle | Score: 0.032921
+9. T1584 | Compromise Infrastructure | Score: 0.028938
+10. T1557.003 | Adversary-in-the-Middle: DHCP Spoofing | Score: 0.028120
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1021 | Remote Services | Score: 0.219841
+2. T1563 | Remote Service Session Hijacking | Score: 0.023704
+3. T1557 | Adversary-in-the-Middle | Score: 0.019006
+4. T1210 | Exploitation of Remote Services | Score: 0.008654
+5. T1584 | Compromise Infrastructure | Score: 0.005673
+Expected technique rank: 1
+
+Query: The intruder gathered files of interest held on the compromised computer itself.
+Category Type: abstract_behavior
+Technique: Data from Local System
+Query terms: {'compromise', 'intruder', 'hold', 'interest', 'file', 'computer', 'itself', 'gather'}
+
+BM25F + BGE — Top 10:
+1. T1025 | Data from Removable Media | Score: 0.062500
+2. T1039 | Data from Network Shared Drive | Score: 0.058824
+3. T1005 | Data from Local System | Score: 0.055556
+4. T1189 | Drive-by Compromise | Score: 0.035000
+5. T1027 | Obfuscated Files or Information | Score: 0.032735
+6. T1552.003 | Unsecured Credentials: Shell History | Score: 0.032299
+7. T1135 | Network Share Discovery | Score: 0.032135
+8. T1552 | Unsecured Credentials | Score: 0.031388
+9. T1602.002 | Data from Configuration Repository: Network Device Configuration Dump | Score: 0.028384
+10. T1083 | File and Directory Discovery | Score: 0.026762
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1025 | Data from Removable Media | Score: 0.062500
+2. T1039 | Data from Network Shared Drive | Score: 0.058824
+3. T1005 | Data from Local System | Score: 0.055556
+4. T1189 | Drive-by Compromise | Score: 0.035000
+5. T1027 | Obfuscated Files or Information | Score: 0.032735
+Expected technique rank: 3
+
+Query: Stolen information left the network along the same path the attacker used to direct the implant.
+Category Type: abstract_behavior
+Technique: Exfiltration Over C2 Channel
+Query terms: {'use', 'leave', 'information', 'along', 'network', 'attacker', 'direct', 'implant', 'path', 'steal'}
+
+BM25F + BGE — Top 10:
+1. T1041 | Exfiltration Over C2 Channel | Score: 0.042222
+2. T1590.004 | Gather Victim Network Information: Network Topology | Score: 0.040336
+3. T1070.004 | Indicator Removal: File Deletion | Score: 0.039614
+4. T1091 | Replication Through Removable Media | Score: 0.038323
+5. T1048 | Exfiltration Over Alternative Protocol | Score: 0.037356
+6. T1590.003 | Gather Victim Network Information: Network Trust Dependencies | Score: 0.037121
+7. T1665 | Hide Infrastructure | Score: 0.036418
+8. T1556.004 | Modify Authentication Process: Network Device Authentication | Score: 0.033761
+9. T1599 | Network Boundary Bridging | Score: 0.032773
+10. T1557.004 | Adversary-in-the-Middle: Evil Twin | Score: 0.032337
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1041 | Exfiltration Over C2 Channel | Score: 0.042222
+2. T1590.004 | Gather Victim Network Information: Network Topology | Score: 0.040336
+3. T1070.004 | Indicator Removal: File Deletion | Score: 0.039614
+4. T1091 | Replication Through Removable Media | Score: 0.038323
+5. T1048 | Exfiltration Over Alternative Protocol | Score: 0.037356
+Expected technique rank: 1
+
+Query: The adversary gained entry by signing in as a genuine user whose login details they already held.
+Category Type: abstract_behavior
+Technique: Valid Accounts
+Query terms: {'whose', 'user', 'entry', 'hold', 'genuine', 'detail', 'gain', 'adversary', 'login', 'sign', 'already'}
+
+BM25F + BGE — Top 10:
+1. T1110.004 | Brute Force: Credential Stuffing | Score: 0.048970
+2. T1534 | Internal Spearphishing | Score: 0.044000
+3. T1078 | Valid Accounts | Score: 0.039360
+4. T1134.003 | Access Token Manipulation: Make and Impersonate Token | Score: 0.036759
+5. T1136 | Create Account | Score: 0.034429
+6. T1621 | Multi-Factor Authentication Request Generation | Score: 0.032997
+7. T1078.001 | Valid Accounts: Default Accounts | Score: 0.031896
+8. T1056 | Input Capture | Score: 0.030426
+9. T1078.002 | Valid Accounts: Domain Accounts | Score: 0.030192
+10. T1684.001 | Social Engineering: Impersonation | Score: 0.029384
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1534 | Internal Spearphishing | Score: 0.059542
+2. T1078.001 | Valid Accounts: Default Accounts | Score: 0.013130
+3. T1056 | Input Capture | Score: 0.012839
+4. T1078 | Valid Accounts | Score: 0.010327
+5. T1134.003 | Access Token Manipulation: Make and Impersonate Token | Score: 0.009951
+Expected technique rank: 4
+
+Query: The attacker abused a software flaw to obtain higher permissions than they started with.
+Category Type: abstract_behavior
+Technique: Exploitation for Privilege Escalation
+Query terms: {'attacker', 'software', 'flaw', 'abuse', 'high', 'permission', 'start', 'obtain'}
+
+BM25F + BGE — Top 10:
+1. T1574.010 | Hijack Execution Flow: Services File Permissions Weakness | Score: 0.056579
+2. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.056548
+3. T1068 | Exploitation for Privilege Escalation | Score: 0.051053
+4. T1212 | Exploitation for Credential Access | Score: 0.043805
+5. T1548 | Abuse Elevation Control Mechanism | Score: 0.040000
+6. T1548.005 | Abuse Elevation Control Mechanism: Temporary Elevated Cloud Access | Score: 0.040000
+7. T1190 | Exploit Public-Facing Application | Score: 0.035129
+8. T1203 | Exploitation for Client Execution | Score: 0.030769
+9. T1574.011 | Hijack Execution Flow: Services Registry Permissions Weakness | Score: 0.030556
+10. T1687 | Exploitation for Defense Impairment | Score: 0.028029
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1068 | Exploitation for Privilege Escalation | Score: 0.136461
+2. T1574.010 | Hijack Execution Flow: Services File Permissions Weakness | Score: 0.029497
+3. T1548 | Abuse Elevation Control Mechanism | Score: 0.029181
+4. T1548.005 | Abuse Elevation Control Mechanism: Temporary Elevated Cloud Access | Score: 0.009634
+5. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.006580
+Expected technique rank: 1
+
+Query: Analysts found that the actor had collected documents into C:\Users\Public\staging in the days before they were taken.
+Category Type: incident_report_language
+Technique: Data Staged: Local Data Staging
+Query terms: {'before', 'document', 'c:\\users\\public\\staging', 'actor', 'into', 'find', 'take', 'analyst', 'day', 'collect'}
+
+BM25F + BGE — Top 10:
+1. T1074 | Data Staged | Score: 0.057500
+2. T1074.002 | Data Staged: Remote Data Staging | Score: 0.052381
+3. T1560.001 | Archive Collected Data: Archive via Utility | Score: 0.049616
+4. T1074.001 | Data Staged: Local Data Staging | Score: 0.047415
+5. T1039 | Data from Network Shared Drive | Score: 0.044571
+6. T1025 | Data from Removable Media | Score: 0.040606
+7. T1560 | Archive Collected Data | Score: 0.035425
+8. T1027.004 | Obfuscated Files or Information: Compile After Delivery | Score: 0.031746
+9. T1558.005 | Steal or Forge Kerberos Tickets: Ccache Files | Score: 0.031316
+10. T1497.002 | Virtualization/Sandbox Evasion: User Activity Based Checks | Score: 0.030427
+Expected technique rank: 4
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1074 | Data Staged | Score: 0.057500
+2. T1074.002 | Data Staged: Remote Data Staging | Score: 0.052381
+3. T1560.001 | Archive Collected Data: Archive via Utility | Score: 0.049616
+4. T1074.001 | Data Staged: Local Data Staging | Score: 0.047415
+5. T1039 | Data from Network Shared Drive | Score: 0.044571
+Expected technique rank: 4
+
+Query: The group used rclone to send the collected project files to an account on MEGA.
+Category Type: incident_report_language
+Technique: Exfiltration Over Web Service: Exfiltration to Cloud Storage
+Query terms: {'project', 'use', 'mega', 'file', 'rclone', 'send', 'group', 'account', 'collect'}
+
+BM25F + BGE — Top 10:
+1. T1560.002 | Archive Collected Data: Archive via Library | Score: 0.040675
+2. T1098.007 | Account Manipulation: Additional Local or Domain Groups | Score: 0.037607
+3. T1560.003 | Archive Collected Data: Archive via Custom Method | Score: 0.037217
+4. T1195.001 | Supply Chain Compromise: Compromise Software Dependencies and Development Tools | Score: 0.036667
+5. T1505.002 | Server Software Component: Transport Agent | Score: 0.036094
+6. T1585.003 | Establish Accounts: Cloud Accounts | Score: 0.035774
+7. T1080 | Taint Shared Content | Score: 0.033311
+8. T1505.006 | Server Software Component: vSphere Installation Bundles | Score: 0.031250
+9. T1027.017 | Obfuscated Files or Information: SVG Smuggling | Score: 0.029818
+10. T1567.003 | Exfiltration Over Web Service: Exfiltration to Text Storage Sites | Score: 0.028904
+Expected technique rank: 529
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1585.003 | Establish Accounts: Cloud Accounts | Score: 0.002934
+2. T1080 | Taint Shared Content | Score: 0.000779
+3. T1195.001 | Supply Chain Compromise: Compromise Software Dependencies and Development Tools | Score: 0.000742
+4. T1505.002 | Server Software Component: Transport Agent | Score: 0.000470
+5. T1560.003 | Archive Collected Data: Archive via Custom Method | Score: 0.000109
+Expected technique rank: None
+
+Query: Using a harvested administrator password, the operator mapped \\HOST\C$ and dropped a tool onto it.
+Category Type: multi_concept
+Technique: Remote Services: SMB/Windows Admin Shares
+Query terms: {'use', 'harvest', 'tool', 'administrator', 'drop', 'operator', 'password', '\\\\host\\c$', 'onto', 'map'}
+
+BM25F + BGE — Top 10:
+1. T1102.001 | Web Service: Dead Drop Resolver | Score: 0.053476
+2. T1556.002 | Modify Authentication Process: Password Filter DLL | Score: 0.044958
+3. T1207 | Rogue Domain Controller | Score: 0.039812
+4. T1003 | OS Credential Dumping | Score: 0.034302
+5. T1134.005 | Access Token Manipulation: SID-History Injection | Score: 0.034286
+6. T1056.001 | Input Capture: Keylogging | Score: 0.034153
+7. T1110.002 | Brute Force: Password Cracking | Score: 0.033830
+8. T1003.006 | OS Credential Dumping: DCSync | Score: 0.033448
+9. T1212 | Exploitation for Credential Access | Score: 0.032373
+10. T1555.005 | Credentials from Password Stores: Password Managers | Score: 0.032241
+Expected technique rank: 138
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1056.001 | Input Capture: Keylogging | Score: 0.002938
+2. T1110.002 | Brute Force: Password Cracking | Score: 0.001621
+3. T1102.001 | Web Service: Dead Drop Resolver | Score: 0.000974
+4. T1003 | OS Credential Dumping | Score: 0.000389
+5. T1134.005 | Access Token Manipulation: SID-History Injection | Score: 0.000372
+Expected technique rank: None
+
+Query: Before delivering it to victims, the actors packed their loader with UPX to hinder antivirus scanning.
+Category Type: multi_concept
+Technique: Obfuscated Files or Information: Software Packing
+Query terms: {'before', 'scanning', 'hinder', 'victim', 'pack', 'deliver', 'loader', 'antivirus', 'upx', 'actor'}
+
+BM25F + BGE — Top 10:
+1. T1027.004 | Obfuscated Files or Information: Compile After Delivery | Score: 0.049495
+2. T1592.002 | Gather Victim Host Information: Software | Score: 0.047391
+3. T1564.012 | Hide Artifacts: File/Path Exclusions | Score: 0.046087
+4. T1027.002 | Obfuscated Files or Information: Software Packing | Score: 0.045752
+5. T1608.001 | Stage Capabilities: Upload Malware | Score: 0.039490
+6. T1195.001 | Supply Chain Compromise: Compromise Software Dependencies and Development Tools | Score: 0.037798
+7. T1491 | Defacement | Score: 0.037333
+8. T1195.003 | Supply Chain Compromise: Compromise Hardware Supply Chain | Score: 0.035294
+9. T1608.002 | Stage Capabilities: Upload Tool | Score: 0.033707
+10. T1195 | Supply Chain Compromise | Score: 0.033449
+Expected technique rank: 4
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1027.004 | Obfuscated Files or Information: Compile After Delivery | Score: 0.049495
+2. T1592.002 | Gather Victim Host Information: Software | Score: 0.047391
+3. T1564.012 | Hide Artifacts: File/Path Exclusions | Score: 0.046087
+4. T1027.002 | Obfuscated Files or Information: Software Packing | Score: 0.045752
+5. T1608.001 | Stage Capabilities: Upload Malware | Score: 0.039490
+Expected technique rank: 4
+
+Query: A non-domain-controller host issued directory replication requests to obtain the krbtgt password hash.
+Category Type: technical_description
+Technique: OS Credential Dumping: DCSync
+Query terms: {'hash', 'domain', 'issue', 'directory', 'non', 'password', 'controller', 'replication', 'host', 'obtain', 'request', 'krbtgt'}
+
+BM25F + BGE — Top 10:
+1. T1558.001 | Steal or Forge Kerberos Tickets: Golden Ticket | Score: 0.060294
+2. T1003.006 | OS Credential Dumping: DCSync | Score: 0.056863
+3. T1558.003 | Steal or Forge Kerberos Tickets: Kerberoasting | Score: 0.048970
+4. T1003.003 | OS Credential Dumping: NTDS | Score: 0.048182
+5. T1207 | Rogue Domain Controller | Score: 0.045299
+6. T1550.002 | Use Alternate Authentication Material: Pass the Hash | Score: 0.042857
+7. T1568.002 | Dynamic Resolution: Domain Generation Algorithms | Score: 0.039969
+8. T1110.002 | Brute Force: Password Cracking | Score: 0.039880
+9. T1557.001 | Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay | Score: 0.036813
+10. T1003.005 | OS Credential Dumping: Cached Domain Credentials | Score: 0.036190
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1558.001 | Steal or Forge Kerberos Tickets: Golden Ticket | Score: 0.060294
+2. T1003.006 | OS Credential Dumping: DCSync | Score: 0.056863
+3. T1558.003 | Steal or Forge Kerberos Tickets: Kerberoasting | Score: 0.048970
+4. T1003.003 | OS Credential Dumping: NTDS | Score: 0.048182
+5. T1207 | Rogue Domain Controller | Score: 0.045299
+Expected technique rank: 2
+
+Query: Rubeus requested service tickets for accounts with SPNs, which were then cracked offline.
+Category Type: technical_description
+Technique: Steal or Forge Kerberos Tickets: Kerberoasting
+Query terms: {'crack', 'spn', 'which', 'ticket', 'service', 'offline', 'rubeus', 'account', 'request'}
+
+BM25F + BGE — Top 10:
+1. T1558.003 | Steal or Forge Kerberos Tickets: Kerberoasting | Score: 0.060294
+2. T1558.002 | Steal or Forge Kerberos Tickets: Silver Ticket | Score: 0.057500
+3. T1558.001 | Steal or Forge Kerberos Tickets: Golden Ticket | Score: 0.053801
+4. T1558.005 | Steal or Forge Kerberos Tickets: Ccache Files | Score: 0.046667
+5. T1558.004 | Steal or Forge Kerberos Tickets: AS-REP Roasting | Score: 0.046606
+6. T1550.003 | Use Alternate Authentication Material: Pass the Ticket | Score: 0.045053
+7. T1586.003 | Compromise Accounts: Cloud Accounts | Score: 0.040741
+8. T1558 | Steal or Forge Kerberos Tickets | Score: 0.037229
+9. T1003.008 | OS Credential Dumping: /etc/passwd and /etc/shadow | Score: 0.035829
+10. T1557.001 | Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay | Score: 0.035355
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1003.008 | OS Credential Dumping: /etc/passwd and /etc/shadow | Score: 0.003287
+2. T1558.002 | Steal or Forge Kerberos Tickets: Silver Ticket | Score: 0.001300
+3. T1558 | Steal or Forge Kerberos Tickets | Score: 0.000571
+4. T1558.004 | Steal or Forge Kerberos Tickets: AS-REP Roasting | Score: 0.000466
+5. T1550.003 | Use Alternate Authentication Material: Pass the Ticket | Score: 0.000167
+Expected technique rank: 6
+
+Query: sekurlsa::pth was used to start a process with a captured NTLM hash instead of a password.
+Category Type: technical_description
+Technique: Use Alternate Authentication Material: Pass the Hash
+Query terms: {'instead', 'use', 'hash', 'password', 'sekurlsa::pth', 'ntlm', 'start', 'process', 'capture'}
+
+BM25F + BGE — Top 10:
+1. T1550.002 | Use Alternate Authentication Material: Pass the Hash | Score: 0.061029
+2. T1550.003 | Use Alternate Authentication Material: Pass the Ticket | Score: 0.055000
+3. T1003.008 | OS Credential Dumping: /etc/passwd and /etc/shadow | Score: 0.047619
+4. T1110.002 | Brute Force: Password Cracking | Score: 0.037269
+5. T1055.008 | Process Injection: Ptrace System Calls | Score: 0.036839
+6. T1563.001 | Remote Service Session Hijacking: SSH Hijacking | Score: 0.035965
+7. T1055.005 | Process Injection: Thread Local Storage | Score: 0.033493
+8. T1556.005 | Modify Authentication Process: Reversible Encryption | Score: 0.031321
+9. T1606.002 | Forge Web Credentials: SAML Tokens | Score: 0.028736
+10. T1098.004 | Account Manipulation: SSH Authorized Keys | Score: 0.028629
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1550.002 | Use Alternate Authentication Material: Pass the Hash | Score: 0.061029
+2. T1550.003 | Use Alternate Authentication Material: Pass the Ticket | Score: 0.055000
+3. T1003.008 | OS Credential Dumping: /etc/passwd and /etc/shadow | Score: 0.047619
+4. T1110.002 | Brute Force: Password Cracking | Score: 0.037269
+5. T1055.008 | Process Injection: Ptrace System Calls | Score: 0.036839
+Expected technique rank: 1
+
+Query: A permanent __EventFilter was bound to a CommandLineEventConsumer to relaunch the payload.
+Category Type: technical_description
+Technique: Event Triggered Execution: Windows Management Instrumentation Event Subscription
+Query terms: {'permanent', 'payload', 'relaunch', 'commandlineeventconsum', 'bind', 'eventfilter'}
+
+BM25F + BGE — Top 10:
+1. T1546.003 | Event Triggered Execution: Windows Management Instrumentation Event Subscription | Score: 0.037500
+2. T1098.006 | Account Manipulation: Additional Container Cluster Roles | Score: 0.037222
+3. T1546 | Event Triggered Execution | Score: 0.035294
+4. T1564.013 | Hide Artifacts: Bind Mounts | Score: 0.033333
+5. T1546.014 | Event Triggered Execution: Emond | Score: 0.033333
+6. T1546.004 | Event Triggered Execution: Unix Shell Configuration Modification | Score: 0.031579
+7. T1546.005 | Event Triggered Execution: Trap | Score: 0.030000
+8. T1070.010 | Indicator Removal: Relocate Malware | Score: 0.029293
+9. T1548.005 | Abuse Elevation Control Mechanism: Temporary Elevated Cloud Access | Score: 0.028648
+10. T1546.009 | Event Triggered Execution: AppCert DLLs | Score: 0.028571
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1070.010 | Indicator Removal: Relocate Malware | Score: 0.001421
+2. T1546.003 | Event Triggered Execution: Windows Management Instrumentation Event Subscription | Score: 0.000564
+3. T1098.006 | Account Manipulation: Additional Container Cluster Roles | Score: 0.000040
+4. T1546.004 | Event Triggered Execution: Unix Shell Configuration Modification | Score: 0.000039
+5. T1548.005 | Abuse Elevation Control Mechanism: Temporary Elevated Cloud Access | Score: 0.000039
+Expected technique rank: 2
+
+Query: A line beginning */10 * * * * was added to a Linux user's job table to run a shell script.
+Category Type: technical_description
+Technique: Scheduled Task/Job: Cron
+Query terms: {'/10', 'script', 'user', 'shell', 'begin', 'run', 'add', 'table', 'line', 'job', 'linux'}
+
+BM25F + BGE — Top 10:
+1. T1546.004 | Event Triggered Execution: Unix Shell Configuration Modification | Score: 0.058824
+2. T1059.004 | Command and Scripting Interpreter: Unix Shell | Score: 0.058553
+3. T1053.003 | Scheduled Task/Job: Cron | Score: 0.048148
+4. T1053.006 | Scheduled Task/Job: Systemd Timers | Score: 0.046753
+5. T1053.002 | Scheduled Task/Job: At | Score: 0.042143
+6. T1505.003 | Server Software Component: Web Shell | Score: 0.039614
+7. T1037.004 | Boot or Logon Initialization Scripts: RC Scripts | Score: 0.038286
+8. T1036.011 | Masquerading: Overwrite Process Arguments | Score: 0.037143
+9. T1059.001 | Command and Scripting Interpreter: PowerShell | Score: 0.036765
+10. T1037 | Boot or Logon Initialization Scripts | Score: 0.035178
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1059.001 | Command and Scripting Interpreter: PowerShell | Score: 0.012621
+2. T1059.004 | Command and Scripting Interpreter: Unix Shell | Score: 0.010599
+3. T1036.011 | Masquerading: Overwrite Process Arguments | Score: 0.005586
+4. T1546.004 | Event Triggered Execution: Unix Shell Configuration Modification | Score: 0.004019
+5. T1505.003 | Server Software Component: Web Shell | Score: 0.002584
+Expected technique rank: 7
+
+Query: The attacker appended their own public key to /root/.ssh/authorized_keys.
+Category Type: technical_description
+Technique: Account Manipulation: SSH Authorized Keys
+Query terms: {'append', 'attacker', 'authorized_key', 'public', 'key', '/root/.ssh'}
+
+BM25F + BGE — Top 10:
+1. T1098.004 | Account Manipulation: SSH Authorized Keys | Score: 0.062500
+2. T1553.004 | Subvert Trust Controls: Install Root Certificate | Score: 0.045098
+3. T1563.001 | Remote Service Session Hijacking: SSH Hijacking | Score: 0.043386
+4. T1573.002 | Encrypted Channel: Asymmetric Cryptography | Score: 0.041711
+5. T1556.005 | Modify Authentication Process: Reversible Encryption | Score: 0.038520
+6. T1574.011 | Hijack Execution Flow: Services Registry Permissions Weakness | Score: 0.034976
+7. T1556 | Modify Authentication Process | Score: 0.033549
+8. T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Score: 0.033511
+9. T1547.005 | Boot or Logon Autostart Execution: Security Support Provider | Score: 0.030250
+10. T1134.004 | Access Token Manipulation: Parent PID Spoofing | Score: 0.030000
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1098.004 | Account Manipulation: SSH Authorized Keys | Score: 0.062500
+2. T1553.004 | Subvert Trust Controls: Install Root Certificate | Score: 0.045098
+3. T1563.001 | Remote Service Session Hijacking: SSH Hijacking | Score: 0.043386
+4. T1573.002 | Encrypted Channel: Asymmetric Cryptography | Score: 0.041711
+5. T1556.005 | Modify Authentication Process: Reversible Encryption | Score: 0.038520
+Expected technique rank: 1
+
+Query: LD_PRELOAD was set so that a rogue shared object loaded into every new process.
+Category Type: technical_description
+Technique: Hijack Execution Flow: Dynamic Linker Hijacking
+Query terms: {'ld_preload', 'share', 'object', 'load', 'every', 'new', 'into', 'rogue', 'process', 'set'}
+
+BM25F + BGE — Top 10:
+1. T1574.006 | Hijack Execution Flow: Dynamic Linker Hijacking | Score: 0.056863
+2. T1129 | Shared Modules | Score: 0.053801
+3. T1546.009 | Event Triggered Execution: AppCert DLLs | Score: 0.051294
+4. T1055.014 | Process Injection: VDSO Hijacking | Score: 0.048182
+5. T1546.010 | Event Triggered Execution: AppInit DLLs | Score: 0.044664
+6. T1620 | Reflective Code Loading | Score: 0.044057
+7. T1055.001 | Process Injection: Dynamic-link Library Injection | Score: 0.036765
+8. T1546.006 | Event Triggered Execution: LC_LOAD_DYLIB Addition | Score: 0.034250
+9. T1574.012 | Hijack Execution Flow: COR_PROFILER | Score: 0.032000
+10. T1207 | Rogue Domain Controller | Score: 0.031977
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1574.006 | Hijack Execution Flow: Dynamic Linker Hijacking | Score: 0.056863
+2. T1129 | Shared Modules | Score: 0.053801
+3. T1546.009 | Event Triggered Execution: AppCert DLLs | Score: 0.051294
+4. T1055.014 | Process Injection: VDSO Hijacking | Score: 0.048182
+5. T1546.010 | Event Triggered Execution: AppInit DLLs | Score: 0.044664
+Expected technique rank: 1
+
+Query: nltest /domain_trusts was run to list how the Active Directory domains were connected.
+Category Type: technical_description
+Technique: Domain Trust Discovery
+Query terms: {'connect', 'domain', 'directory', 'list', 'run', 'nltest', '/domain_trusts', 'how', 'active'}
+
+BM25F + BGE — Top 10:
+1. T1482 | Domain Trust Discovery | Score: 0.062500
+2. T1003.003 | OS Credential Dumping: NTDS | Score: 0.054342
+3. T1207 | Rogue Domain Controller | Score: 0.050802
+4. T1078.002 | Valid Accounts: Domain Accounts | Score: 0.050000
+5. T1484.002 | Domain or Tenant Policy Modification: Trust Modification | Score: 0.049761
+6. T1087.002 | Account Discovery: Domain Account | Score: 0.048309
+7. T1003.006 | OS Credential Dumping: DCSync | Score: 0.045000
+8. T1136.002 | Create Account: Domain Account | Score: 0.044571
+9. T1069.002 | Permission Groups Discovery: Domain Groups | Score: 0.038333
+10. T1484 | Domain or Tenant Policy Modification | Score: 0.036243
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1482 | Domain Trust Discovery | Score: 0.062500
+2. T1003.003 | OS Credential Dumping: NTDS | Score: 0.054342
+3. T1207 | Rogue Domain Controller | Score: 0.050802
+4. T1078.002 | Valid Accounts: Domain Accounts | Score: 0.050000
+5. T1484.002 | Domain or Tenant Policy Modification: Trust Modification | Score: 0.049761
+Expected technique rank: 1
+
+Query: The spyware watched for anything the user copied and pasted, such as wallet addresses.
+Category Type: paraphrased_behavior
+Technique: Clipboard Data
+Query terms: {'wallet', 'user', 'copy', 'address', 'paste', 'watch', 'spyware', 'anything'}
+
+BM25F + BGE — Top 10:
+1. T1204.004 | User Execution: Malicious Copy and Paste | Score: 0.062500
+2. T1204 | User Execution | Score: 0.040404
+3. T1027.005 | Obfuscated Files or Information: Indicator Removal from Tools | Score: 0.035294
+4. T1657 | Financial Theft | Score: 0.033333
+5. T1027 | Obfuscated Files or Information | Score: 0.031717
+6. T1597.002 | Search Closed Sources: Purchase Technical Data | Score: 0.031579
+7. T1087.003 | Account Discovery: Email Account | Score: 0.031031
+8. T1608.005 | Stage Capabilities: Link Target | Score: 0.029947
+9. T1217 | Browser Information Discovery | Score: 0.029821
+10. T1070 | Indicator Removal | Score: 0.028387
+Expected technique rank: 13
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1204.004 | User Execution: Malicious Copy and Paste | Score: 0.062500
+2. T1204 | User Execution | Score: 0.040404
+3. T1027.005 | Obfuscated Files or Information: Indicator Removal from Tools | Score: 0.035294
+4. T1657 | Financial Theft | Score: 0.033333
+5. T1027 | Obfuscated Files or Information | Score: 0.031717
+Expected technique rank: 13
+
+Query: The implant secretly switched on the microphone to listen in on the room.
+Category Type: paraphrased_behavior
+Technique: Audio Capture
+Query terms: {'listen', 'microphone', 'room', 'implant', 'switch', 'secretly'}
+
+BM25F + BGE — Top 10:
+1. T1123 | Audio Capture | Score: 0.056579
+2. T1497.002 | Virtualization/Sandbox Evasion: User Activity Based Checks | Score: 0.042088
+3. T1497 | Virtualization/Sandbox Evasion | Score: 0.039385
+4. T1497.001 | Virtualization/Sandbox Evasion: System Checks | Score: 0.037516
+5. T1683.002 | Generate Content: Audio-Visual Content | Score: 0.037500
+6. T1566.004 | Phishing: Spearphishing Voice | Score: 0.035294
+7. T1600.002 | Weaken Encryption: Disable Crypto Hardware | Score: 0.035264
+8. T1525 | Implant Internal Image | Score: 0.034641
+9. T1598.004 | Phishing for Information: Spearphishing Voice | Score: 0.033333
+10. T1601.001 | Modify System Image: Patch System Image | Score: 0.031801
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1497.002 | Virtualization/Sandbox Evasion: User Activity Based Checks | Score: 0.019734
+2. T1497 | Virtualization/Sandbox Evasion | Score: 0.016897
+3. T1497.001 | Virtualization/Sandbox Evasion: System Checks | Score: 0.013731
+4. T1566.004 | Phishing: Spearphishing Voice | Score: 0.010701
+5. T1525 | Implant Internal Image | Score: 0.001008
+Expected technique rank: 6
+
+Query: Attackers turned on the victim's webcam to watch them.
+Category Type: paraphrased_behavior
+Technique: Video Capture
+Query terms: {'webcam', 'victim', 'attacker', 'turn', 'watch'}
+
+BM25F + BGE — Top 10:
+1. T1125 | Video Capture | Score: 0.062500
+2. T1123 | Audio Capture | Score: 0.048309
+3. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.042841
+4. T1590 | Gather Victim Network Information | Score: 0.041103
+5. T1592.002 | Gather Victim Host Information: Software | Score: 0.040256
+6. T1592 | Gather Victim Host Information | Score: 0.039773
+7. T1590.006 | Gather Victim Network Information: Network Security Appliances | Score: 0.039098
+8. T1594 | Search Victim-Owned Websites | Score: 0.035714
+9. T1608.007 | Stage Capabilities: AI Result Poisoning | Score: 0.035338
+10. T1683.002 | Generate Content: Audio-Visual Content | Score: 0.033333
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1590.006 | Gather Victim Network Information: Network Security Appliances | Score: 0.003807
+2. T1125 | Video Capture | Score: 0.003796
+3. T1590 | Gather Victim Network Information | Score: 0.002962
+4. T1123 | Audio Capture | Score: 0.002436
+5. T1592 | Gather Victim Host Information | Score: 0.001253
+Expected technique rank: 2
+
+Query: A hidden component recorded every key the victim pressed, including their passwords.
+Category Type: paraphrased_behavior
+Technique: Input Capture: Keylogging
+Query terms: {'every', 'include', 'hide', 'victim', 'press', 'password', 'key', 'component', 'record'}
+
+BM25F + BGE — Top 10:
+1. T1555.002 | Credentials from Password Stores: Securityd Memory | Score: 0.050000
+2. T1564.005 | Hide Artifacts: Hidden File System | Score: 0.049495
+3. T1564.003 | Hide Artifacts: Hidden Window | Score: 0.040256
+4. T1697 | Steal Application Specific Passwords | Score: 0.036673
+5. T1110 | Brute Force | Score: 0.034598
+6. T1552 | Unsecured Credentials | Score: 0.034572
+7. T1556.002 | Modify Authentication Process: Password Filter DLL | Score: 0.034056
+8. T1560 | Archive Collected Data | Score: 0.033205
+9. T1564.002 | Hide Artifacts: Hidden Users | Score: 0.032500
+10. T1201 | Password Policy Discovery | Score: 0.031823
+Expected technique rank: 20
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1555.002 | Credentials from Password Stores: Securityd Memory | Score: 0.050000
+2. T1564.005 | Hide Artifacts: Hidden File System | Score: 0.049495
+3. T1564.003 | Hide Artifacts: Hidden Window | Score: 0.040256
+4. T1697 | Steal Application Specific Passwords | Score: 0.036673
+5. T1110 | Brute Force | Score: 0.034598
+Expected technique rank: 20
+
+Query: The intruder signed in to the company's mail server and downloaded executives' messages.
+Category Type: paraphrased_behavior
+Technique: Email Collection: Remote Email Collection
+Query terms: {'server', 'message', 'intruder', 'company', 'mail', 'download', 'executive', 'sign'}
+
+BM25F + BGE — Top 10:
+1. T1667 | Email Bombing | Score: 0.050794
+2. T1114 | Email Collection | Score: 0.045833
+3. T1137.005 | Office Application Startup: Outlook Rules | Score: 0.040752
+4. T1505.002 | Server Software Component: Transport Agent | Score: 0.039579
+5. T1114.003 | Email Collection: Email Forwarding Rule | Score: 0.035355
+6. T1087.003 | Account Discovery: Email Account | Score: 0.035294
+7. T1098.002 | Account Manipulation: Additional Email Delegate Permissions | Score: 0.035111
+8. T1566 | Phishing | Score: 0.033298
+9. T1114.002 | Email Collection: Remote Email Collection | Score: 0.032899
+10. T1564.008 | Hide Artifacts: Email Hiding Rules | Score: 0.031685
+Expected technique rank: 9
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1505.002 | Server Software Component: Transport Agent | Score: 0.003037
+2. T1114.003 | Email Collection: Email Forwarding Rule | Score: 0.001373
+3. T1566 | Phishing | Score: 0.001080
+4. T1667 | Email Bombing | Score: 0.000903
+5. T1114 | Email Collection | Score: 0.000840
+Expected technique rank: 7
+
+Query: After running their tools, the attackers removed them from disk to cover their tracks.
+Category Type: paraphrased_behavior
+Technique: Indicator Removal: File Deletion
+Query terms: {'from', 'tool', 'after', 'track', 'attacker', 'remove', 'run', 'cover', 'disk'}
+
+BM25F + BGE — Top 10:
+1. T1027.005 | Obfuscated Files or Information: Indicator Removal from Tools | Score: 0.055294
+2. T1485 | Data Destruction | Score: 0.048246
+3. T1070.003 | Indicator Removal: Clear Command History | Score: 0.045690
+4. T1561.001 | Disk Wipe: Disk Content Wipe | Score: 0.044444
+5. T1070.004 | Indicator Removal: File Deletion | Score: 0.040625
+6. T1561 | Disk Wipe | Score: 0.039394
+7. T1578.003 | Modify Cloud Compute Infrastructure: Delete Cloud Instance | Score: 0.037269
+8. T1490 | Inhibit System Recovery | Score: 0.033960
+9. T1070.009 | Indicator Removal: Clear Persistence | Score: 0.032333
+10. T1070 | Indicator Removal | Score: 0.032275
+Expected technique rank: 5
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1070.004 | Indicator Removal: File Deletion | Score: 0.058271
+2. T1485 | Data Destruction | Score: 0.009255
+3. T1027.005 | Obfuscated Files or Information: Indicator Removal from Tools | Score: 0.004632
+4. T1561 | Disk Wipe | Score: 0.003248
+5. T1070.003 | Indicator Removal: Clear Command History | Score: 0.001841
+Expected technique rank: 1
+
+Query: Just before encrypting data, they shut off the database and backup programs running in the background.
+Category Type: paraphrased_behavior
+Technique: Service Stop
+Query terms: {'before', 'program', 'database', 'datum', 'encrypt', 'run', 'backup', 'background', 'shut'}
+
+BM25F + BGE — Top 10:
+1. T1490 | Inhibit System Recovery | Score: 0.056579
+2. T1560.001 | Archive Collected Data: Archive via Utility | Score: 0.055556
+3. T1486 | Data Encrypted for Impact | Score: 0.046405
+4. T1560 | Archive Collected Data | Score: 0.044280
+5. T1560.002 | Archive Collected Data: Archive via Library | Score: 0.036905
+6. T1653 | Power Settings | Score: 0.035038
+7. T1485 | Data Destruction | Score: 0.034301
+8. T1027.004 | Obfuscated Files or Information: Compile After Delivery | Score: 0.033511
+9. T1197 | BITS Jobs | Score: 0.032225
+10. T1027.013 | Obfuscated Files or Information: Encrypted/Encoded File | Score: 0.029565
+Expected technique rank: 65
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1486 | Data Encrypted for Impact | Score: 0.028100
+2. T1485 | Data Destruction | Score: 0.027699
+3. T1560.002 | Archive Collected Data: Archive via Library | Score: 0.019901
+4. T1560 | Archive Collected Data | Score: 0.017666
+5. T1560.001 | Archive Collected Data: Archive via Utility | Score: 0.016016
+Expected technique rank: None
+
+Query: The malware forced the machines to restart so that employees lost access.
+Category Type: paraphrased_behavior
+Technique: System Shutdown/Reboot
+Query terms: {'lose', 'access', 'malware', 'machine', 'employee', 'restart', 'force'}
+
+BM25F + BGE — Top 10:
+1. T1653 | Power Settings | Score: 0.050109
+2. T1499.004 | Endpoint Denial of Service: Application or System Exploitation | Score: 0.047619
+3. T1529 | System Shutdown/Reboot | Score: 0.046964
+4. T1578.004 | Modify Cloud Compute Infrastructure: Revert Cloud Instance | Score: 0.043077
+5. T1531 | Account Access Removal | Score: 0.039081
+6. T1091 | Replication Through Removable Media | Score: 0.038793
+7. T1547.007 | Boot or Logon Autostart Execution: Re-opened Applications | Score: 0.037273
+8. T1588.001 | Obtain Capabilities: Malware | Score: 0.035355
+9. T1568 | Dynamic Resolution | Score: 0.031122
+10. T1583.008 | Acquire Infrastructure: Malvertising | Score: 0.030326
+Expected technique rank: 3
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1529 | System Shutdown/Reboot | Score: 0.027995
+2. T1091 | Replication Through Removable Media | Score: 0.010855
+3. T1531 | Account Access Removal | Score: 0.009278
+4. T1499.004 | Endpoint Denial of Service: Application or System Exploitation | Score: 0.009029
+5. T1568 | Dynamic Resolution | Score: 0.006919
+Expected technique rank: 1
+
+Query: The threat actor exploited an unpatched vulnerability in the organization's internet-facing web application.
+Category Type: incident_report_language
+Technique: Exploit Public-Facing Application
+Query terms: {'unpatched', 'internet', 'organization', 'application', 'web', 'threat', 'face', 'exploit', 'vulnerability', 'actor'}
+
+BM25F + BGE — Top 10:
+1. T1190 | Exploit Public-Facing Application | Score: 0.055000
+2. T1203 | Exploitation for Client Execution | Score: 0.052632
+3. T1211 | Exploitation for Stealth | Score: 0.050000
+4. T1587.004 | Develop Capabilities: Exploits | Score: 0.043939
+5. T1681 | Search Threat Vendor Data | Score: 0.043860
+6. T1687 | Exploitation for Defense Impairment | Score: 0.039683
+7. T1588.005 | Obtain Capabilities: Exploits | Score: 0.039614
+8. T1210 | Exploitation of Remote Services | Score: 0.038889
+9. T1496.003 | Resource Hijacking: SMS Pumping | Score: 0.037892
+10. T1588.006 | Obtain Capabilities: Vulnerabilities | Score: 0.037852
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1587.004 | Develop Capabilities: Exploits | Score: 0.079932
+2. T1190 | Exploit Public-Facing Application | Score: 0.010631
+3. T1681 | Search Threat Vendor Data | Score: 0.008805
+4. T1496.003 | Resource Hijacking: SMS Pumping | Score: 0.005951
+5. T1588.006 | Obtain Capabilities: Vulnerabilities | Score: 0.002787
+Expected technique rank: 2
+
+Query: Recipients were sent messages urging them to click a URL that led to a fake document download.
+Category Type: incident_report_language
+Technique: Phishing: Spearphishing Link
+Query terms: {'message', 'lead', 'document', 'fake', 'download', 'click', 'urge', 'send', 'recipient', 'url'}
+
+BM25F + BGE — Top 10:
+1. T1598.003 | Phishing for Information: Spearphishing Link | Score: 0.050794
+2. T1566.002 | Phishing: Spearphishing Link | Score: 0.050627
+3. T1684.002 | Social Engineering: Email Spoofing | Score: 0.049265
+4. T1667 | Email Bombing | Score: 0.048197
+5. T1598.002 | Phishing for Information: Spearphishing Attachment | Score: 0.046087
+6. T1204.001 | User Execution: Malicious Link | Score: 0.043182
+7. T1566 | Phishing | Score: 0.041176
+8. T1598.001 | Phishing for Information: Spearphishing Service | Score: 0.039815
+9. T1598 | Phishing for Information | Score: 0.039385
+10. T1683.001 | Generate Content: Written Content | Score: 0.037681
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1204.001 | User Execution: Malicious Link | Score: 0.068055
+2. T1566.002 | Phishing: Spearphishing Link | Score: 0.014988
+3. T1598.003 | Phishing for Information: Spearphishing Link | Score: 0.007845
+4. T1598.001 | Phishing for Information: Spearphishing Service | Score: 0.004761
+5. T1598.002 | Phishing for Information: Spearphishing Attachment | Score: 0.004409
+Expected technique rank: 2
+
+Query: Responders observed that the intruders installed AnyDesk on several servers to retain hands-on control.
+Category Type: incident_report_language
+Technique: Remote Access Tools: Remote Desktop Software
+Query terms: {'observe', 'instal', 'server', 'intruder', 'control', 'responder', 'retain', 'several', 'hand', 'anydesk'}
+
+BM25F + BGE — Top 10:
+1. T1583.004 | Acquire Infrastructure: Server | Score: 0.045050
+2. T1210 | Exploitation of Remote Services | Score: 0.039773
+3. T1102.003 | Web Service: One-Way Communication | Score: 0.039126
+4. T1219.002 | Remote Access Tools: Remote Desktop Software | Score: 0.033874
+5. T1685 | Disable or Modify Tools | Score: 0.033333
+6. T1102.002 | Web Service: Bidirectional Communication | Score: 0.033179
+7. T1102.001 | Web Service: Dead Drop Resolver | Score: 0.031633
+8. T1568 | Dynamic Resolution | Score: 0.031349
+9. T1584.004 | Compromise Infrastructure: Server | Score: 0.030124
+10. T1205.002 | Traffic Signaling: Socket Filters | Score: 0.028718
+Expected technique rank: 4
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1219.002 | Remote Access Tools: Remote Desktop Software | Score: 0.020260
+2. T1102.003 | Web Service: One-Way Communication | Score: 0.004805
+3. T1583.004 | Acquire Infrastructure: Server | Score: 0.001488
+4. T1685 | Disable or Modify Tools | Score: 0.001116
+5. T1210 | Exploitation of Remote Services | Score: 0.000891
+Expected technique rank: 1
+
+Query: The actor used PsExec to run the ransomware binary across the domain.
+Category Type: incident_report_language
+Technique: System Services: Service Execution
+Query terms: {'use', 'domain', 'psexec', 'run', 'binary', 'across', 'ransomware', 'actor'}
+
+BM25F + BGE — Top 10:
+1. T1036.003 | Masquerading: Rename Legitimate Utilities | Score: 0.052273
+2. T1574.010 | Hijack Execution Flow: Services File Permissions Weakness | Score: 0.048970
+3. T1574.014 | Hijack Execution Flow: AppDomainManager | Score: 0.048182
+4. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.047059
+5. T1218.011 | System Binary Proxy Execution: Rundll32 | Score: 0.046389
+6. T1218.002 | System Binary Proxy Execution: Control Panel | Score: 0.036812
+7. T1546.013 | Event Triggered Execution: PowerShell Profile | Score: 0.032418
+8. T1588.002 | Obtain Capabilities: Tool | Score: 0.030588
+9. T1204.005 | User Execution: Malicious Library | Score: 0.030479
+10. T1218.007 | System Binary Proxy Execution: Msiexec | Score: 0.028396
+Expected technique rank: 22
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1036.003 | Masquerading: Rename Legitimate Utilities | Score: 0.052273
+2. T1574.010 | Hijack Execution Flow: Services File Permissions Weakness | Score: 0.048970
+3. T1574.014 | Hijack Execution Flow: AppDomainManager | Score: 0.048182
+4. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.047059
+5. T1218.011 | System Binary Proxy Execution: Rundll32 | Score: 0.046389
+Expected technique rank: 22
+
+Query: Initial access was traced to the company's exposed VPN gateway, which accepted logins without a second factor.
+Category Type: incident_report_language
+Technique: External Remote Services
+Query terms: {'trace', 'which', 'initial', 'company', 'access', 'gateway', 'second', 'expose', 'vpn', 'factor', 'accept', 'without', 'login'}
+
+BM25F + BGE — Top 10:
+1. T1056.003 | Input Capture: Web Portal Capture | Score: 0.059722
+2. T1133 | External Remote Services | Score: 0.055108
+3. T1621 | Multi-Factor Authentication Request Generation | Score: 0.048077
+4. T1078 | Valid Accounts | Score: 0.046105
+5. T1199 | Trusted Relationship | Score: 0.040113
+6. T1650 | Acquire Access | Score: 0.036571
+7. T1021 | Remote Services | Score: 0.033566
+8. T1669 | Wi-Fi Networks | Score: 0.033125
+9. T1550.001 | Use Alternate Authentication Material: Application Access Token | Score: 0.032817
+10. T1190 | Exploit Public-Facing Application | Score: 0.032273
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1133 | External Remote Services | Score: 0.056993
+2. T1190 | Exploit Public-Facing Application | Score: 0.033997
+3. T1199 | Trusted Relationship | Score: 0.018968
+4. T1669 | Wi-Fi Networks | Score: 0.014626
+5. T1078 | Valid Accounts | Score: 0.014260
+Expected technique rank: 1
+
+Query: The operators ran Chisel to wrap their RDP traffic inside an HTTP connection to an external server.
+Category Type: incident_report_language
+Technique: Protocol Tunneling
+Query terms: {'server', 'traffic', 'operator', 'run', 'rdp', 'http', 'wrap', 'chisel', 'inside', 'external', 'connection'}
+
+BM25F + BGE — Top 10:
+1. T1505.004 | Server Software Component: IIS Components | Score: 0.048571
+2. T1090.002 | Proxy: External Proxy | Score: 0.048529
+3. T1567.004 | Exfiltration Over Web Service: Exfiltration Over Webhook | Score: 0.043590
+4. T1102.002 | Web Service: Bidirectional Communication | Score: 0.043561
+5. T1567 | Exfiltration Over Web Service | Score: 0.041851
+6. T1090.001 | Proxy: Internal Proxy | Score: 0.038871
+7. T1102 | Web Service | Score: 0.037733
+8. T1563 | Remote Service Session Hijacking | Score: 0.037198
+9. T1090.004 | Proxy: Domain Fronting | Score: 0.036813
+10. T1563.002 | Remote Service Session Hijacking: RDP Hijacking | Score: 0.035765
+Expected technique rank: 96
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1563.002 | Remote Service Session Hijacking: RDP Hijacking | Score: 0.001893
+2. T1102 | Web Service | Score: 0.001542
+3. T1090.002 | Proxy: External Proxy | Score: 0.001523
+4. T1090.001 | Proxy: Internal Proxy | Score: 0.001082
+5. T1090.004 | Proxy: Domain Fronting | Score: 0.001068
+Expected technique rank: None
+
+Query: The adversary looked for folders that other computers were offering over the network.
+Category Type: abstract_behavior
+Technique: Network Share Discovery
+Query terms: {'offer', 'network', 'computer', 'folder', 'adversary', 'over', 'look'}
+
+BM25F + BGE — Top 10:
+1. T1135 | Network Share Discovery | Score: 0.062500
+2. T1039 | Data from Network Shared Drive | Score: 0.043137
+3. T1049 | System Network Connections Discovery | Score: 0.036723
+4. T1083 | File and Directory Discovery | Score: 0.033212
+5. T1005 | Data from Local System | Score: 0.031266
+6. T1557.003 | Adversary-in-the-Middle: DHCP Spoofing | Score: 0.030556
+7. T1016.002 | System Network Configuration Discovery: Wi-Fi Discovery | Score: 0.030532
+8. T1557.004 | Adversary-in-the-Middle: Evil Twin | Score: 0.029283
+9. T1552.003 | Unsecured Credentials: Shell History | Score: 0.028636
+10. T1650 | Acquire Access | Score: 0.027693
+Expected technique rank: 1
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1135 | Network Share Discovery | Score: 0.062500
+2. T1039 | Data from Network Shared Drive | Score: 0.043137
+3. T1049 | System Network Connections Discovery | Score: 0.036723
+4. T1083 | File and Directory Discovery | Score: 0.033212
+5. T1005 | Data from Local System | Score: 0.031266
+Expected technique rank: 1
+
+Query: The intruder examined which communications the host currently had open with other systems.
+Category Type: abstract_behavior
+Technique: System Network Connections Discovery
+Query terms: {'examine', 'which', 'intruder', 'currently', 'host', 'open', 'system', 'communication'}
+
+BM25F + BGE — Top 10:
+1. T1092 | Communication Through Removable Media | Score: 0.055108
+2. T1049 | System Network Connections Discovery | Score: 0.050000
+3. T1016.002 | System Network Configuration Discovery: Wi-Fi Discovery | Score: 0.039100
+4. T1592.003 | Gather Victim Host Information: Firmware | Score: 0.038462
+5. T1016.001 | System Network Configuration Discovery: Internet Connection Discovery | Score: 0.036203
+6. T1018 | Remote System Discovery | Score: 0.036190
+7. T1592 | Gather Victim Host Information | Score: 0.036000
+8. T1102.002 | Web Service: Bidirectional Communication | Score: 0.035417
+9. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.035178
+10. T1205.001 | Traffic Signaling: Port Knocking | Score: 0.035169
+Expected technique rank: 2
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1018 | Remote System Discovery | Score: 0.016505
+2. T1049 | System Network Connections Discovery | Score: 0.009138
+3. T1102.002 | Web Service: Bidirectional Communication | Score: 0.005618
+4. T1092 | Communication Through Removable Media | Score: 0.005447
+5. T1016.002 | System Network Configuration Discovery: Wi-Fi Discovery | Score: 0.002489
+Expected technique rank: 2
+
+Query: The adversary set up a process that gathered material of interest without anyone operating it by hand.
+Category Type: abstract_behavior
+Technique: Automated Collection
+Query terms: {'material', 'interest', 'without', 'anyone', 'operate', 'adversary', 'gather', 'process', 'hand', 'set'}
+
+BM25F + BGE — Top 10:
+1. T1025 | Data from Removable Media | Score: 0.044048
+2. T1187 | Forced Authentication | Score: 0.040351
+3. T1005 | Data from Local System | Score: 0.039234
+4. T1057 | Process Discovery | Score: 0.038833
+5. T1055.012 | Process Injection: Process Hollowing | Score: 0.036641
+6. T1055.013 | Process Injection: Process Doppelgänging | Score: 0.032917
+7. T1055 | Process Injection | Score: 0.031342
+8. T1020 | Automated Exfiltration | Score: 0.030447
+9. T1134.002 | Access Token Manipulation: Create Process with Token | Score: 0.029870
+10. T1565 | Data Manipulation | Score: 0.027274
+Expected technique rank: 39
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1020 | Automated Exfiltration | Score: 0.073916
+2. T1005 | Data from Local System | Score: 0.023028
+3. T1025 | Data from Removable Media | Score: 0.013343
+4. T1187 | Forced Authentication | Score: 0.009523
+5. T1057 | Process Discovery | Score: 0.008348
+Expected technique rank: None
+
+Query: The attacker consumed the victim's computing capacity for their own financial benefit.
+Category Type: abstract_behavior
+Technique: Resource Hijacking
+Query terms: {'capacity', 'victim', 'computing', 'benefit', 'attacker', 'consume', 'financial'}
+
+BM25F + BGE — Top 10:
+1. T1657 | Financial Theft | Score: 0.062500
+2. T1608.007 | Stage Capabilities: AI Result Poisoning | Score: 0.050802
+3. T1496.001 | Resource Hijacking: Compute Hijacking | Score: 0.042903
+4. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.040928
+5. T1597.002 | Search Closed Sources: Purchase Technical Data | Score: 0.036642
+6. T1496.002 | Resource Hijacking: Bandwidth Hijacking | Score: 0.036176
+7. T1574 | Hijack Execution Flow | Score: 0.033333
+8. T1578.005 | Modify Cloud Compute Infrastructure: Modify Cloud Compute Configurations | Score: 0.031293
+9. T1496.004 | Resource Hijacking: Cloud Service Hijacking | Score: 0.030428
+10. T1574.005 | Hijack Execution Flow: Executable Installer File Permissions Weakness | Score: 0.028571
+Expected technique rank: 38
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1657 | Financial Theft | Score: 0.062500
+2. T1608.007 | Stage Capabilities: AI Result Poisoning | Score: 0.050802
+3. T1496.001 | Resource Hijacking: Compute Hijacking | Score: 0.042903
+4. T1592.001 | Gather Victim Host Information: Hardware | Score: 0.040928
+5. T1597.002 | Search Closed Sources: Purchase Technical Data | Score: 0.036642
+Expected technique rank: 38
+
+Query: The adversary altered the operating system's central configuration database to change how it behaved.
+Category Type: abstract_behavior
+Technique: Modify Registry
+Query terms: {'central', 'database', 'behave', 'change', 'alter', 'operating', 'adversary', 'how', 'configuration', 'system'}
+
+BM25F + BGE — Top 10:
+1. T1601.001 | Modify System Image: Patch System Image | Score: 0.055682
+2. T1601 | Modify System Image | Score: 0.054342
+3. T1484 | Domain or Tenant Policy Modification | Score: 0.050000
+4. T1601.002 | Modify System Image: Downgrade System Image | Score: 0.046667
+5. T1565.002 | Data Manipulation: Transmitted Data Manipulation | Score: 0.039037
+6. T1565.003 | Data Manipulation: Runtime Data Manipulation | Score: 0.038828
+7. T1578.005 | Modify Cloud Compute Infrastructure: Modify Cloud Compute Configurations | Score: 0.033100
+8. T1574 | Hijack Execution Flow | Score: 0.027883
+9. T1565 | Data Manipulation | Score: 0.027217
+10. T1565.001 | Data Manipulation: Stored Data Manipulation | Score: 0.026713
+Expected technique rank: 51
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1601 | Modify System Image | Score: 0.047169
+2. T1601.001 | Modify System Image: Patch System Image | Score: 0.034595
+3. T1484 | Domain or Tenant Policy Modification | Score: 0.013682
+4. T1565.003 | Data Manipulation: Runtime Data Manipulation | Score: 0.009110
+5. T1565.002 | Data Manipulation: Transmitted Data Manipulation | Score: 0.008159
+Expected technique rank: None
+
+Query: The loader started svchost.exe suspended, swapped out its code for the payload, and resumed it.
+Category Type: multi_concept
+Technique: Process Injection: Process Hollowing
+Query terms: {'swap', 'suspend', 'svchost.exe', 'code', 'payload', 'resume', 'loader', 'start'}
+
+BM25F + BGE — Top 10:
+1. T1620 | Reflective Code Loading | Score: 0.052315
+2. T1574.004 | Hijack Execution Flow: Dylib Hijacking | Score: 0.045833
+3. T1129 | Shared Modules | Score: 0.044444
+4. T1027.004 | Obfuscated Files or Information: Compile After Delivery | Score: 0.041905
+5. T1027.008 | Obfuscated Files or Information: Stripped Payloads | Score: 0.036870
+6. T1055.003 | Process Injection: Thread Execution Hijacking | Score: 0.035345
+7. T1546.006 | Event Triggered Execution: LC_LOAD_DYLIB Addition | Score: 0.035294
+8. T1574.013 | Hijack Execution Flow: KernelCallbackTable | Score: 0.035256
+9. T1574.006 | Hijack Execution Flow: Dynamic Linker Hijacking | Score: 0.034338
+10. T1127.001 | Trusted Developer Utilities Proxy Execution: MSBuild | Score: 0.033125
+Expected technique rank: 16
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1027.008 | Obfuscated Files or Information: Stripped Payloads | Score: 0.021522
+2. T1620 | Reflective Code Loading | Score: 0.005776
+3. T1027.004 | Obfuscated Files or Information: Compile After Delivery | Score: 0.003710
+4. T1129 | Shared Modules | Score: 0.003227
+5. T1574.013 | Hijack Execution Flow: KernelCallbackTable | Score: 0.002786
+Expected technique rank: None
+
+Query: After extracting a Kerberos ticket from memory, the operator injected it to open a file server as that user.
+Category Type: multi_concept
+Technique: Use Alternate Authentication Material: Pass the Ticket
+Query terms: {'from', 'server', 'after', 'ticket', 'user', 'operator', 'file', 'memory', 'inject', 'extract', 'kerberos', 'open'}
+
+BM25F + BGE — Top 10:
+1. T1558.005 | Steal or Forge Kerberos Tickets: Ccache Files | Score: 0.062500
+2. T1558 | Steal or Forge Kerberos Tickets | Score: 0.058824
+3. T1558.003 | Steal or Forge Kerberos Tickets: Kerberoasting | Score: 0.053333
+4. T1558.002 | Steal or Forge Kerberos Tickets: Silver Ticket | Score: 0.048970
+5. T1558.001 | Steal or Forge Kerberos Tickets: Golden Ticket | Score: 0.048182
+6. T1550.003 | Use Alternate Authentication Material: Pass the Ticket | Score: 0.047140
+7. T1558.004 | Steal or Forge Kerberos Tickets: AS-REP Roasting | Score: 0.046320
+8. T1055.009 | Process Injection: Proc Memory | Score: 0.035111
+9. T1546.004 | Event Triggered Execution: Unix Shell Configuration Modification | Score: 0.032310
+10. T1055.014 | Process Injection: VDSO Hijacking | Score: 0.030811
+Expected technique rank: 6
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1558.005 | Steal or Forge Kerberos Tickets: Ccache Files | Score: 0.062500
+2. T1558 | Steal or Forge Kerberos Tickets | Score: 0.058824
+3. T1558.003 | Steal or Forge Kerberos Tickets: Kerberoasting | Score: 0.053333
+4. T1558.002 | Steal or Forge Kerberos Tickets: Silver Ticket | Score: 0.048970
+5. T1558.001 | Steal or Forge Kerberos Tickets: Golden Ticket | Score: 0.048182
+Expected technique rank: 6
+
+Query: The victim opened the emailed spreadsheet and enabled macros, which then fetched a second program.
+Category Type: multi_concept
+Technique: User Execution: Malicious File
+Query terms: {'which', 'spreadsheet', 'email', 'victim', 'second', 'program', 'enable', 'open', 'fetch', 'macro'}
+
+BM25F + BGE — Top 10:
+1. T1114.003 | Email Collection: Email Forwarding Rule | Score: 0.054891
+2. T1684.002 | Social Engineering: Email Spoofing | Score: 0.047126
+3. T1137.005 | Office Application Startup: Outlook Rules | Score: 0.038348
+4. T1586.002 | Compromise Accounts: Email Accounts | Score: 0.037121
+5. T1114 | Email Collection | Score: 0.036905
+6. T1667 | Email Bombing | Score: 0.036557
+7. T1137.001 | Office Application Startup: Office Template Macros | Score: 0.034975
+8. T1114.002 | Email Collection: Remote Email Collection | Score: 0.034912
+9. T1589.002 | Gather Victim Identity Information: Email Addresses | Score: 0.034848
+10. T1204.004 | User Execution: Malicious Copy and Paste | Score: 0.032688
+Expected technique rank: 41
+
+BM25F + BGE + Cross-Encoder — Top 5:
+1. T1114.003 | Email Collection: Email Forwarding Rule | Score: 0.054891
+2. T1684.002 | Social Engineering: Email Spoofing | Score: 0.047126
+3. T1137.005 | Office Application Startup: Outlook Rules | Score: 0.038348
+4. T1586.002 | Compromise Accounts: Email Accounts | Score: 0.037121
+5. T1114 | Email Collection | Score: 0.036905
+Expected technique rank: 41
+
+==================================================
+DEVELOPMENT RESULTS
+==================================================
+Overall: {'top_1': 0.325, 'top_5': 0.525, 'mrr': 0.4099547498667217, 'query_count': 40}
+By Category: {'abstract_behavior': {'top_1': 0.5555555555555556, 'top_5': 0.7777777777777778, 'mrr': 0.6211528429838289, 'query_count': 9}, 'incident_report_language': {'top_1': 0.0, 'top_5': 0.5, 'mrr': 0.125, 'query_count': 2}, 'multi_concept': {'top_1': 0.0, 'top_5': 0.5, 'mrr': 0.125, 'query_count': 2}, 'paraphrased_behavior': {'top_1': 0.21428571428571427, 'top_5': 0.35714285714285715, 'mrr': 0.29699546485260775, 'query_count': 14}, 'technical_description': {'top_1': 0.38461538461538464, 'top_5': 0.5384615384615384, 'mrr': 0.4730675307598383, 'query_count': 13}}
+Macro Category: {'top_1': 0.2308913308913309, 'top_5': 0.5346764346764347, 'mrr': 0.328243167719255}
+
+==================================================
+VALIDATION RESULTS
+==================================================
+Overall: {'top_1': 0.3, 'top_5': 0.5, 'mrr': 0.43362659804893433, 'query_count': 30}
+By Category: {'abstract_behavior': {'top_1': 0.2, 'top_5': 0.4, 'mrr': 0.30526315789473685, 'query_count': 5}, 'incident_report_language': {'top_1': 0.3333333333333333, 'top_5': 0.6666666666666666, 'mrr': 0.5075757575757576, 'query_count': 6}, 'multi_concept': {'top_1': 0.0, 'top_5': 0.0, 'mrr': 0.06368563685636856, 'query_count': 3}, 'paraphrased_behavior': {'top_1': 0.25, 'top_5': 0.375, 'mrr': 0.36705586080586083, 'query_count': 8}, 'technical_description': {'top_1': 0.5, 'top_5': 0.75, 'mrr': 0.6636904761904762, 'query_count': 8}}
+Macro Category: {'top_1': 0.25666666666666665, 'top_5': 0.4383333333333333, 'mrr': 0.38145417786464}
+
+EXACT vs PARENT-LEVEL
+development  hybrid    exact   top1=15.0%  top5=57.5%  top10=70.0%
+development  hybrid    parent  top1=25.0%  top5=65.0%  top10=77.5%
+development  reranked  exact   top1=32.5%  top5=52.5%  top10=70.0%
+development  reranked  parent  top1=40.0%  top5=60.0%  top10=77.5%
+validation   hybrid    exact   top1=33.3%  top5=60.0%  top10=66.7%
+validation   hybrid    parent  top1=33.3%  top5=66.7%  top10=76.7%
+validation   reranked  exact   top1=30.0%  top5=50.0%  top10=66.7%
+validation   reranked  parent  top1=30.0%  top5=60.0%  top10=76.7%
+
+--- Reranker Statistics ---
+Cache Hits:       0
+Cache Misses:     700
+Inference Count:  700
+Inference Calls:  70
+Inference Time:   197.80 seconds
+
+CONDITIONAL RERANKING DIAGNOSTICS
+==================================================
+Conditional Agrements:       28
+Conditional Changes:         42
+Corrections:        12
+Regressions:        6
+Unchanged correct:  10
+Unchanged errors:   42
+No predictions:     0
+Correction rate: 66.67%
+Regression rate: 33.33%
+
+Net improvement:    +6
+
+================================================================================
+PER-QUERY CONDITIONAL RERANKING DIAGNOSTICS
+================================================================================
+
+Intervention 1
+------------------------------------------------------------
+Query: The intruder harvested stored sign-in secrets from the operating system after gaining admin rights.
+Category: paraphrased_behavior
+Expected Technique: T1003
+WRRF Top-1: T1552
+CE Top-1: T1555
+Expected Rank: 11 -> None
+Outcome: STILL_WRONG
+
+Intervention 2
+------------------------------------------------------------
+Query: The attacker pulled together a roster of who has a login on the machine.
+Category: paraphrased_behavior
+Expected Technique: T1087
+WRRF Top-1: T1547.015
+CE Top-1: T1033
+Expected Rank: 83 -> None
+Outcome: STILL_WRONG
+
+Intervention 3
+------------------------------------------------------------
+Query: The malware noted the computer's operating system build and processor type before doing anything else.
+Category: paraphrased_behavior
+Expected Technique: T1082
+WRRF Top-1: T1542
+CE Top-1: T1542.003
+Expected Rank: 2 -> 5
+Outcome: STILL_WRONG
+
+Intervention 4
+------------------------------------------------------------
+Query: The intruder browsed through folders looking to see what documents were stored there.
+Category: paraphrased_behavior
+Expected Technique: T1083
+WRRF Top-1: T1135
+CE Top-1: T1027.006
+Expected Rank: 6 -> 9
+Outcome: STILL_WRONG
+
+Intervention 5
+------------------------------------------------------------
+Query: The crooks scrambled the company's documents and demanded payment for the key.
+Category: paraphrased_behavior
+Expected Technique: T1486
+WRRF Top-1: T1657
+CE Top-1: T1486
+Expected Rank: 5 -> 1
+Outcome: CORRECTION
+
+Intervention 6
+------------------------------------------------------------
+Query: A staff member received a targeted email carrying a booby-trapped invoice as a file.
+Category: paraphrased_behavior
+Expected Technique: T1566.001
+WRRF Top-1: T1564.008
+CE Top-1: T1586.002
+Expected Rank: 11 -> None
+Outcome: STILL_WRONG
+
+Intervention 7
+------------------------------------------------------------
+Query: The malicious program was given the same name and location as a trusted Windows file.
+Category: paraphrased_behavior
+Expected Technique: T1036.005
+WRRF Top-1: T1036.005
+CE Top-1: T1546.001
+Expected Rank: 1 -> 9
+Outcome: REGRESSION
+
+Intervention 8
+------------------------------------------------------------
+Query: procdump.exe was run with -ma against lsass.exe and the resulting .dmp file was saved to C:\Temp.
+Category: technical_description
+Expected Technique: T1003.001
+WRRF Top-1: T1003.007
+CE Top-1: T1003.001
+Expected Rank: 2 -> 1
+Outcome: CORRECTION
+
+Intervention 9
+------------------------------------------------------------
+Query: The command net user /domain was executed from a compromised workstation.
+Category: technical_description
+Expected Technique: T1087.002
+WRRF Top-1: T1574.014
+CE Top-1: T1136.002
+Expected Rank: 5 -> 10
+Outcome: STILL_WRONG
+
+Intervention 10
+------------------------------------------------------------
+Query: Username and password pairs leaked from an unrelated website were replayed against the VPN portal.
+Category: technical_description
+Expected Technique: T1110.004
+WRRF Top-1: T1056.003
+CE Top-1: T1110.004
+Expected Rank: 2 -> 1
+Outcome: CORRECTION
+
+Intervention 11
+------------------------------------------------------------
+Query: The operator opened mstsc.exe and connected to an internal server on TCP port 3389 with a stolen account.
+Category: technical_description
+Expected Technique: T1021.001
+WRRF Top-1: T1534
+CE Top-1: T1657
+Expected Rank: 73 -> None
+Outcome: STILL_WRONG
+
+Intervention 12
+------------------------------------------------------------
+Query: sc.exe create was used to point a new auto-start entry at a payload in ProgramData.
+Category: technical_description
+Expected Technique: T1543.003
+WRRF Top-1: T1543
+CE Top-1: T1569.002
+Expected Rank: 2 -> 9
+Outcome: STILL_WRONG
+
+Intervention 13
+------------------------------------------------------------
+Query: A value referencing the implant was added under HKCU\Software\Microsoft\Windows\CurrentVersion\Run.
+Category: technical_description
+Expected Technique: T1547.001
+WRRF Top-1: T1525
+CE Top-1: T1546.010
+Expected Rank: 2 -> 4
+Outcome: STILL_WRONG
+
+Intervention 14
+------------------------------------------------------------
+Query: wmic /node:FILESRV01 process call create was used to start a binary on the remote host.
+Category: technical_description
+Expected Technique: T1047
+WRRF Top-1: T1574.010
+CE Top-1: T1218.014
+Expected Rank: 2 -> 9
+Outcome: STILL_WRONG
+
+Intervention 15
+------------------------------------------------------------
+Query: The Windows Installer utility was run with /q /i and a web address to fetch and install a remote package.
+Category: technical_description
+Expected Technique: T1218.007
+WRRF Top-1: T1546.016
+CE Top-1: T1218.007
+Expected Rank: 3 -> 1
+Outcome: CORRECTION
+
+Intervention 16
+------------------------------------------------------------
+Query: curl uploaded a ZIP file over plain FTP to a server unrelated to the implant's control channel.
+Category: technical_description
+Expected Technique: T1048.003
+WRRF Top-1: T1525
+CE Top-1: T1048
+Expected Rank: 6 -> 2
+Outcome: STILL_WRONG
+
+Intervention 17
+------------------------------------------------------------
+Query: The adversary repeatedly attempted to authenticate with candidate secrets until access was granted.
+Category: abstract_behavior
+Expected Technique: T1110
+WRRF Top-1: T1187
+CE Top-1: T1110
+Expected Rank: 3 -> 1
+Outcome: CORRECTION
+
+Intervention 18
+------------------------------------------------------------
+Query: The intruder sought to learn which other machines could be reached from their foothold.
+Category: abstract_behavior
+Expected Technique: T1018
+WRRF Top-1: T1650
+CE Top-1: T1673
+Expected Rank: 32 -> None
+Outcome: STILL_WRONG
+
+Intervention 19
+------------------------------------------------------------
+Query: The attacker tried to establish who was operating the compromised computer.
+Category: abstract_behavior
+Expected Technique: T1033
+WRRF Top-1: T1608.007
+CE Top-1: T1033
+Expected Rank: 7 -> 1
+Outcome: CORRECTION
+
+Intervention 20
+------------------------------------------------------------
+Query: The adversary moved onward by signing in to a service that accepts inbound connections on another machine.
+Category: abstract_behavior
+Expected Technique: T1021
+WRRF Top-1: T1563
+CE Top-1: T1021
+Expected Rank: 3 -> 1
+Outcome: CORRECTION
+
+Intervention 21
+------------------------------------------------------------
+Query: The adversary gained entry by signing in as a genuine user whose login details they already held.
+Category: abstract_behavior
+Expected Technique: T1078
+WRRF Top-1: T1110.004
+CE Top-1: T1534
+Expected Rank: 3 -> 4
+Outcome: STILL_WRONG
+
+Intervention 22
+------------------------------------------------------------
+Query: The attacker abused a software flaw to obtain higher permissions than they started with.
+Category: abstract_behavior
+Expected Technique: T1068
+WRRF Top-1: T1574.010
+CE Top-1: T1068
+Expected Rank: 3 -> 1
+Outcome: CORRECTION
+
+Intervention 23
+------------------------------------------------------------
+Query: The group used rclone to send the collected project files to an account on MEGA.
+Category: incident_report_language
+Expected Technique: T1567.002
+WRRF Top-1: T1560.002
+CE Top-1: T1585.003
+Expected Rank: 529 -> None
+Outcome: STILL_WRONG
+
+Intervention 24
+------------------------------------------------------------
+Query: Using a harvested administrator password, the operator mapped \\HOST\C$ and dropped a tool onto it.
+Category: multi_concept
+Expected Technique: T1021.002
+WRRF Top-1: T1102.001
+CE Top-1: T1056.001
+Expected Rank: 138 -> None
+Outcome: STILL_WRONG
+
+Intervention 25
+------------------------------------------------------------
+Query: Rubeus requested service tickets for accounts with SPNs, which were then cracked offline.
+Category: technical_description
+Expected Technique: T1558.003
+WRRF Top-1: T1558.003
+CE Top-1: T1003.008
+Expected Rank: 1 -> 6
+Outcome: REGRESSION
+
+Intervention 26
+------------------------------------------------------------
+Query: A permanent __EventFilter was bound to a CommandLineEventConsumer to relaunch the payload.
+Category: technical_description
+Expected Technique: T1546.003
+WRRF Top-1: T1546.003
+CE Top-1: T1070.010
+Expected Rank: 1 -> 2
+Outcome: REGRESSION
+
+Intervention 27
+------------------------------------------------------------
+Query: A line beginning */10 * * * * was added to a Linux user's job table to run a shell script.
+Category: technical_description
+Expected Technique: T1053.003
+WRRF Top-1: T1546.004
+CE Top-1: T1059.001
+Expected Rank: 3 -> 7
+Outcome: STILL_WRONG
+
+Intervention 28
+------------------------------------------------------------
+Query: The implant secretly switched on the microphone to listen in on the room.
+Category: paraphrased_behavior
+Expected Technique: T1123
+WRRF Top-1: T1123
+CE Top-1: T1497.002
+Expected Rank: 1 -> 6
+Outcome: REGRESSION
+
+Intervention 29
+------------------------------------------------------------
+Query: Attackers turned on the victim's webcam to watch them.
+Category: paraphrased_behavior
+Expected Technique: T1125
+WRRF Top-1: T1125
+CE Top-1: T1590.006
+Expected Rank: 1 -> 2
+Outcome: REGRESSION
+
+Intervention 30
+------------------------------------------------------------
+Query: The intruder signed in to the company's mail server and downloaded executives' messages.
+Category: paraphrased_behavior
+Expected Technique: T1114.002
+WRRF Top-1: T1667
+CE Top-1: T1505.002
+Expected Rank: 9 -> 7
+Outcome: STILL_WRONG
+
+Intervention 31
+------------------------------------------------------------
+Query: After running their tools, the attackers removed them from disk to cover their tracks.
+Category: paraphrased_behavior
+Expected Technique: T1070.004
+WRRF Top-1: T1027.005
+CE Top-1: T1070.004
+Expected Rank: 5 -> 1
+Outcome: CORRECTION
+
+Intervention 32
+------------------------------------------------------------
+Query: Just before encrypting data, they shut off the database and backup programs running in the background.
+Category: paraphrased_behavior
+Expected Technique: T1489
+WRRF Top-1: T1490
+CE Top-1: T1486
+Expected Rank: 65 -> None
+Outcome: STILL_WRONG
+
+Intervention 33
+------------------------------------------------------------
+Query: The malware forced the machines to restart so that employees lost access.
+Category: paraphrased_behavior
+Expected Technique: T1529
+WRRF Top-1: T1653
+CE Top-1: T1529
+Expected Rank: 3 -> 1
+Outcome: CORRECTION
+
+Intervention 34
+------------------------------------------------------------
+Query: The threat actor exploited an unpatched vulnerability in the organization's internet-facing web application.
+Category: incident_report_language
+Expected Technique: T1190
+WRRF Top-1: T1190
+CE Top-1: T1587.004
+Expected Rank: 1 -> 2
+Outcome: REGRESSION
+
+Intervention 35
+------------------------------------------------------------
+Query: Recipients were sent messages urging them to click a URL that led to a fake document download.
+Category: incident_report_language
+Expected Technique: T1566.002
+WRRF Top-1: T1598.003
+CE Top-1: T1204.001
+Expected Rank: 2 -> 2
+Outcome: STILL_WRONG
+
+Intervention 36
+------------------------------------------------------------
+Query: Responders observed that the intruders installed AnyDesk on several servers to retain hands-on control.
+Category: incident_report_language
+Expected Technique: T1219.002
+WRRF Top-1: T1583.004
+CE Top-1: T1219.002
+Expected Rank: 4 -> 1
+Outcome: CORRECTION
+
+Intervention 37
+------------------------------------------------------------
+Query: Initial access was traced to the company's exposed VPN gateway, which accepted logins without a second factor.
+Category: incident_report_language
+Expected Technique: T1133
+WRRF Top-1: T1056.003
+CE Top-1: T1133
+Expected Rank: 2 -> 1
+Outcome: CORRECTION
+
+Intervention 38
+------------------------------------------------------------
+Query: The operators ran Chisel to wrap their RDP traffic inside an HTTP connection to an external server.
+Category: incident_report_language
+Expected Technique: T1572
+WRRF Top-1: T1505.004
+CE Top-1: T1563.002
+Expected Rank: 96 -> None
+Outcome: STILL_WRONG
+
+Intervention 39
+------------------------------------------------------------
+Query: The intruder examined which communications the host currently had open with other systems.
+Category: abstract_behavior
+Expected Technique: T1049
+WRRF Top-1: T1092
+CE Top-1: T1018
+Expected Rank: 2 -> 2
+Outcome: STILL_WRONG
+
+Intervention 40
+------------------------------------------------------------
+Query: The adversary set up a process that gathered material of interest without anyone operating it by hand.
+Category: abstract_behavior
+Expected Technique: T1119
+WRRF Top-1: T1025
+CE Top-1: T1020
+Expected Rank: 39 -> None
+Outcome: STILL_WRONG
+
+Intervention 41
+------------------------------------------------------------
+Query: The adversary altered the operating system's central configuration database to change how it behaved.
+Category: abstract_behavior
+Expected Technique: T1112
+WRRF Top-1: T1601.001
+CE Top-1: T1601
+Expected Rank: 51 -> None
+Outcome: STILL_WRONG
+
+Intervention 42
+------------------------------------------------------------
+Query: The loader started svchost.exe suspended, swapped out its code for the payload, and resumed it.
+Category: multi_concept
+Expected Technique: T1055.012
+WRRF Top-1: T1620
+CE Top-1: T1027.008
+Expected Rank: 16 -> None
+Outcome: STILL_WRONG
+
+Benchmark Runtime
+==================================================
+
+Total Benchmark Runtime: 278.67 seconds
+Total Benchmark Runtime: 4.64 minutes

@@ -1,8 +1,8 @@
 # DEVELOPMENT SET - 30 Queries
 development_queries = [
     # T1003 - Credential Dumping
-    {"query": "extract passwords from memory", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
-    {"query": "retrieve Windows credentials", "expected": "T1003", "category": "technical_description", "split": "development"},
+    {"query": "The intruder harvested stored sign-in secrets from the operating system after gaining admin rights.", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
+    {"query": "retrieve Windows credentials", "expected": "T1003.", "category": "technical_description", "split": "development"},
     {"query": "dump authentication secrets", "expected": "T1003", "category": "paraphrased_behavior", "split": "development"},
 
     # T1087 - Account Discovery

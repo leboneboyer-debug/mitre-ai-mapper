@@ -27,9 +27,6 @@ DEFAULT_FIELDS = ("name", "description")
 def _get_field_text(technique: Technique, field: str) -> str:
     value = getattr(technique, field)
 
-    if field == 'description':
-        value = value.split(chr(10))[0]
-
     if isinstance(value, list):
         return " ".join(value)
 
