@@ -10,6 +10,7 @@ DEFAULT_FIELD_WEIGHTS = {
     "tactics": 1.0,
     "platforms": 1.0,
     "data_sources": 1.0,
+    "procedures": 1.0,
 }
 
 DEFAULT_B_VALUES = {
@@ -18,6 +19,7 @@ DEFAULT_B_VALUES = {
     "tactics": 0.75,
     "platforms": 0.75,
     "data_sources": 0.75,
+    "procedures": 0.75,
 }
 
 DEFAULT_K1 = 1.5
