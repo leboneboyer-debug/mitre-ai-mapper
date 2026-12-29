@@ -279,6 +279,39 @@ if args.include_test:
     splits_to_evaluate.append("test")
 
 for split_name in splits_to_evaluate:
+    evaluation_hybrid = evaluate_results(
+        queries,
+        hybrid_results,
+        split=split_name,
+    )
+
+    print(f"\n{'=' * 50}")
+    print(f"{split_name.upper()} RESULTS (NO RERANKER)")
+    print(f"{'=' * 50}")
+
+    if split_name == "test":
+        print("\nTest Category Metrics:")
+
+
+        for category, metrics in evaluation_hybrid["by_category"].items():
+            print(f"\n{category}")
+            print(f"  Query Count: {metrics['query_count']}")
+            print(f"  Top-1:       {metrics['top_1']:.4f}")
+            print(f"  Top-5:       {metrics['top_5']:.4f}")
+            print(f"  MRR:         {metrics['mrr']:.4f}")
+
+        print("\nOverall")
+        print(f"  Query Count: {evaluation_hybrid['overall']['query_count']}")
+        print(f"  Top-1:       {evaluation_hybrid['overall']['top_1']:.4f}")
+        print(f"  Top-5:       {evaluation_hybrid['overall']['top_5']:.4f}")
+        print(f"  MRR:         {evaluation_hybrid['overall']['mrr']:.4f}")
+
+    else:
+        # Development and validation retain detailed aggregate reporting.
+        print("Overall:", evaluation_hybrid["overall"])
+        print("By Category:", evaluation_hybrid["by_category"])
+        print("Macro Category:", evaluation_hybrid["macro_category"])
+
     evaluation = evaluate_results(
         queries,
         all_results,
