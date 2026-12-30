@@ -1,0 +1,7 @@
+
+==================================================
+LOADING DENSE EMBEDDING MODEL
+==================================================
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  41%|████      | 81/199 [00:00<00:00, 800.92it/s]Loading weights:  81%|████████▏ | 162/199 [00:00<00:00, 782.59it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 818.60it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Batches:   0%|          | 0/23 [00:00<?, ?it/s]Batches:   4%|▍         | 1/23 [00:07<02:52,  7.85s/it]

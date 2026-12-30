@@ -11,11 +11,12 @@ QUERY_PREFIX = (
 
 # Helper Function to add metadata context
 def build_embedding_text(technique, include_tactics=False,
-                         include_platforms=False, include_data_sources=False):
+                         include_platforms=False, include_data_sources=False,
+                         include_procedures=False):
 
     parts = [
         f"Technique: {technique.name}",
-        f"Description: {technique.description.split(chr(10))[0]}"
+        f"Description: {technique.description}"
     ]
 
     if include_tactics and technique.tactics:
@@ -26,6 +27,9 @@ def build_embedding_text(technique, include_tactics=False,
 
     if include_data_sources and technique.data_sources:
         parts.append(f"Data Sources: {', '.join(technique.data_sources)}")
+    
+    if include_procedures and technique.procedures:
+        parts.append(f"Data Sources: {', '.join(technique.procedures)}")
 
     return "\n\n".join(parts)
 
@@ -42,7 +46,11 @@ class EmbeddingRetreiver:
         self.techniques = techniques
 
         text_d = [
-            build_embedding_text(technique, include_tactics=True, include_data_sources=True)
+            build_embedding_text(
+                technique, 
+                include_tactics=True, 
+                include_data_sources=True,
+                include_procedures=True)
             for technique in techniques
         ]
 
