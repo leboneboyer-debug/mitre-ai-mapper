@@ -23,14 +23,12 @@ def main():
 
         if result is not None:
             print(f"ID: {result.id}")
-            print(f"Name: {result.name}")
-            print(f"Description: {result.description}")
-            print(f"URL: {result.url}")
-
-            print(f"\n{'=' * 50}")
-            print(f"INDEXED DESCRIPTION")
-            print(f"{'=' * 50}")
-            print(f"{result.description.split(chr(10))[0]}")
+            print(f"\nName: {result.name}")
+            print(f"\nDescription: {result.description}")
+            print(f"\nTactics: {result.tactics}")
+            print(f"\nData Sources: {result.data_sources}")
+            print(f"\nProcedures: {result.procedures}")
+            print(f"\nURL: {result.url}")
         else:
             print("Technique not found")
     else:
