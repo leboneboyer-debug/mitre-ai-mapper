@@ -196,5 +196,5 @@ def search_techniques_weighted_hybrid_indexed(
 
     return weighted_reciprocal_rank_fusion(
         [bm25_results, bge_results],
-        weights=[0.4, 0.6]
+        weights=[0.6, 0.4]
     )

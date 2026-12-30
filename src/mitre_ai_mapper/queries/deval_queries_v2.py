@@ -44,7 +44,7 @@ development_queries = [
     {"query": 'The attacker abused a software flaw to obtain higher permissions than they started with.', "expected": "T1068", "category": "abstract_behavior", "split": "development"},
     # incident_report_language
     {"query": 'Analysts found that the actor had collected documents into C:\\Users\\Public\\staging in the days before they were taken.', "expected": "T1074.001", "category": "incident_report_language", "split": "development"},
-    {"query": 'The group used rclone to send the collected project files to an account on MEGA.', "expected": " ", "category": "incident_report_language", "split": "development"},
+    {"query": 'The group used rclone to send the collected project files to an account on MEGA.', "expected": "T1567.002", "category": "incident_report_language", "split": "development"},
     # multi_concept
     {"query": 'Using a harvested administrator password, the operator mapped \\\\HOST\\C$ and dropped a tool onto it.', "expected": "T1021.002", "category": "multi_concept", "split": "development"},
     {"query": 'Before delivering it to victims, the actors packed their loader with UPX to hinder antivirus scanning.', "expected": "T1027.002", "category": "multi_concept", "split": "development"},

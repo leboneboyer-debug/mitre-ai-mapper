@@ -134,7 +134,7 @@ for item in queries:
             print(f"{technique_id} not found in dataset")
         continue
     
-    weighted_hybrid_bge_results = search_techniques_weighted_hybrid_indexed(bm25_index, query, bge_retriever, top_k=100)
+    weighted_hybrid_bge_results = search_techniques_weighted_hybrid_indexed(bm25_index, query, bge_retriever, top_k=50)
     
     # Re-ranking the results using a cross-encoder reranker
     conditional_results, reranker_intervened = conditional_rerank(

@@ -41,7 +41,7 @@ class TechniqueReranker:
                               include_platforms=False, include_data_sources=False) -> str:
         parts = [
             f"Technique: {technique.name}",
-            f"Description: {technique.description.split(chr(10))[0]}"
+            f"Description: {technique.description}"
         ]
 
         if include_tactics and technique.tactics:
